@@ -290,7 +290,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   .hero h1{font-size:27px}
   .hero p{font-size:13.5px;line-height:1.6}
   .ring,.ringwrap{width:78px;height:78px}
-  .modelstage{min-height:350px;height:49dvh}
+  .modelstage{min-height:300px;height:41dvh}
   .ctlrow{grid-template-columns:repeat(4,1fr)}
   .ctlbtn{font-size:14px}
   .modelside .regiongrid{grid-template-columns:repeat(2,1fr)}
@@ -368,6 +368,18 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   .sarcctl{grid-template-columns:1fr 1fr}
   .sarcctl input[type=range]{grid-column:1/-1;order:3}
 }
+
+/* ===== 読み仮名（ふりがな） ===== */
+ruby{ruby-position:over}
+rt{font-size:.52em;line-height:1.1;font-weight:700;letter-spacing:.03em;color:inherit;opacity:.72}
+body.no-ruby rt{display:none}
+.ruby-toggle{position:fixed;right:10px;z-index:55;min-height:44px;padding:8px 14px;border-radius:99px;
+  border:1.5px solid var(--lime);background:rgba(9,11,7,.94);color:var(--lime);font-weight:900;font-size:14px;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.ruby-toggle b{color:var(--text)}
+.ruby-toggle.off{border-color:var(--line);color:var(--muted)}
+.ruby-toggle.off b{color:var(--muted)}
+.ruby-toggle:active{transform:scale(.96)}
 /* bottom nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(9,11,7,.94);backdrop-filter:blur(14px);
   border-top:1px solid var(--line);padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -408,7 +420,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   <div class="hero">
     <div>
       <h1>人体模型から<br><span class="lime">選んで学ぶ</span></h1>
-      <p>模型の筋肉をタップすると、起始・停止・作用・支配神経・鍛え方が開くよ。「腱・靭帯」レイヤーに切り替えると、アキレス腱や前十字靭帯も模型から選べるよ。下の方には筋線維の図解もあるよ。</p>
+      <p>模型の筋肉をタップすると、起始・停止・作用・支配神経・鍛え方が開くよ。「腱・靭帯」レイヤーに切り替えると、アキレス腱や前十字靭帯も模型から選べるよ。下の方には筋線維の図解もあるよ。漢字の上に小さい読み仮名も付いているよ（右下のボタンで消せるよ）。</p>
     </div>
     <div class="ringbox">
       <div class="ringwrap">
@@ -753,6 +765,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
     <button class="navbtn" data-view="record"><span class="nic">📈</span>記録<span class="badge" id="navBadge" style="display:none">0</span></button>
   </div>
 </nav>
+<button id="rubyToggle" class="ruby-toggle" aria-pressed="true" aria-label="読み仮名の表示と非表示を切り替える">ふりがな <b>ON</b></button>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2228,6 +2241,107 @@ renderQuizChips();
 renderCardChips();
 buildDeck(true);
 renderAll();
+</script>
+
+<script>
+/* ================= 読み仮名（ふりがな） =================
+   専門用語の漢字の上に読みを表示する。画面が書き換わるたびに
+   新しい文字にも自動で付ける（MutationObserver）。
+   すでに「腱（けん）」のように読みが書いてある場所は二重にしない。 */
+(function(){
+"use strict";
+var READINGS = {"解剖学": "かいぼうがく", "人体模型": "じんたいもけい", "人体": "じんたい", "模型": "もけい", "部位": "ぶい", "読み仮名": "よみがな", "送り仮名": "おくりがな", "前面": "ぜんめん", "後面": "こうめん", "内側": "ないそく", "外側": "がいそく", "内側面": "ないそくめん", "外側面": "がいそくめん", "前側": "まえがわ", "後側": "うしろがわ", "前部": "ぜんぶ", "後部": "こうぶ", "上部": "じょうぶ", "下部": "かぶ", "中央": "ちゅうおう", "表面": "ひょうめん", "深層": "しんそう", "近位": "きんい", "遠位": "えんい", "両側": "りょうそく", "中間位": "ちゅうかんい", "肩": "かた", "肘": "ひじ", "膝": "ひざ", "腰": "こし", "腕": "うで", "脚": "あし", "足": "あし", "首": "くび", "指": "ゆび", "親指": "おやゆび", "小指": "こゆび", "手首": "てくび", "足首": "あしくび", "足底": "そくてい", "足部": "そくぶ", "足裏": "あしうら", "土踏まず": "つちふまず", "横腹": "よこばら", "脇腹": "わきばら", "背骨": "せぼね", "背中": "せなか", "体幹": "たいかん", "全身": "ぜんしん", "下半身": "かはんしん", "上半身": "じょうはんしん", "片脚": "かたあし", "両脚": "りょうあし", "軸脚": "じくあし", "軸足": "じくあし", "手足": "てあし", "骨同士": "ほねどうし", "骨格": "こっかく", "骨間膜": "こっかんまく", "骨盤": "こつばん", "骨頭": "こっとう", "上腕骨頭": "じょうわんこっとう", "上腕骨": "じょうわんこつ", "肩甲骨": "けんこうこつ", "鎖骨": "さこつ", "肩峰": "けんぽう", "肩甲棘": "けんこうきょく", "棘上窩": "きょくじょうか", "棘下窩": "きょくかか", "烏口突起": "うこうとっき", "関節上結節": "かんせつじょうけっせつ", "関節下結節": "かんせつかけっせつ", "大結節": "だいけっせつ", "小結節": "しょうけっせつ", "結節間溝": "けっせつかんこう", "三角筋粗面": "さんかくきんそめん", "肩甲上腕関節": "けんこうじょうわんかんせつ", "肩鎖関節": "けんさかんせつ", "球関節": "きゅうかんせつ", "関節窩": "かんせつか", "関節唇": "かんせつしん", "関節包": "かんせつほう", "関節": "かんせつ", "股関節唇": "こかんせつしん", "股関節": "こかんせつ", "橈骨粗面": "とうこつそめん", "尺骨粗面": "しゃっこつそめん", "橈骨頭": "とうこつとう", "橈骨": "とうこつ", "尺骨": "しゃっこつ", "肘頭": "ちゅうとう", "鉤状突起": "こうじょうとっき", "内側上顆": "ないそくじょうか", "外側上顆稜": "がいそくじょうかりょう", "外側上顆": "がいそくじょうか", "茎状突起": "けいじょうとっき", "腕尺関節": "わんしゃくかんせつ", "腕橈関節": "わんとうかんせつ", "橈尺関節": "とうしゃくかんせつ", "手根": "しゅこん", "胸骨": "きょうこつ", "剣状突起": "けんじょうとっき", "肋軟骨": "ろくなんこつ", "肋骨": "ろっこつ", "胸郭": "きょうかく", "脊柱": "せきちゅう", "脊髄": "せきずい", "頸椎": "けいつい", "胸椎": "きょうつい", "腰椎": "ようつい", "椎間関節": "ついかんかんせつ", "椎間板": "ついかんばん", "椎骨": "ついこつ", "椎体": "ついたい", "椎弓": "ついきゅう", "棘突起": "きょくとっき", "横突起": "おうとっき", "乳様突起": "にゅうようとっき", "乳頭突起": "にゅうとうとっき", "仙骨": "せんこつ", "尾骨": "びこつ", "腸骨稜": "ちょうこつりょう", "腸骨": "ちょうこつ", "寛骨臼": "かんこつきゅう", "寛骨": "かんこつ", "恥骨結合": "ちこつけつごう", "恥骨結節": "ちこつけっせつ", "恥骨稜": "ちこつりょう", "恥骨": "ちこつ", "坐骨結節": "ざこつけっせつ", "坐骨": "ざこつ", "上前腸骨棘": "じょうぜんちょうこつきょく", "下前腸骨棘": "かぜんちょうこつきょく", "大転子": "だいてんし", "小転子": "しょうてんし", "大腿骨": "だいたいこつ", "大腿": "だいたい", "脛骨粗面": "けいこつそめん", "脛骨": "けいこつ", "腓骨頭": "ひこつとう", "腓骨": "ひこつ", "膝蓋骨": "しつがいこつ", "距骨下関節": "きょこつかかんせつ", "距腿関節": "きょたいかんせつ", "距骨": "きょこつ", "踵骨": "しょうこつ", "舟状骨": "しゅうじょうこつ", "楔状骨": "けつじょうこつ", "立方骨": "りっぽうこつ", "中足骨": "ちゅうそくこつ", "中手骨": "ちゅうしゅこつ", "基節骨": "きせつこつ", "末節骨": "まっせつこつ", "趾骨": "しこつ", "大腿脛骨関節": "だいたいけいこつかんせつ", "膝蓋大腿関節": "しつがいだいたいかんせつ", "内側顆": "ないそくか", "外側顆": "がいそくか", "粗線": "そせん", "鵞足": "がそく", "結節": "けっせつ", "軟骨": "なんこつ", "三角筋": "さんかくきん", "棘上筋": "きょくじょうきん", "棘下筋": "きょくかきん", "小円筋": "しょうえんきん", "肩甲下筋": "けんこうかきん", "大胸筋": "だいきょうきん", "広背筋": "こうはいきん", "前鋸筋": "ぜんきょきん", "上腕二頭筋": "じょうわんにとうきん", "上腕三頭筋": "じょうわんさんとうきん", "上腕筋": "じょうわんきん", "腕橈骨筋": "わんとうこつきん", "円回内筋": "えんかいないきん", "橈側手根屈筋": "とうそくしゅこんくっきん", "総指伸筋": "そうししんきん", "腹直筋": "ふくちょくきん", "外腹斜筋": "がいふくしゃきん", "内腹斜筋": "ないふくしゃきん", "腹横筋": "ふくおうきん", "脊柱起立筋": "せきちゅうきりつきん", "多裂筋": "たれつきん", "横隔膜": "おうかくまく", "大殿筋": "だいでんきん", "中殿筋": "ちゅうでんきん", "腸腰筋": "ちょうようきん", "大腿直筋": "だいたいちょくきん", "内転筋群": "ないてんきんぐん", "内転筋": "ないてんきん", "大腿四頭筋": "だいたいしとうきん", "大腿二頭筋": "だいたいにとうきん", "半腱様筋": "はんけんようきん", "半膜様筋": "はんまくようきん", "腓腹筋": "ひふくきん", "膝窩筋": "しつかきん", "大腿筋膜張筋": "だいたいきんまくちょうきん", "前脛骨筋": "ぜんけいこつきん", "腓骨筋群": "ひこつきんぐん", "後脛骨筋": "こうけいこつきん", "長母趾屈筋": "ちょうぼしくっきん", "母趾外転筋": "ぼしがいてんきん", "母趾": "ぼし", "僧帽筋": "そうぼうきん", "大腰筋": "だいようきん", "腸骨筋": "ちょうこつきん", "外側広筋": "がいそくこうきん", "内側広筋": "ないそくこうきん", "中間広筋": "ちゅうかんこうきん", "深層外旋筋": "しんそうがいせんきん", "外旋筋": "がいせんきん", "内旋筋": "ないせんきん", "屈筋群": "くっきんぐん", "伸筋群": "しんきんぐん", "屈筋": "くっきん", "伸筋": "しんきん", "回旋筋腱板": "かいせんきんけんばん", "腱板": "けんばん", "腹筋": "ふっきん", "背筋": "はいきん", "内在筋": "ないざいきん", "筋肉群": "きんにくぐん", "筋肉痛": "きんにくつう", "筋肉": "きんにく", "筋力": "きんりょく", "長頭": "ちょうとう", "短頭": "たんとう", "二頭筋": "にとうきん", "三頭筋": "さんとうきん", "上腕二頭筋長頭腱": "じょうわんにとうきんちょうとうけん", "長頭腱": "ちょうとうけん", "烏口肩峰靭帯": "うこうけんぽうじんたい", "烏口鎖骨靭帯": "うこうさこつじんたい", "内側側副靭帯": "ないそくそくふくじんたい", "外側側副靭帯": "がいそくそくふくじんたい", "側副靭帯": "そくふくじんたい", "輪状靭帯": "りんじょうじんたい", "上腕二頭筋腱": "じょうわんにとうきんけん", "共通伸筋腱": "きょうつうしんきんけん", "総指伸筋腱": "そうししんきんけん", "共通腱": "きょうつうけん", "前縦靭帯": "ぜんじゅうじんたい", "後縦靭帯": "こうじゅうじんたい", "黄色靭帯": "おうしょくじんたい", "胸腰筋膜": "きょうようきんまく", "白線": "はくせん", "鼠径靭帯": "そけいじんたい", "鼠径部": "そけいぶ", "腸骨大腿靭帯": "ちょうこつだいたいじんたい", "恥骨大腿靭帯": "ちこつだいたいじんたい", "坐骨大腿靭帯": "ざこつだいたいじんたい", "腸脛靭帯炎": "ちょうけいじんたいえん", "腸脛靭帯": "ちょうけいじんたい", "前十字靭帯": "ぜんじゅうじじんたい", "後十字靭帯": "こうじゅうじじんたい", "十字靭帯": "じゅうじじんたい", "膝蓋腱炎": "しつがいけんえん", "膝蓋腱": "しつがいけん", "大腿四頭筋腱": "だいたいしとうきんけん", "半月板": "はんげつばん", "前距腓靭帯": "ぜんきょひじんたい", "踵腓靭帯": "しょうひじんたい", "三角靭帯": "さんかくじんたい", "足底腱膜炎": "そくていけんまくえん", "足底腱膜": "そくていけんまく", "後脛骨筋腱": "こうけいこつきんけん", "仙結節靭帯": "せんけっせつじんたい", "伸筋腱膜": "しんきんけんまく", "腹直筋鞘": "ふくちょくきんしょう", "腱膜": "けんまく", "筋膜": "きんまく", "腱障害": "けんしょうがい", "腱板損傷": "けんばんそんしょう", "靭帯": "じんたい", "腱": "けん", "膜": "まく", "組織": "そしき", "細胞": "さいぼう", "血管": "けっかん", "毛細血管": "もうさいけっかん", "血流": "けつりゅう", "支配神経": "しはいしんけい", "腋窩神経": "えきかしんけい", "肩甲上神経": "けんこうじょうしんけい", "肩甲下神経": "けんこうかしんけい", "胸筋神経": "きょうきんしんけい", "胸背神経": "きょうはいしんけい", "長胸神経": "ちょうきょうしんけい", "筋皮神経": "きんぴしんけい", "橈骨神経": "とうこつしんけい", "正中神経": "せいちゅうしんけい", "後骨間神経": "こうこっかんしんけい", "肋間神経": "ろっかんしんけい", "腸骨下腹神経": "ちょうこつかふくしんけい", "脊髄神経": "せきずいしんけい", "横隔神経": "おうかくしんけい", "下殿神経": "かでんしんけい", "上殿神経": "じょうでんしんけい", "大腿神経": "だいたいしんけい", "閉鎖神経": "へいさしんけい", "坐骨神経": "ざこつしんけい", "脛骨神経": "けいこつしんけい", "総腓骨神経": "そうひこつしんけい", "深腓骨神経": "しんひこつしんけい", "浅腓骨神経": "せんひこつしんけい", "内側足底神経": "ないそくそくていしんけい", "運動神経": "うんどうしんけい", "腰神経叢": "ようしんけいそう", "神経叢": "しんけいそう", "神経": "しんけい", "後枝": "こうし", "起始": "きし", "停止": "ていし", "作用": "さよう", "屈曲": "くっきょく", "伸展": "しんてん", "外転": "がいてん", "内転": "ないてん", "内旋": "ないせん", "外旋": "がいせん", "上方回旋": "じょうほうかいせん", "抗回旋": "こうかいせん", "回旋": "かいせん", "回内": "かいない", "回外": "かいがい", "背屈": "はいくつ", "底屈": "ていくつ", "内反": "ないはん", "外反": "がいはん", "側屈": "そっくつ", "前傾": "ぜんけい", "後傾": "こうけい", "橈屈": "とうくつ", "遠心性収縮": "えんしんせいしゅうしゅく", "遠心性": "えんしんせい", "収縮": "しゅうしゅく", "弛緩": "しかん", "運動連鎖": "うんどうれんさ", "運動単位": "うんどうたんい", "固有感覚": "こゆうかんかく", "可動域": "かどういき", "姿勢保持": "しせいほじ", "姿勢": "しせい", "柔軟性": "じゅうなんせい", "持久力": "じきゅうりょく", "瞬発力": "しゅんぱつりょく", "腹圧": "ふくあつ", "腹式呼吸": "ふくしきこきゅう", "呼吸": "こきゅう", "吸気": "きゅうき", "酸素": "さんそ", "伸張": "しんちょう", "短縮": "たんしゅく", "加速期": "かそくき", "動員": "どういん", "筋原線維": "きんげんせんい", "筋線維": "きんせんい", "筋繊維": "きんせんい", "線維": "せんい", "筋細胞": "きんさいぼう", "筋束": "きんそく", "筋節": "きんせつ", "筋肥大": "きんひだい", "筋外膜": "きんがいまく", "筋周膜": "きんしゅうまく", "筋内膜": "きんないまく", "筋腱移行部": "きんけんいこうぶ", "遅筋": "ちきん", "速筋": "そっきん", "滑り説": "すべりせつ", "捻挫": "ねんざ", "肉離れ": "にくばなれ", "脱臼": "だっきゅう", "疲労骨折": "ひろうこっせつ", "骨折": "こっせつ", "腰椎分離症": "ようついぶんりしょう", "腰部脊柱管狭窄症": "ようぶせきちゅうかんきょうさくしょう", "脊柱管狭窄症": "せきちゅうかんきょうさくしょう", "内側上顆炎": "ないそくじょうかえん", "外側上顆炎": "がいそくじょうかえん", "腹直筋離開": "ふくちょくきんりかい", "肩鎖関節脱臼": "けんさかんせつだっきゅう", "肘内障": "ちゅうないしょう", "扁平足": "へんぺいそく", "断裂": "だんれつ", "損傷": "そんしょう", "炎症": "えんしょう", "変性": "へんせい", "圧迫": "あっぱく", "診断": "しんだん", "治療": "ちりょう", "予防": "よぼう", "専門家": "せんもんか", "理学療法士": "りがくりょうほうし", "医師": "いし", "受診": "じゅしん", "腰痛": "ようつう", "前腕": "ぜんわん", "上腕": "じょうわん", "下腿": "かたい", "上肢": "じょうし", "下肢": "かし", "四肢": "しし", "頭部": "とうぶ", "頸部": "けいぶ", "胸部": "きょうぶ", "腹部": "ふくぶ", "背部": "はいぶ", "腰部": "ようぶ", "臀部": "でんぶ", "膝関節": "しつかんせつ", "肩関節": "けんかんせつ", "肘関節": "ちゅうかんせつ", "足関節": "そくかんせつ", "手関節": "しゅかんせつ", "骨": "ほね", "ヒラメ筋": "ひらめきん"};
+var terms = Object.keys(READINGS).sort(function(a,b){return b.length-a.length;});
+function escRe(t){return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+var pattern = new RegExp("(" + terms.map(escRe).join("|") + ")((?:（[ぁ-んー・]+）)|(?:（[ぁ-んー]+＝)|(?:＝[ぁ-んー]+(?=[、）])))?","g");
+var SKIP = {SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,SELECT:1,OPTION:1,RT:1,RUBY:1,NOSCRIPT:1};
+
+function rubyifyTextNode(node){
+  var text = node.nodeValue;
+  pattern.lastIndex = 0;
+  if(!pattern.test(text)) return;
+  pattern.lastIndex = 0;
+  var frag = document.createDocumentFragment();
+  var last = 0, m;
+  while((m = pattern.exec(text)) !== null){
+    if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+    var ruby = document.createElement("ruby");
+    ruby.appendChild(document.createTextNode(m[1]));
+    var rt = document.createElement("rt");
+    rt.textContent = READINGS[m[1]];
+    ruby.appendChild(rt);
+    frag.appendChild(ruby);
+    /* 「腱（けん）」「腱板＝けんばん、」「関節（かんせつ＝…）」のような
+       既存の読み表記は二重になるので取り除く。ただし「弛緩（ゆるめる）」
+       のような説明の括弧は、そのまま残す。 */
+    var suffix = m[2] || "";
+    if(suffix){
+      var reading = READINGS[m[1]];
+      var inner = suffix.replace(/^[（＝]/,"").replace(/[）＝]$/,"");
+      var isReading = inner === reading
+        || (inner.length >= 3 && reading.indexOf(inner) === 0)
+        || inner.split("・").indexOf(reading) >= 0;
+      if(!isReading) frag.appendChild(document.createTextNode(suffix));
+      else if(suffix.charAt(0) === "（" && suffix.charAt(suffix.length-1) === "＝")
+        frag.appendChild(document.createTextNode("（"));
+    }
+    last = m.index + m[0].length;
+  }
+  if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+  node.parentNode.replaceChild(frag, node);
+}
+
+function process(root){
+  if(!root) return;
+  if(root.nodeType === 3){
+    var p = root.parentNode;
+    if(p && !SKIP[p.nodeName] && !(p.closest && p.closest("svg"))) rubyifyTextNode(root);
+    return;
+  }
+  if(root.nodeType !== 1 || SKIP[root.nodeName]) return;
+  if(root.closest && root.closest("svg")) return;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      var p = node.parentNode;
+      if(!p || SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT;
+      if(p.closest && p.closest("svg")) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var nodes = [], n;
+  while((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(rubyifyTextNode);
+}
+
+var observer = new MutationObserver(function(mutations){
+  observer.disconnect();
+  mutations.forEach(function(mu){
+    mu.addedNodes.forEach(function(node){ process(node); });
+    if(mu.type === "characterData") process(mu.target);
+  });
+  startObserving();
+});
+function startObserving(){
+  observer.observe(document.body, {childList:true, subtree:true, characterData:true});
+}
+
+process(document.body);
+startObserving();
+
+/* 表示／非表示トグル（設定はこの端末に保存） */
+var btn = document.getElementById("rubyToggle");
+function applyRuby(on){
+  document.body.classList.toggle("no-ruby", !on);
+  btn.classList.toggle("off", !on);
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+  btn.innerHTML = "ふりがな <b>" + (on ? "ON" : "OFF") + "</b>";
+  try{ localStorage.setItem("anatomyLabProRuby", on ? "1" : "0"); }catch(e){}
+}
+var rubyOn = true;
+try{ rubyOn = localStorage.getItem("anatomyLabProRuby") !== "0"; }catch(e){}
+applyRuby(rubyOn);
+btn.addEventListener("click", function(){ rubyOn = !rubyOn; applyRuby(rubyOn); });
+})();
 </script>
 </body>
 </html>

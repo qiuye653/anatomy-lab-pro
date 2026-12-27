@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>ANATOMY LAB PRO｜解剖学学習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070907; --bg2:#0c0f0a; --panel:#12160f; --panel2:#171d12; --line:#29301f;
+  --lime:#c6f52e; --lime2:#8fd40f; --lime-dim:#2a3a12; --text:#f3f6ea; --muted:#aeb8a0;
+  --faint:#7e8871; --danger:#ff8566; --warn:#ffc24d; --cyan:#62d8c4; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 480px at 85% -10%,rgba(198,245,46,.13),transparent 60%),
+  radial-gradient(700px 500px at -20% 30%,rgba(98,216,196,.06),transparent 60%),
+  var(--bg);
+  color:var(--text);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(198,245,46,.65);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 30px}
+.num{font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:10px 2px 18px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.15;margin:0 0 8px;font-weight:900}
+.hero h1 .lime{color:var(--lime)}
+.hero p{margin:0;color:var(--muted);line-height:1.7;font-size:15px;max-width:560px}
+.ringbox{text-align:center}
+.ring{width:112px;height:112px;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:#232a19;stroke-width:10}
+.ring .bar{fill:none;stroke:var(--lime);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ringwrap{position:relative;width:112px;height:112px;margin:0 auto}
+.ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringcenter b{font-size:30px;line-height:1}
+.ringcenter span{font-size:11px;color:var(--muted);margin-top:3px}
+.ringbox small{color:var(--faint);display:block;margin-top:6px;font-size:12px}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 12px;text-align:center}
+.stat b{font-size:28px;display:block;line-height:1;color:var(--lime)}
+.stat>span{font-size:12px;color:var(--muted);display:block;margin-top:6px;line-height:1.4}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.bigbtn{min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);
+  font-weight:900;font-size:17px;padding:14px 16px;text-align:left;display:flex;align-items:center;gap:12px;line-height:1.35}
+.bigbtn small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bigbtn.primary{background:var(--lime);color:#131a05;border-color:var(--lime)}
+.bigbtn.primary small{color:#3d4d14}
+.bigbtn .ic{font-size:24px;flex:none}
+.bigbtn:active{transform:scale(.985)}
+h2.sec{font-size:22px;margin:26px 0 4px;font-weight:900}
+.secsub{color:var(--muted);margin:0 0 14px;line-height:1.65;font-size:14.5px}
+/* body map + regions */
+.learntop{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.bodymap{background:linear-gradient(180deg,#10140c,#0a0d08);border:1px solid var(--line);border-radius:22px;padding:14px}
+.bodymap h3{margin:2px 0 2px;font-size:16px}
+.bodymap p{margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.figure{position:relative;max-width:230px;margin:0 auto}
+.figure svg{width:100%;height:auto;display:block}
+.dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--lime);
+  background:rgba(198,245,46,.16);color:var(--lime);font-weight:900;font-size:13px;padding:0;backdrop-filter:blur(2px)}
+.dot.on{background:var(--lime);color:#131a05}
+.dot:active{transform:scale(.92)}
+.regiongrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.regioncard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.regioncard.on{border-color:var(--lime);background:linear-gradient(180deg,rgba(198,245,46,.12),var(--panel))}
+.regioncard .ric{font-size:26px}
+.regioncard b{font-size:19px}
+.regioncard span{color:var(--muted);font-size:13px;line-height:1.55}
+.regioncard .prog{margin-top:auto;padding-top:8px}
+.pbar{display:block;height:8px;background:#222a18;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .5s ease}
+.prog small{color:var(--faint);font-size:12px;display:block;margin-top:5px}
+/* search + chips */
+.searchrow{display:flex;gap:10px;margin:18px 0 6px}
+.searchrow input{flex:1;min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  padding:0 16px;font-size:16px;min-width:0}
+.searchrow input::placeholder{color:var(--faint)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{min-height:44px;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--panel);
+  font-weight:700;font-size:14.5px}
+.chip.on{background:var(--lime);color:#131a05;border-color:var(--lime)}
+/* region detail */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:16px}
+.panel h3{margin:0 0 6px;font-size:21px}
+.panel .lead{color:var(--muted);line-height:1.75;margin:0 0 14px;font-size:15px}
+.infogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.info{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px}
+.info b{color:var(--lime);font-size:13px;display:block;margin-bottom:6px}
+.info p{margin:0;line-height:1.7;font-size:14px;color:#e6ebda}
+.musclelist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.mcard{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:104px;position:relative}
+.mcard:active{transform:scale(.99)}
+.mcard b{font-size:18px;display:block;padding-right:34px}
+.mcard .en{color:var(--faint);font-size:12px;display:block;margin:2px 0 7px;letter-spacing:.03em}
+.mcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.mcard .done{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.mcard.learned .done{background:var(--lime);color:#131a05;border-color:var(--lime);font-weight:900}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11.5px;padding:4px 9px;border-radius:99px;background:var(--lime-dim);color:#d8f79a;font-weight:700}
+.tag.gray{background:#1d2316;color:var(--muted)}
+.empty{border:1.5px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;color:var(--muted);line-height:1.7}
+/* glossary */
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gloss div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.gloss b{color:var(--lime)}
+.gloss p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.65}
+/* sports */
+.sportgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sportcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:104px}
+.sportcard.on{border-color:var(--lime);background:linear-gradient(180deg,rgba(198,245,46,.12),var(--panel))}
+.sportcard .sic{font-size:28px;display:block;margin-bottom:6px}
+.sportcard b{font-size:18px}
+.sportcard span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.5}
+.injury{border:1px solid var(--line);background:var(--bg2);border-radius:16px;padding:16px;margin-top:10px}
+.injury h4{margin:0 0 4px;font-size:17px}
+.injury h4 .site{color:var(--warn)}
+.injury p{margin:6px 0;color:var(--muted);line-height:1.75;font-size:14.5px}
+.injury p b{color:var(--text)}
+.linkbtn{min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--lime);background:transparent;
+  color:var(--lime);font-weight:900;margin-top:8px}
+.notice{border:1px solid #4a3a14;background:#1c1708;border-radius:16px;padding:15px 17px;line-height:1.75;
+  color:#f0dfae;font-size:14px;margin-top:16px}
+.notice b{color:var(--warn)}
+/* quiz / cards */
+.setup label{display:block;font-weight:900;margin:16px 0 8px;font-size:15px}
+.setup label:first-child{margin-top:0}
+.qprog{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--muted);font-size:14px;font-weight:700}
+.qprog .pbar{flex:1}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 18px}
+.qtype{color:var(--lime);font-weight:900;font-size:13px;letter-spacing:.06em}
+.qtext{font-size:clamp(19px,4.6vw,24px);font-weight:900;line-height:1.6;margin:10px 0 4px}
+.qhint{color:var(--muted);line-height:1.7;margin:6px 0 0;font-size:14.5px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{min-height:60px;text-align:left;border-radius:15px;border:1.5px solid var(--line);background:var(--bg2);
+  padding:14px 16px;font-size:16.5px;font-weight:700;line-height:1.5;display:flex;gap:12px;align-items:center}
+.opt .abc{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted)}
+.opt.correct{border-color:var(--lime);background:rgba(198,245,46,.14)}
+.opt.correct .abc{background:var(--lime);color:#131a05;border-color:var(--lime)}
+.opt.wrong{border-color:var(--danger);background:rgba(255,133,102,.12)}
+.opt.wrong .abc{background:var(--danger);color:#2a0f06;border-color:var(--danger)}
+.opt:disabled{opacity:.92}
+.feedback{margin-top:16px;border-radius:16px;padding:16px 18px;line-height:1.8;font-size:15px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:rgba(198,245,46,.1);border:1px solid var(--lime2)}
+.feedback.bad{background:rgba(255,133,102,.09);border:1px solid #7a3a28}
+.feedback b.big{font-size:18px}
+.nextbtn{width:100%;min-height:62px;margin-top:14px;border:none;border-radius:16px;background:var(--lime);
+  color:#131a05;font-weight:900;font-size:18px;display:none}
+.nextbtn.show{display:block}
+.scorebig{font-size:64px;color:var(--lime);line-height:1;text-align:center}
+.flashwrap{perspective:1200px;margin-top:14px}
+.flash{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.3,1);cursor:pointer}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;
+  border:1.5px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;overflow:auto}
+.face.front{background:linear-gradient(160deg,#182010,#0d1109 65%);align-items:center;justify-content:center;text-align:center}
+.face.back{background:var(--panel);transform:rotateY(180deg)}
+.face .flabel{color:var(--lime);font-weight:900;font-size:13px;letter-spacing:.08em}
+.face .fname{font-size:clamp(34px,8vw,48px);font-weight:900;margin:12px 0 4px;line-height:1.25}
+.face .fen{color:var(--faint);letter-spacing:.05em}
+.face .fq{margin-top:18px;color:var(--muted);line-height:1.7}
+.face .tap{margin-top:auto;padding-top:16px;color:var(--faint);font-size:13px}
+.face h4{margin:14px 0 4px;color:var(--lime);font-size:14px}
+.face h4:first-of-type{margin-top:6px}
+.face p{margin:0;line-height:1.75;font-size:15px}
+.cardbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cardbtns button{min-height:62px;border-radius:16px;font-weight:900;font-size:17px;border:1.5px solid var(--line);background:var(--panel2)}
+.cardbtns .know{background:var(--lime);color:#131a05;border-color:var(--lime)}
+.cardbtns .still{color:var(--warn);border-color:#5a4517}
+.navrow{display:flex;gap:10px;margin-top:10px}
+.navrow button{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:800}
+/* record */
+.prow{display:grid;grid-template-columns:92px 1fr 64px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #1c2214}
+.prow:last-child{border-bottom:none}
+.prow b{font-size:15px}
+.prow small{color:var(--muted);text-align:right;font-size:13px}
+.reviewitem{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;margin-top:10px;text-align:left;width:100%}
+.reviewitem b{font-size:17px;display:block}
+.reviewitem span{color:var(--muted);font-size:13px;line-height:1.55;display:block;margin-top:2px}
+.reviewitem .miss{margin-left:auto;flex:none;text-align:center;color:var(--danger);font-weight:900}
+.reviewitem .miss small{display:block;color:var(--faint);font-weight:500;font-size:11px}
+textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);
+  padding:13px;font-size:13px;line-height:1.6;resize:vertical}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:54px;padding:12px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);font-weight:900;font-size:15.5px}
+.btn.primary{background:var(--lime);color:#131a05;border-color:var(--lime)}
+.btn.danger{color:var(--danger);border-color:#5c2d1f}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--lime);color:#131a05;font-weight:900;padding:14px 22px;border-radius:18px;opacity:0;pointer-events:none;
+  transition:.3s;z-index:80;box-shadow:0 12px 32px rgba(0,0,0,.5);width:max-content;max-width:92vw;text-align:center;line-height:1.55}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* detail overlay */
+.overlay{position:fixed;inset:0;background:rgba(3,4,2,.72);z-index:60;display:none}
+.overlay.open{display:block}
+.sheet{position:absolute;inset:auto 0 0 0;max-height:94dvh;overflow:auto;background:#0e120b;border-top:2px solid var(--lime);
+  border-radius:26px 26px 0 0;padding:10px 18px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheetin{max-width:820px;margin:0 auto}
+.grab{width:52px;height:5px;border-radius:99px;background:#39432a;margin:6px auto 14px}
+.sheethead{display:flex;gap:12px;align-items:flex-start}
+.sheethead h3{font-size:clamp(28px,6vw,38px);margin:0;line-height:1.25}
+.sheethead .en{color:var(--faint);margin-top:3px;letter-spacing:.04em}
+.closebtn{margin-left:auto;flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel2);font-size:22px;font-weight:900}
+.plain{background:rgba(198,245,46,.09);border:1px solid var(--lime-dim);border-radius:16px;padding:16px 18px;
+  line-height:1.85;font-size:16px;margin:16px 0}
+.plain b{color:var(--lime)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ditem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.ditem h4{margin:0 0 3px;font-size:16px;color:var(--lime)}
+.ditem h4 small{color:var(--faint);font-weight:500;font-size:12px;display:block;margin-top:2px;line-height:1.5}
+.ditem p{margin:7px 0 0;line-height:1.8;font-size:15px}
+.ditem.wide{grid-column:1/-1}
+.trainlist{margin:8px 0 0;padding:0;list-style:none}
+.trainlist li{padding:9px 0 9px 30px;position:relative;line-height:1.65;border-bottom:1px dashed #26301a}
+.trainlist li:last-child{border-bottom:none}
+.trainlist li::before{content:"▸";position:absolute;left:6px;color:var(--lime);font-weight:900}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(9,11,7,.94);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottomnav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.navbtn{min-height:58px;border:none;background:transparent;border-radius:14px;color:var(--muted);
+  font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:6px 2px}
+.navbtn .nic{font-size:22px;line-height:1}
+.navbtn.on{color:var(--lime);background:rgba(198,245,46,.1)}
+.navbtn .badge{position:absolute;top:4px;right:calc(50% - 24px);background:var(--danger);color:#2a0f06;
+  font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:760px){
+  .learntop{grid-template-columns:1fr}
+  .figure{max-width:200px}
+  .infogrid{grid-template-columns:1fr}
+  .musclelist,.gloss{grid-template-columns:1fr}
+  .sportgrid{grid-template-columns:repeat(2,1fr)}
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .dgrid{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr auto}
+  .ring,.ringwrap{width:92px;height:92px}
+  .ringcenter b{font-size:24px}
+}
+@media (max-width:420px){
+  .quick{grid-template-columns:1fr}
+  .regiongrid{grid-template-columns:1fr 1fr}
+  .regioncard{padding:13px;min-height:108px}
+  .regioncard b{font-size:17px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- ============ 学ぶ ============ -->
+<section class="view on" id="view-learn">
+  <div class="hero">
+    <div>
+      <h1>今日はどこを<br><span class="lime">学ぶ？</span></h1>
+      <p>筋肉・骨・関節を部位ごとに、起始・停止・作用・支配神経・鍛え方まで。専門用語は毎回、やさしい言葉で説明するよ。</p>
+    </div>
+    <div class="ringbox">
+      <div class="ringwrap">
+        <svg class="ring" viewBox="0 0 112 112" aria-hidden="true">
+          <circle class="track" cx="56" cy="56" r="48"></circle>
+          <circle class="bar" id="ringBar" cx="56" cy="56" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"></circle>
+        </svg>
+        <div class="ringcenter"><b class="num" id="ringPct">0%</b><span>学習の進み具合</span></div>
+      </div>
+      <small id="ringSub">まだ始めたばかり</small>
+    </div>
+  </div>
+
+  <div class="statgrid">
+    <div class="stat"><b class="num" id="stLearned">0</b><span>学んだ筋肉<br>（全<span id="stTotal">0</span>個）</span></div>
+    <div class="stat"><b class="num" id="stKnown">0</b><span>カードで<br>「覚えた」</span></div>
+    <div class="stat"><b class="num" id="stAcc">—</b><span>クイズ正答率</span></div>
+    <div class="stat"><b class="num" id="stReview">0</b><span>復習待ちの<br>問題</span></div>
+  </div>
+
+  <div class="quick">
+    <button class="bigbtn primary" id="quickQuiz"><span class="ic">🎯</span><span>クイズを始める<small>名前当て・作用当てなど全4種</small></span></button>
+    <button class="bigbtn" id="quickReview"><span class="ic">🔁</span><span>間違えた問題を復習<small id="quickReviewSub">間違えると、ここにたまるよ</small></span></button>
+  </div>
+
+  <h2 class="sec">部位から学ぶ</h2>
+  <p class="secsub">体の図の丸、または部位カードをタップしてね。肩・肘・体幹・股関節・膝・足首の6部位。</p>
+  <div class="learntop">
+    <div class="bodymap">
+      <h3>体の図から選ぶ</h3>
+      <p>丸の場所が、その部位のおおよその位置だよ。</p>
+      <div class="figure" id="figure">
+        <svg viewBox="0 0 200 340" aria-hidden="true">
+          <circle cx="100" cy="30" r="20" fill="#1a2113" stroke="#3d4a28" stroke-width="2"/>
+          <path d="M72 58 Q100 48 128 58 L122 138 Q100 146 78 138 Z" fill="#1a2113" stroke="#3d4a28" stroke-width="2"/>
+          <path d="M74 62 L44 118 L34 168" fill="none" stroke="#3d4a28" stroke-width="17" stroke-linecap="round"/>
+          <path d="M126 62 L156 118 L166 168" fill="none" stroke="#3d4a28" stroke-width="17" stroke-linecap="round"/>
+          <path d="M86 142 L80 224 L78 306" fill="none" stroke="#3d4a28" stroke-width="19" stroke-linecap="round"/>
+          <path d="M114 142 L120 224 L122 306" fill="none" stroke="#3d4a28" stroke-width="19" stroke-linecap="round"/>
+          <path d="M66 314 L92 314 M108 314 L134 314" stroke="#3d4a28" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="regiongrid" id="regionGrid"></div>
+  </div>
+
+  <div class="searchrow">
+    <input id="search" type="search" placeholder="筋肉を検索（例：三角筋、ハム、腹横筋）" aria-label="筋肉を検索">
+  </div>
+  <div id="regionDetail"></div>
+
+  <h2 class="sec">用語ミニ辞典</h2>
+  <p class="secsub">解剖学でよく出る言葉を、やさしい言葉で。分からなくなったらここに戻ってきてね。</p>
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<!-- ============ 種目 ============ -->
+<section class="view" id="view-sports">
+  <h2 class="sec" style="margin-top:6px">種目別・ケガの多い部位</h2>
+  <p class="secsub">競技ごとに、負担がかかりやすい場所と、その理由・予防の考え方をまとめたよ。気になる部位はタップで筋肉の学習に飛べるよ。</p>
+  <div class="sportgrid" id="sportGrid"></div>
+  <div id="sportDetail"></div>
+  <div class="notice"><b>大切な注意：</b>ここにあるケガの情報は、予防と学習のための一般的な知識だよ。診断（「これは○○のケガだ」と決めること）ではないよ。痛みが強い・長く続く・腫れやしびれがあるときは、自己判断せず医師や理学療法士などの専門家に診てもらってね。</div>
+</section>
+
+<!-- ============ クイズ ============ -->
+<section class="view" id="view-quiz">
+  <h2 class="sec" style="margin-top:6px">クイズ</h2>
+  <p class="secsub">1回10問。間違えた筋肉は自動で「復習」にたまるよ。正解すると復習リストから消えていくよ。</p>
+  <div id="quizSetup" class="panel setup">
+    <label>問題の種類</label>
+    <div class="chips" id="quizModes"></div>
+    <label>部位</label>
+    <div class="chips" id="quizRegions"></div>
+    <button class="nextbtn show" id="startQuiz">クイズを始める（10問）</button>
+  </div>
+  <div id="quizPlay" style="display:none">
+    <div class="qprog"><span id="qCount">1 / 10</span><div class="pbar"><i id="qBar" style="width:0%"></i></div><span id="qScore">正解 0</span></div>
+    <div class="qcard">
+      <div class="qtype" id="qType"></div>
+      <div class="qtext" id="qText"></div>
+      <p class="qhint" id="qHint"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <button class="nextbtn" id="qNext">次の問題へ</button>
+    </div>
+    <div class="navrow"><button id="quitQuiz">クイズをやめる</button></div>
+  </div>
+  <div id="quizResult" style="display:none">
+    <div class="qcard" style="text-align:center">
+      <div class="qtype">結果</div>
+      <div class="scorebig num" id="resultScore">0 / 10</div>
+      <p class="qhint" id="resultMsg" style="text-align:center"></p>
+      <div id="resultWrong" style="text-align:left"></div>
+      <button class="nextbtn show" id="retryQuiz">もう一度クイズ</button>
+      <div class="navrow"><button id="goReviewBtn">復習リストを見る</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ カード ============ -->
+<section class="view" id="view-cards">
+  <h2 class="sec" style="margin-top:6px">フラッシュカード</h2>
+  <p class="secsub">筋肉の名前を見て、答えを思い出してからカードをタップ。思い出せたら「覚えた」、あやしかったら「まだ」で復習に回そう。</p>
+  <div class="panel setup" style="margin-top:0">
+    <label>部位</label>
+    <div class="chips" id="cardRegions"></div>
+    <label>思い出す内容</label>
+    <div class="chips" id="cardModes"></div>
+  </div>
+  <div class="qprog" style="margin-top:16px"><span id="cardCount"></span><div class="pbar"><i id="cardBar" style="width:0%"></i></div><span id="cardKnown"></span></div>
+  <div class="flashwrap">
+    <div class="flash" id="flash" role="button" tabindex="0" aria-label="カードをめくる">
+      <div class="face front" id="faceFront"></div>
+      <div class="face back" id="faceBack"></div>
+    </div>
+  </div>
+  <div class="cardbtns">
+    <button class="still" id="cardStill">まだ あやしい</button>
+    <button class="know" id="cardKnow">覚えた ✓</button>
+  </div>
+  <div class="navrow">
+    <button id="cardPrev">← 前へ</button>
+    <button id="cardShuffle">🔀 シャッフル</button>
+    <button id="cardNext">次へ →</button>
+  </div>
+</section>
+
+<!-- ============ 記録・復習 ============ -->
+<section class="view" id="view-record">
+  <h2 class="sec" style="margin-top:6px">記録と復習</h2>
+  <p class="secsub">進み具合はこの端末に自動で保存されるよ（localStorage＝ブラウザの中の保存場所）。機種変更や消えたときのために、下のコードで書き出しもできるよ。</p>
+  <div class="panel" style="margin-top:0">
+    <h3>部位ごとの進み具合</h3>
+    <div id="regionProgress"></div>
+  </div>
+  <div class="panel">
+    <h3>復習リスト（<span id="reviewCount">0</span>件）</h3>
+    <p class="lead">クイズで間違えた筋肉と、カードで「まだ」にした筋肉がここにたまるよ。タップすると詳しく見られるよ。</p>
+    <div id="reviewList"></div>
+    <button class="nextbtn" id="startReviewQuiz">復習クイズを始める</button>
+  </div>
+  <div class="panel">
+    <h3>進捗の書き出し・読み込み</h3>
+    <p class="lead">「書き出す」を押すとコードが出るよ。コピーしてメモに貼っておけば、別の端末でも「読み込む」で続きから使えるよ。</p>
+    <textarea class="code" id="progressCode" placeholder="ここに進捗コードが表示されるよ／読み込むときはコードを貼ってね"></textarea>
+    <div class="btnrow">
+      <button class="btn primary" id="exportBtn">書き出す</button>
+      <button class="btn" id="copyBtn">コピーする</button>
+      <button class="btn" id="importBtn">読み込む</button>
+      <button class="btn danger" id="resetBtn">進捗を全部消す</button>
+    </div>
+  </div>
+  <div class="notice"><b>ケガ情報について：</b>このアプリのケガ・トレーニング情報は予防と学習用で、診断や治療の代わりにはならないよ。痛みがあるときは無理せず専門家に相談してね。</div>
+</section>
+</main>
+
+<!-- 筋肉の詳しい説明 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="筋肉の詳しい説明">
+  <div class="sheet" id="sheet"><div class="sheetin" id="sheetIn"></div></div>
+</div>
+
+<nav class="bottomnav" aria-label="メインメニュー">
+  <div class="in">
+    <button class="navbtn on" data-view="learn"><span class="nic">🦴</span>学ぶ</button>
+    <button class="navbtn" data-view="sports"><span class="nic">🏟️</span>種目</button>
+    <button class="navbtn" data-view="quiz"><span class="nic">🎯</span>クイズ</button>
+    <button class="navbtn" data-view="cards"><span class="nic">🃏</span>カード</button>
+    <button class="navbtn" data-view="record"><span class="nic">📈</span>記録<span class="badge" id="navBadge" style="display:none">0</span></button>
+  </div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= データ ================= */
+var REGIONS=[
+ {id:"shoulder",name:"肩",icon:"💪",sub:"投げる・腕を上げる中心",x:33,y:19,
+  lead:"肩は、腕を大きく動かせる代わりに不安定な関節。骨同士のはまりが浅いぶん、まわりの筋肉（とくに腱板＝けんばん、肩を安定させる4つの筋肉）が頑張って支えているよ。投球では、腕を振り下ろす力と、振った腕を止めるブレーキの両方が大事。",
+  bones:"上腕骨（腕の骨）、肩甲骨（背中の平たい骨）、鎖骨（首の下の骨）",
+  joint:"肩甲上腕関節（球関節＝ボールと受け皿の形で、ぐるぐる回せる）＋肩甲骨と胸郭の滑り",
+  moves:"屈曲（前へ上げる）・伸展（後ろへ引く）・外転（横へ開く）・内転（体に寄せる）・内旋／外旋（腕のひねり）",
+  lig:"関節唇（受け皿の縁のクッション）、関節包、烏口肩峰靭帯など。安定の主役は腱板（棘上筋・棘下筋・小円筋・肩甲下筋）。",
+  baseball:"投球では外旋（腕を外にひねる）から内旋（内側にひねり込む）へ一気に切り替わる。棘下筋などの外旋筋が「ブレーキ役」として鍛えどころ。"},
+ {id:"elbow",name:"肘・前腕",icon:"🦾",sub:"曲げる・伸ばす・ひねる",x:16,y:40,
+  lead:"肘は曲げ伸ばしが得意な蝶番（ちょうつがい）のような関節。前腕（肘から手首の間）の2本の骨が交差することで、手のひらを上・下に返す「回内・回外」もできるよ。投球では肘の内側に強い引っ張りがかかる。",
+  bones:"上腕骨、橈骨（親指側の前腕の骨）、尺骨（小指側の前腕の骨）",
+  joint:"腕尺関節・腕橈関節（曲げ伸ばし）＋近位・遠位橈尺関節（手のひらの返し）",
+  moves:"屈曲（曲げる）・伸展（伸ばす）・回内（手のひらを下へ）・回外（手のひらを上へ）",
+  lig:"内側側副靭帯（UCL。投球で肘内側を支える大事な靭帯）、外側側副靭帯、輪状靭帯。",
+  baseball:"投球の加速期に肘内側へ大きな外反ストレス（肘が外に開こうとする力）がかかる。円回内筋や手首の屈筋群が内側を守る助けになる。"},
+ {id:"trunk",name:"体幹",icon:"🧱",sub:"体の土台・力の伝達路",x:50,y:33,
+  lead:"体幹は、腕や脚の力をつなぐ土台。下半身で作った力を、体幹を通して腕へ伝えるのが投球や打撃のキモ。腹筋だけでなく、背中・横腹・横隔膜（呼吸の筋肉）まで含めた「筒」で支えるイメージだよ。",
+  bones:"脊柱（背骨。頸椎・胸椎・腰椎・仙骨）、肋骨、胸骨、骨盤",
+  joint:"椎間関節（背骨同士の小さな関節）＋椎間板（背骨の間のクッション）",
+  moves:"屈曲（前かがみ）・伸展（反らす）・側屈（横に倒す）・回旋（ひねる）",
+  lig:"前縦靭帯・後縦靭帯・黄色靭帯など。腹圧（お腹の中の圧力）も安定に大きく関わる。",
+  baseball:"投球・打撃では骨盤→体幹→肩→肘→手首の順に回転が伝わる（運動連鎖）。体幹の回旋と、そのブレーキ（抗回旋）の両方が大事。"},
+ {id:"hip",name:"股関節",icon:"🦵",sub:"走る・跳ぶ・蹴るのエンジン",x:63,y:47,
+  lead:"股関節は、体で一番大きな筋肉たちが集まる場所。走る・跳ぶ・蹴る・投げる、全部の土台になるよ。骨盤を水平に保つ中殿筋が弱いと、膝が内側に入りやすくなる。",
+  bones:"大腿骨（太ももの骨）、骨盤（寛骨・仙骨）",
+  joint:"股関節（球関節。肩よりはまりが深く安定している）",
+  moves:"屈曲（太ももを上げる）・伸展（後ろへ蹴る）・外転（横へ開く）・内転（閉じる）・内旋／外旋（ひねり）",
+  lig:"腸骨大腿靭帯（体で最も強い靭帯の一つ）、関節唇、恥骨大腿靭帯・坐骨大腿靭帯。",
+  baseball:"投球の踏み込み脚は股関節で体を受け止め、軸脚は大殿筋で押し出す。下半身の力が球速の土台になる。"},
+ {id:"knee",name:"膝",icon:"🦿",sub:"受け止める・方向を変える",x:37,y:68,
+  lead:"膝は、曲げ伸ばしが中心の関節。でも実は少しだけひねりも起きていて、靭帯と半月板（クッション）が守っているよ。着地や切り返しで、膝が内側に入る動き（ニーイン）がケガのリスクと関係する。",
+  bones:"大腿骨、脛骨（すねの骨）、膝蓋骨（膝のお皿）、腓骨（すねの外側の細い骨）",
+  joint:"大腿脛骨関節（曲げ伸ばし）＋膝蓋大腿関節（お皿の滑り）",
+  moves:"屈曲（曲げる）・伸展（伸ばす）。曲げた状態では少し回旋（ひねり）もできる。",
+  lig:"前十字靭帯（ACL。脛骨が前にずれるのを防ぐ）、後十字靭帯（PCL）、内側・外側側副靭帯、内側・外側半月板。",
+  baseball:"投球の踏み込み・打撃の体重移動・守備の切り返しで大腿四頭筋がブレーキ役。膝だけでなく股関節・足首とセットで見るのが大事。"},
+ {id:"ankle",name:"足首・足",icon:"🦶",sub:"地面との接点・バネの要",x:63,y:92,
+  lead:"足首と足は、地面からの力を最初に受ける場所。アーチ（土踏まずの弓なりの形）がバネの役割をして、衝撃を吸収して推進力に変えるよ。捻挫（ねんざ）が一番多い関節でもある。",
+  bones:"脛骨・腓骨、距骨（足首の要の骨）、踵骨（かかと）、舟状骨・楔状骨・立方骨、中足骨、趾骨（足の指の骨）",
+  joint:"距腿関節（背屈・底屈）＋距骨下関節（内返し・外返し）＋足部の小さな関節たち",
+  moves:"背屈（つま先を上げる）・底屈（つま先を下げる）・内反（足裏を内側へ）・外反（足裏を外側へ）",
+  lig:"外側：前距腓靭帯・踵腓靭帯（捻挫で傷めやすい）。内側：三角靭帯。アキレス腱はふくらはぎの腱。",
+  baseball:"踏み込み足の安定と、軸足の蹴り出し（底屈）が投球・打撃・走塁の土台。足首の背屈の硬さはしゃがみ込みや守備姿勢にも影響する。"}
+];
+/* 筋肉データ: r=部位 n=名前 e=英語 o=起始 i=停止 a=作用 nv=支配神経 p=やさしい説明 s=スポーツとの関連 t=鍛え方 tp=鍛えるポイント */
+var MUSCLES=[
+/* ---- 肩 ---- */
+{r:"shoulder",n:"三角筋",e:"Deltoid",o:"鎖骨の外側1/3、肩峰（肩の天井の骨）、肩甲棘（肩甲骨の背中の出っ張り）",i:"上腕骨の三角筋粗面（腕の骨の外側の真ん中あたり）",a:"肩の外転（腕を横へ開く）。前部は屈曲・内旋、後部は伸展・外旋も助ける",nv:"腋窩神経（C5–C6）",
+ p:"肩の丸みを作る、目立つ筋肉。腕を横に持ち上げる主役だよ。",s:"投球で腕を振り上げる土台。ただし肩の安定は腱板の仕事なので、三角筋だけ鍛えても肩は安定しない。",
+ t:["サイドレイズ（軽いダンベルで横へ開く）","ショルダープレス","フロントレイズ／リアレイズ（前部・後部）"],tp:"重さより、肩をすくめずに三角筋で上げる感覚を優先。反動を使わない。"},
+{r:"shoulder",n:"棘上筋",e:"Supraspinatus",o:"肩甲骨の棘上窩（肩甲棘の上のくぼみ）",i:"上腕骨の大結節の上部（腕の骨の頭の外側）",a:"肩の外転の開始（腕を開き始める）と、上腕骨頭を関節に押し付けて安定させる",nv:"肩甲上神経（C5–C6）",
+ p:"腱板（肩を安定させる4筋肉）の1つ。腕を開く最初の動きと、肩の骨を正しい位置に保つ係。",s:"投球で腕を上げる局面で働く。肩のインピンジメント（挟み込み）で傷めやすい場所でもある。",
+ t:["スキャプションレイズ（斜め前45°へ軽く上げる）","バンドでの外旋（軽負荷）"],tp:"軽い負荷でゆっくり。痛みが出る角度では無理しない。"},
+{r:"shoulder",n:"棘下筋",e:"Infraspinatus",o:"肩甲骨の棘下窩（肩甲棘の下の広い面）",i:"上腕骨の大結節の中部",a:"肩の外旋（腕を外側へひねる）。上腕骨頭の安定にも働く",nv:"肩甲上神経（C5–C6）",
+ p:"腱板の1つで、外旋の主役。投げた腕にブレーキをかける大事な筋肉。",s:"投球のフォロースルーで腕の減速を担う。投手の肩のケガ予防で最重要クラス。",
+ t:["バンド外旋（肘を体につけて外へ開く）","サイドライイング外旋（横向きに寝てダンベル）","90°外転位での外旋（投球姿勢に近い形）"],tp:"肘の位置を固定して、肩のひねりだけで動かす。軽負荷・高回数が基本。"},
+{r:"shoulder",n:"小円筋",e:"Teres Minor",o:"肩甲骨の外側縁の上部",i:"上腕骨の大結節の下部",a:"肩の外旋と内転の補助、上腕骨頭の安定",nv:"腋窩神経（C5–C6）",
+ p:"腱板の1つ。棘下筋の相棒として、外旋と肩の安定を助ける小さな筋肉。",s:"棘下筋と一緒に投球のブレーキ役。外旋トレーニングでまとめて鍛えられる。",
+ t:["バンド外旋","サイドライイング外旋"],tp:"棘下筋とセットで考えてOK。肩甲骨を寄せた姿勢を保つ。"},
+{r:"shoulder",n:"肩甲下筋",e:"Subscapularis",o:"肩甲骨の前面（肋骨側の面）全体",i:"上腕骨の小結節（腕の骨の頭の前側）",a:"肩の内旋（腕を内側へひねる）。上腕骨頭を前から安定させる",nv:"上・下肩甲下神経（C5–C7）",
+ p:"腱板の中で一番大きく、唯一「前側」にある筋肉。内旋の主役。",s:"投球の加速期、腕を内側へひねり込む動きに関わる。外旋筋とのバランスが大事。",
+ t:["バンド内旋（肘を体につけて内へ閉じる）","ベアハグ（腕を前に伸ばして内側へ寄せる）"],tp:"外旋ばかり鍛えず内旋も。ただし投手は内旋が強くなりがちなので、外旋との比率を意識。"},
+{r:"shoulder",n:"大胸筋",e:"Pectoralis Major",o:"鎖骨の内側半分、胸骨、上の肋軟骨",i:"上腕骨の大結節稜（結節間溝の外側の縁）",a:"肩の内転・内旋・屈曲の補助（腕を体の前で閉じる動き）",nv:"内側・外側胸筋神経（C5–T1）",
+ p:"胸の大きな筋肉。腕を前で閉じたり、押したりする動きの主役。",s:"投球の加速や打撃の押し込みに関わる。硬くなると肩が前に出やすいのでストレッチも大事。",
+ t:["ベンチプレス","腕立て伏せ（プッシュアップ）","ダンベルフライ／ケーブルフライ"],tp:"肩甲骨を寄せて下げる姿勢で押す。肩の前が痛いときは可動域を調整。"},
+{r:"shoulder",n:"広背筋",e:"Latissimus Dorsi",o:"下部胸椎〜腰椎の棘突起、胸腰筋膜、腸骨稜、下部の肋骨",i:"上腕骨の結節間溝の底",a:"肩の伸展・内転・内旋（腕を上から下へ引く動き）",nv:"胸背神経（C6–C8）",
+ p:"背中の大きな筋肉。「引く」動きの主役で、体幹と腕をつなぐ。",s:"投球では腕を振り下ろす力と、体幹から腕への力の伝達に関わる。懸垂ができる投手は強い。",
+ t:["懸垂（チンニング）","ラットプルダウン","ベントオーバーロウ／シーテッドロウ"],tp:"腕で引かず、肩甲骨を下げる動きから始める意識で。"},
+{r:"shoulder",n:"前鋸筋",e:"Serratus Anterior",o:"第1〜第8（第9）肋骨の外側面",i:"肩甲骨の内側縁の前面",a:"肩甲骨の外転（前に押し出す）と上方回旋（腕を上げる時に肩甲骨を回す）",nv:"長胸神経（C5–C7）",
+ p:"脇の下のギザギザした筋肉。肩甲骨を肋骨に貼り付けて、腕を上げる土台を作る。",s:"投球で腕を高く上げるには肩甲骨の上方回旋が必須。前鋸筋が弱いと肩が詰まりやすい。",
+ t:["プッシュアッププラス（腕立てで最後に肩甲骨を押し出す）","ウォールスライド","ランドマインプレス"],tp:"肩甲骨が浮かない（翼状にならない）範囲で、押し出す感覚を覚える。"},
+/* ---- 肘・前腕 ---- */
+{r:"elbow",n:"上腕二頭筋",e:"Biceps Brachii",o:"長頭：肩甲骨の関節上結節／短頭：烏口突起（肩甲骨の前側の突起）",i:"橈骨粗面と上腕二頭筋腱膜（前腕の筋膜）",a:"肘の屈曲、手のひらを上へ返す回外、肩の屈曲の補助",nv:"筋皮神経（C5–C6）",
+ p:"力こぶの筋肉。肘を曲げるだけでなく、手のひらを返す動きでも強く働く。",s:"投球のフォロースルーで肘が伸び切るのを止めるブレーキにもなる。",
+ t:["ダンベルカール","インクラインカール","懸垂（逆手）"],tp:"肘の位置を固定し、反動を使わない。回外（ひねり）を加えると効きが増す。"},
+{r:"elbow",n:"上腕三頭筋",e:"Triceps Brachii",o:"長頭：肩甲骨の関節下結節／外側頭・内側頭：上腕骨の後面",i:"尺骨の肘頭（肘の後ろの出っ張り）",a:"肘の伸展（肘を伸ばす）。長頭は肩の伸展・内転も助ける",nv:"橈骨神経（C6–C8、主にC7）",
+ p:"二の腕の裏側。肘を伸ばす唯一の主役で、押す動き全般に関わる。",s:"投球でボールを離す直前の肘の伸展、打撃の押し込み、ベンチプレスの仕上げ。",
+ t:["ケーブルプッシュダウン","オーバーヘッドエクステンション（長頭狙い）","ナローベンチプレス／ディップス"],tp:"肘を体の横に固定。長頭は肩を上げた姿勢で伸ばすとよく効く。"},
+{r:"elbow",n:"上腕筋",e:"Brachialis",o:"上腕骨の前面の下半分",i:"尺骨粗面と鉤状突起（尺骨の前側）",a:"肘の屈曲（手のひらの向きに関係なく曲げる）",nv:"筋皮神経（C5–C6）",
+ p:"二頭筋の下に隠れている、肘を曲げる「本当の主役」。手の向きに左右されない。",s:"投球のブレーキや、バット・グラブを保持する場面で地味に働く。",
+ t:["ハンマーカール","リバースカール","プリーチャーカール"],tp:"手のひらを向かい合わせ（中間位）にすると二頭筋より上腕筋が働きやすい。"},
+{r:"elbow",n:"腕橈骨筋",e:"Brachioradialis",o:"上腕骨の外側上顆稜（肘の外側の上の縁）",i:"橈骨の茎状突起（手首の親指側）",a:"肘の屈曲（とくに手のひらが向かい合わせの時）、回内・回外の中間位へ戻す",nv:"橈骨神経（C5–C6）",
+ p:"前腕の親指側の太い筋肉。肘を曲げる助けと、前腕の位置を整える係。",s:"バットやボールを握る場面、投球後の腕の制御に関わる。",
+ t:["ハンマーカール","リバースカール"],tp:"中間位（親指が上）でカールするのが基本形。"},
+{r:"elbow",n:"円回内筋",e:"Pronator Teres",o:"上腕骨の内側上顆と尺骨の鉤状突起",i:"橈骨の外側面の中央",a:"前腕の回内（手のひらを下へ返す）、肘の屈曲の補助",nv:"正中神経（C6–C7）",
+ p:"手のひらを下に向ける筋肉。肘の内側から前腕を斜めに走る。",s:"投球で肘の内側（UCL）を守る筋肉群の一つ。リリース時の回内にも関わる。",
+ t:["ハンマー回内（ハンマーを持ってゆっくり倒す）","ダンベル回内・回外"],tp:"軽い負荷でゆっくり。肘の内側に痛みがあるときは無理しない。"},
+{r:"elbow",n:"橈側手根屈筋",e:"Flexor Carpi Radialis",o:"上腕骨の内側上顆（肘の内側の出っ張り）",i:"第2・第3中手骨の底（手の甲の骨の付け根）",a:"手首の屈曲と橈屈（親指側へ倒す）",nv:"正中神経（C6–C7）",
+ p:"手首を曲げる筋肉の一つ。肘の内側から手首の親指側へ走る。",s:"投球で肘内側を支える「屈筋回内筋群」の一員。ボールを握る力にも関わる。",
+ t:["リストカール（手首の屈曲）","グリップトレーニング"],tp:"前腕を台に固定し、手首だけを動かす。反動なしで。"},
+{r:"elbow",n:"総指伸筋",e:"Extensor Digitorum",o:"上腕骨の外側上顆（肘の外側の出っ張り）",i:"第2〜第5指の伸筋腱膜（指の背側）",a:"指の伸展（指を開く）、手首の伸展の補助",nv:"後骨間神経（橈骨神経の枝、C7–C8）",
+ p:"指を開く筋肉。肘の外側から手の甲へ走る。握る筋肉とのバランスが大事。",s:"ボールを離す瞬間の指の動きや、握りすぎのバランス調整に関わる。テニス肘（外側上顆炎）の関係部位。",
+ t:["リバースリストカール（手首を反らす）","指開きバンドエクササイズ"],tp:"握るトレーニングばかりにならないよう、開く側も鍛える。"},
+/* ---- 体幹 ---- */
+{r:"trunk",n:"腹直筋",e:"Rectus Abdominis",o:"恥骨稜・恥骨結合（骨盤の前側）",i:"剣状突起（胸骨の下端）と第5〜第7肋軟骨",a:"体幹の屈曲（前かがみ）、骨盤の後傾",nv:"肋間神経（T6–T12）",
+ p:"いわゆる「シックスパック」。体を前に丸める筋肉。",s:"投球・打撃で体幹を前に倒し込む局面や、姿勢保持に関わる。ただし体幹の安定は腹直筋だけでは作れない。",
+ t:["クランチ","ケーブルクランチ","ハンギングレッグレイズ"],tp:"腰を反らさず、肋骨と骨盤を近づける意識で丸める。"},
+{r:"trunk",n:"外腹斜筋",e:"External Oblique",o:"第5〜第12肋骨の外側面",i:"白線（お腹の真ん中の線）、恥骨結節、腸骨稜",a:"体幹の回旋（反対側へひねる）、側屈、屈曲の補助",nv:"肋間神経（T6–T12）",
+ p:"横腹の表面の筋肉。体をひねる動きの主役の一つ。",s:"投球・打撃の回旋パワーの源。ひねる力と、ひねりを止める力の両方で大事。",
+ t:["ケーブルローテーション","サイドプランク","ロシアンツイスト（軽負荷）"],tp:"骨盤を固定して胸郭からひねる。腰だけでひねらない。"},
+{r:"trunk",n:"内腹斜筋",e:"Internal Oblique",o:"鼠径靭帯、腸骨稜、胸腰筋膜",i:"第10〜第12肋骨、白線",a:"体幹の回旋（同じ側へひねる）、側屈、腹圧を高める",nv:"肋間神経・腸骨下腹神経など（T8–L1）",
+ p:"外腹斜筋の下にある筋肉。外腹斜筋と逆向きに走り、協力してひねりを作る。",s:"投球の回旋と体幹の安定。腹横筋と一緒に「天然のコルセット」を作る。",
+ t:["パロフプレス（ひねりに耐える）","ケーブルローテーション","サイドプランク"],tp:"「ひねる」だけでなく「ひねられないように耐える」練習が競技に効く。"},
+{r:"trunk",n:"腹横筋",e:"Transversus Abdominis",o:"第7〜第12肋軟骨、胸腰筋膜、腸骨稜、鼠径靭帯",i:"白線、恥骨稜",a:"腹圧を高める（お腹を筒状に締める）、体幹の安定",nv:"肋間神経など（T7–L1）",
+ p:"腹筋の一番深い層。コルセットのようにお腹を締めて、背骨を守る。",s:"投げる・打つ・走る、すべての動きの土台。手足が動く前に先に働くと言われる。",
+ t:["ドローイン（お腹を薄くへこませる）","デッドバグ","360°呼吸（肋骨を全方向に広げる呼吸）"],tp:"息を止めずに締める感覚を覚える。強い力みより、呼吸とセットで。"},
+{r:"trunk",n:"脊柱起立筋",e:"Erector Spinae",o:"仙骨、腸骨稜、腰椎・胸椎の棘突起など",i:"肋骨、胸椎・頸椎の横突起・棘突起、乳様突起（耳の後ろ）",a:"体幹の伸展（背中を反らす）、側屈、姿勢保持",nv:"脊髄神経の後枝（各レベル）",
+ p:"背骨の両側を縦に走る筋肉群。姿勢を保ち、体を起こす主役。",s:"投球の踏み込みや打撃で体が前に倒れすぎないよう支える。デッドリフトの主役の一つ。",
+ t:["バックエクステンション","デッドリフト／ルーマニアンデッドリフト","バードドッグ"],tp:"腰を反りすぎず、お尻（大殿筋）と一緒に使う感覚を。"},
+{r:"trunk",n:"多裂筋",e:"Multifidus",o:"仙骨、腰椎の乳頭突起、胸椎の横突起など",i:"2〜4つ上の椎骨の棘突起",a:"背骨の一つひとつの安定、伸展・回旋の微調整",nv:"脊髄神経の後枝（各レベル）",
+ p:"背骨のすぐ脇にある小さな筋肉群。背骨を1個ずつ安定させる「精密部品」。",s:"腰痛予防や体幹の細かい制御に関わる。大きな筋肉だけでは守れない部分。",
+ t:["バードドッグ（ゆっくり）","デッドバグ","四つ這いでの手足リーチ"],tp:"大きく動かさず、骨盤が揺れない範囲でゆっくり。"},
+{r:"trunk",n:"横隔膜",e:"Diaphragm",o:"剣状突起、下部肋骨・肋軟骨、第1〜第3腰椎",i:"中心腱（真ん中の腱の膜）",a:"吸気（息を吸う）の主役。腹圧を高めて体幹を安定させる",nv:"横隔神経（C3–C5）",
+ p:"胸とお腹の境目にある、ドーム型の呼吸の筋肉。体幹安定の天井の役割。",s:"呼吸が浅いと体幹の安定も落ちやすい。投球前のルーティン呼吸にも関わる。",
+ t:["腹式呼吸（お腹・脇腹・背中を広げる）","デッドバグ＋呼吸","90/90呼吸（仰向けで膝を曲げる姿勢）"],tp:"肩を上げず、肋骨の下部が横に広がる感覚を覚える。"},
+/* ---- 股関節 ---- */
+{r:"hip",n:"大殿筋",e:"Gluteus Maximus",o:"腸骨の後面、仙骨・尾骨、仙結節靭帯",i:"腸脛靭帯と大腿骨の殿筋粗面",a:"股関節の伸展（太ももを後ろへ蹴る）、外旋",nv:"下殿神経（L5–S2）",
+ p:"体で一番大きな筋肉の一つ。お尻の丸みを作り、前に進む力を生む。",s:"投球の軸脚の押し出し、打撃の回転、スプリントの推進力。球速の土台。",
+ t:["ヒップスラスト","スクワット","ルーマニアンデッドリフト／ブルガリアンスクワット"],tp:"腰を反らさず、お尻を締めてフィニッシュ。片脚種目も取り入れる。"},
+{r:"hip",n:"中殿筋",e:"Gluteus Medius",o:"腸骨の外側面（前殿筋線と後殿筋線の間）",i:"大腿骨の大転子の外側面（太ももの付け根の外側の出っ張り）",a:"股関節の外転（脚を横へ開く）、片脚立ちで骨盤を水平に保つ",nv:"上殿神経（L4–S1）",
+ p:"お尻の横の筋肉。片脚で立ったときに骨盤が落ちないよう支える。",s:"投球の踏み込み、守備の切り返し、走塁。弱いと膝が内側に入りやすい。",
+ t:["サイドライイングアブダクション（横向きで脚を開く）","モンスターウォーク（バンド歩き）","片脚バランス＋リーチ"],tp:"骨盤が回らない・傾かない範囲で。ゆっくり効かせる。"},
+{r:"hip",n:"腸腰筋",e:"Iliopsoas",o:"大腰筋：第12胸椎〜第5腰椎／腸骨筋：腸骨窩（骨盤の内側）",i:"大腿骨の小転子（太ももの付け根の内側）",a:"股関節の屈曲（太ももを持ち上げる）、体幹の屈曲の補助",nv:"腰神経叢（大腰筋）と大腿神経（腸骨筋）（L1–L3中心）",
+ p:"お腹の深いところから太ももの付け根へ走る、脚を持ち上げる主役。",s:"投球の脚の振り上げ、スプリントの脚の引き上げ、守備の一歩目。",
+ t:["レッグレイズ／ハンギングニーレイズ","ケーブルヒップフレクション","マーチング（その場で膝を高く上げる）"],tp:"腰を反らさず骨盤を安定させて脚を上げる。硬い人はストレッチも。"},
+{r:"hip",n:"大腿直筋",e:"Rectus Femoris",o:"下前腸骨棘（骨盤の前の出っ張り）と寛骨臼の上縁",i:"膝蓋骨を介して脛骨粗面（膝のお皿の下）",a:"股関節の屈曲と膝の伸展（二つの関節をまたぐ）",nv:"大腿神経（L2–L4）",
+ p:"太ももの前の真ん中。大腿四頭筋の中で唯一、股関節もまたぐ筋肉。",s:"キック・スプリント・投球の踏み込み。肉離れが起きやすい筋肉の一つ。",
+ t:["スクワット","レッグエクステンション","リバースノルディック（自重でゆっくり倒れる）"],tp:"伸ばされながら力を出す練習（遠心性）を少しずつ。"},
+{r:"hip",n:"ハムストリングス",e:"Hamstrings",o:"坐骨結節（お尻の下の骨）。大腿二頭筋短頭は大腿骨の粗線",i:"腓骨頭（外側）と脛骨の内側（鵞足まわり）",a:"股関節の伸展と膝の屈曲",nv:"坐骨神経（脛骨神経部・総腓骨神経部、L5–S2中心）",
+ p:"太ももの裏の筋肉群（大腿二頭筋・半腱様筋・半膜様筋）。走る速さと肉離れ予防の要。",s:"スプリントで脚が前に振り出されるのを止めるブレーキ。投球の下半身の安定にも。",
+ t:["ルーマニアンデッドリフト","レッグカール","ノルディックハムストリング（補助付きから）"],tp:"伸ばされながら耐える力（遠心性）が肉離れ予防の鍵。段階的に負荷を上げる。"},
+{r:"hip",n:"内転筋群",e:"Adductors",o:"恥骨・坐骨（骨盤の下側）",i:"大腿骨の粗線、内側上顆など",a:"股関節の内転（脚を閉じる）、屈曲・伸展の補助",nv:"閉鎖神経（L2–L4）中心、大内転筋の一部は坐骨神経",
+ p:"太ももの内側の筋肉群。脚を閉じる動きと、骨盤の安定を担う。",s:"守備の横移動、打撃の軸足の安定、サッカーのキック。鼠径部痛とも関係する。",
+ t:["コペンハーゲンプランク（段階的に）","ケーブルアダクション","ワイドスクワット"],tp:"いきなり高負荷にせず、内ももに違和感が出ない範囲から。"},
+/* ---- 膝 ---- */
+{r:"knee",n:"大腿四頭筋",e:"Quadriceps Femoris",o:"大腿直筋：下前腸骨棘／外側・内側・中間広筋：大腿骨の前面・外側面",i:"膝蓋骨を介して脛骨粗面",a:"膝の伸展（膝を伸ばす）。大腿直筋は股関節の屈曲も",nv:"大腿神経（L2–L4）",
+ p:"太ももの前の大きな筋肉群。膝を伸ばす唯一の主役で、着地の衝撃も吸収する。",s:"投球の踏み込み脚のブレーキ、ジャンプ・着地、打撃の下半身。",
+ t:["スクワット","レッグプレス","スパニッシュスクワット（膝に優しい形）"],tp:"膝が内側に入らない軌道で。内側広筋は最後まで伸ばし切る動きで働く。"},
+{r:"knee",n:"大腿二頭筋",e:"Biceps Femoris",o:"長頭：坐骨結節／短頭：大腿骨の粗線",i:"腓骨頭（膝の外側の下の出っ張り）",a:"膝の屈曲、脛骨の外旋、股関節の伸展（長頭）",nv:"坐骨神経（長頭：脛骨神経部／短頭：総腓骨神経部）",
+ p:"ハムストリングスの外側の筋肉。肉離れが最も起きやすい場所の一つ。",s:"スプリントのブレーキ役。膝の外側の安定にも関わる。",
+ t:["レッグカール","ルーマニアンデッドリフト","ノルディックハムストリング"],tp:"つま先を外に向けるレッグカールで外側を狙える。"},
+{r:"knee",n:"半腱様筋",e:"Semitendinosus",o:"坐骨結節",i:"脛骨の内側面（鵞足＝がそく）",a:"膝の屈曲、脛骨の内旋、股関節の伸展",nv:"坐骨神経の脛骨神経部（L5–S2）",
+ p:"ハムストリングスの内側の筋肉。膝の内側を支える鵞足の一部。",s:"走る・切り返す動きで膝の内側の安定を助ける。",
+ t:["レッグカール（つま先内向き）","ルーマニアンデッドリフト","スライディングレッグカール"],tp:"内側・外側をバランスよく鍛える。"},
+{r:"knee",n:"腓腹筋",e:"Gastrocnemius",o:"大腿骨の内側顆・外側顆（膝の裏の両側）",i:"アキレス腱を介して踵骨（かかと）",a:"足首の底屈（つま先立ち）、膝の屈曲の補助",nv:"脛骨神経（S1–S2）",
+ p:"ふくらはぎの表面の筋肉。膝と足首の二つをまたぐ。",s:"ジャンプ・スプリントの蹴り出し、投球の軸足の押し出し。",
+ t:["スタンディングカーフレイズ（膝を伸ばして）","片脚カーフレイズ"],tp:"かかとをしっかり下げて伸ばしてから上げる。可動域を大きく。"},
+{r:"knee",n:"膝窩筋",e:"Popliteus",o:"大腿骨の外側顆の外側面",i:"脛骨の後面（ヒラメ筋線より上）",a:"膝の屈曲の開始（膝の「鍵」を外す）、脛骨の内旋",nv:"脛骨神経（L4–S1）",
+ p:"膝の裏の小さな筋肉。伸び切った膝を曲げ始める「鍵外し」の係。",s:"着地や切り返しで膝の回旋を制御する。地味だが膝の安定に重要。",
+ t:["軽負荷での膝屈曲＋脛骨内旋エクササイズ","バンドを使った脛骨内旋"],tp:"重い負荷は不要。ゆっくり正確に動かす練習が向いている。"},
+{r:"knee",n:"大腿筋膜張筋",e:"Tensor Fasciae Latae",o:"上前腸骨棘と腸骨稜の前部",i:"腸脛靭帯を介して脛骨の外側（ガーディ結節）",a:"股関節の屈曲・外転・内旋、膝の安定の補助",nv:"上殿神経（L4–S1）",
+ p:"骨盤の前外側の小さな筋肉。腸脛靭帯を引っ張って膝の外側を支える。",s:"走る動きで骨盤と膝の安定に関わる。張りすぎると膝外側の痛み（腸脛靭帯炎）と関係することも。",
+ t:["サイドプランク＋股関節外転","バンドでの股関節外転"],tp:"中殿筋とセットで鍛え、張りが強いときはストレッチも。"},
+/* ---- 足首・足 ---- */
+{r:"ankle",n:"前脛骨筋",e:"Tibialis Anterior",o:"脛骨の外側面と骨間膜（すねの外側）",i:"内側楔状骨と第1中足骨の底（足の内側）",a:"足首の背屈（つま先を上げる）、内反の補助",nv:"深腓骨神経（L4–L5）",
+ p:"すねの前の筋肉。つま先を持ち上げて、歩くときにつまずかないようにする。",s:"着地の衝撃吸収、スプリントの足の準備、守備の低い姿勢。シンスプリントとも関係する部位。",
+ t:["トゥレイズ（壁に背をつけてつま先上げ）","バンド背屈"],tp:"ゆっくり下ろす（遠心性）ところまで丁寧に。"},
+{r:"ankle",n:"腓骨筋群",e:"Fibularis Longus / Brevis",o:"腓骨の外側面（長腓骨筋は上部、短腓骨筋は下部）",i:"長腓骨筋：第1中足骨・内側楔状骨／短腓骨筋：第5中足骨の底",a:"足の外反（足裏を外側へ向ける）、底屈の補助、アーチの支持",nv:"浅腓骨神経（L5–S1）",
+ p:"すねの外側の筋肉群。足首が内側に倒れる（捻挫の動き）のを止めるブレーキ。",s:"捻挫予防の要。切り返しや着地で足首を守る。",
+ t:["バンド外反（足裏を外へ開く）","片脚バランス（不安定な面で）","カーフレイズ＋外反の意識"],tp:"捻挫後はとくに大事。痛みのない範囲で段階的に。"},
+{r:"ankle",n:"ヒラメ筋",e:"Soleus",o:"脛骨のヒラメ筋線と腓骨の後面",i:"アキレス腱を介して踵骨",a:"足首の底屈（とくに膝を曲げた姿勢で）、姿勢保持",nv:"脛骨神経（S1–S2）",
+ p:"ふくらはぎの深い層の筋肉。立っている間ずっと働く「姿勢の筋肉」。",s:"走る・跳ぶときのアキレス腱のバネを支える。持久力も求められる。",
+ t:["シーテッドカーフレイズ（膝を曲げて）","膝を曲げた片脚カーフレイズ"],tp:"膝を曲げると腓腹筋よりヒラメ筋が主役になる。"},
+{r:"ankle",n:"後脛骨筋",e:"Tibialis Posterior",o:"脛骨・腓骨の後面と骨間膜",i:"舟状骨を中心に、足根骨・中足骨の底面へ広く付着",a:"足の内反・底屈、アーチ（土踏まず）を支える",nv:"脛骨神経（L4–L5）",
+ p:"すねの深いところにある、アーチを吊り上げる大事な筋肉。",s:"扁平足や足の内側の痛みと関係する。踏み込み足の安定にも関わる。",
+ t:["ボール挟みヒールレイズ（かかとを上げて内側へ）","バンド内反","ショートフット（足を短くする練習）"],tp:"かかとが外に倒れないよう、内側へ寄せる意識で上げる。"},
+{r:"ankle",n:"長母趾屈筋",e:"Flexor Hallucis Longus",o:"腓骨の後面の下部",i:"母趾（親指）の末節骨の底面",a:"親指の屈曲、底屈・内反の補助、蹴り出しの推進",nv:"脛骨神経（S2–S3）",
+ p:"親指を曲げる筋肉。最後の蹴り出しで地面を押す係。",s:"スプリント・ジャンプ・投球の軸足の蹴り出し。親指で押す力が推進力になる。",
+ t:["トゥヨガ（親指だけ動かす）","カーフレイズで親指側に体重を乗せる"],tp:"指を丸めるのではなく、付け根から押す感覚で。"},
+{r:"ankle",n:"母趾外転筋",e:"Abductor Hallucis",o:"踵骨の内側突起（かかとの内側）",i:"母趾の基節骨の底面内側",a:"親指の外転・屈曲、アーチの支持",nv:"内側足底神経（S1–S2）",
+ p:"足の裏の内側にある、足の内在筋（足の中の小さな筋肉）の一つ。アーチを支える。",s:"足の土台作り。バランスや踏み込みの安定に関わる。",
+ t:["ショートフットエクササイズ","タオルギャザー","足指の開閉（トゥスプレッド）"],tp:"指を曲げずに、足の裏をドーム状に持ち上げる感覚で。"}
+];
+MUSCLES.forEach(function(m,i){m.id="m"+i;});
+var MUSCLE_BY_ID={}; MUSCLES.forEach(function(m){MUSCLE_BY_ID[m.id]=m;});
+var REGION_BY_ID={}; REGIONS.forEach(function(r){REGION_BY_ID[r.id]=r;});
+
+var GLOSSARY=[
+ ["起始（きし）","筋肉が始まる側の骨の場所。ふつう、あまり動かない側。"],
+ ["停止（ていし）","筋肉が終わる側の骨の場所。ふつう、動く側。筋肉は起始と停止を近づけるように縮む。"],
+ ["作用（さよう）","その筋肉が縮んだときに起きる動き。例：上腕二頭筋の作用は「肘を曲げる」。"],
+ ["支配神経（しはいしんけい）","その筋肉に「縮め」と命令を出す神経。神経が傷むと、その筋肉が動かしにくくなる。"],
+ ["屈曲（くっきょく）","関節を曲げる動き。肘を曲げる、膝を曲げる、など。"],
+ ["伸展（しんてん）","関節を伸ばす動き。屈曲の反対。"],
+ ["外転（がいてん）・内転（ないてん）","体の真ん中から離れる動きが外転、近づく動きが内転。腕を横に開くのが外転。"],
+ ["内旋（ないせん）・外旋（がいせん）","骨を軸にひねる動き。腕を内側へひねるのが内旋、外側へが外旋。投球の要。"],
+ ["背屈（はいくつ）・底屈（ていくつ）","足首の動き。つま先を上げるのが背屈、下げる（つま先立ち）が底屈。"],
+ ["遠心性収縮（えんしんせい）","筋肉が伸ばされながら力を出すこと。例：重りをゆっくり下ろす。肉離れ予防で大事。"],
+ ["腱板（けんばん）","肩を安定させる4つの筋肉（棘上筋・棘下筋・小円筋・肩甲下筋）の総称。ローテーターカフとも言う。"],
+ ["運動連鎖（うんどうれんさ）","下半身→体幹→腕のように、体の各部分が順番に力を伝えていく仕組み。"]
+];
+
+var SPORTS=[
+ {id:"baseball",name:"野球",icon:"⚾",sub:"投球・打撃・走塁",intro:"投球は全身の運動連鎖。とくに肩・肘への負担が大きく、下半身と体幹の力が球速とケガ予防の両方を決めるよ。",
+  items:[
+   {site:"肩（腱板・関節唇）",region:"shoulder",what:"投球の繰り返しで腱板（肩を安定させる筋肉）や関節唇（受け皿の縁）が傷みやすい。",why:"腕を大きく外旋（外へひねる）してから一気に内旋する動きで、肩の前後に大きな力がかかるため。",prevent:"棘下筋などの外旋筋と前鋸筋を鍛える、投球数の管理、下半身・体幹の強化で肩の負担を減らす。"},
+   {site:"肘の内側（UCL・屈筋群）",region:"elbow",what:"内側側副靭帯（UCL）や、肘内側の筋肉の付け根が傷みやすい。いわゆる「野球肘」の中心。",why:"加速期に肘が外へ開こうとする力（外反ストレス）が繰り返しかかるため。",prevent:"円回内筋・手首の屈筋群の強化、フォームと投球数の見直し、疲れたら投げない勇気。"},
+   {site:"腰・体幹",region:"trunk",what:"腰の筋肉や椎間関節まわりの痛み。成長期は腰椎分離症（背骨の疲労骨折）にも注意。",why:"投球・打撃の強い回旋と反りが繰り返されるため。",prevent:"腹横筋・腹斜筋の抗回旋トレーニング、股関節の柔軟性、体幹と下半身の連動を高める。"},
+   {site:"ハムストリングス・ふくらはぎ",region:"hip",what:"走塁や守備のダッシュでの肉離れ。",why:"全力疾走で脚が前に振り出されるのを止めるブレーキとして強く働くため。",prevent:"ノルディックやRDLなどの遠心性トレーニング、十分なウォームアップ。"}
+  ]},
+ {id:"soccer",name:"サッカー",icon:"⚽",sub:"キック・切り返し・接触",intro:"走る・蹴る・切り返すの繰り返し。下半身、とくに膝と足首、太ももの筋肉のケガが多いよ。",
+  items:[
+   {site:"膝（前十字靭帯 ACL）",region:"knee",what:"切り返しや着地で膝が内側に入り、ACLが傷むことがある。",why:"急な方向転換や着地で、膝にひねりと内側への倒れ込みが同時にかかるため。",prevent:"中殿筋・大殿筋の強化、着地フォーム（膝とつま先の向きをそろえる）の練習。"},
+   {site:"ハムストリングス",region:"hip",what:"スプリント中の肉離れ。サッカーで最も多い筋肉のケガの一つ。",why:"高速で脚を振り出す局面で、伸ばされながら強くブレーキをかけるため。",prevent:"ノルディックハムストリングなどの遠心性強化、スプリント練習の段階的な増加。"},
+   {site:"足首（捻挫）",region:"ankle",what:"接触や着地で足首を内側にひねる捻挫。外側の靭帯が傷みやすい。",why:"相手の足を踏んだり、切り返しで足が固定されたまま体が倒れるため。",prevent:"腓骨筋群の強化、片脚バランス練習、再発予防のテーピングやサポーターの検討。"},
+   {site:"鼠径部・内転筋",region:"hip",what:"キックの繰り返しによる鼠径部（脚の付け根）の痛み。",why:"蹴る脚と軸脚の両方で内転筋や腸腰筋に負担がかかるため。",prevent:"コペンハーゲンプランクなどの内転筋強化、負荷の急な増加を避ける。"}
+  ]},
+ {id:"basketball",name:"バスケットボール",icon:"🏀",sub:"ジャンプ・着地・切り返し",intro:"ジャンプと着地、急な切り返しが多い競技。足首と膝のケガが中心だよ。",
+  items:[
+   {site:"足首（捻挫）",region:"ankle",what:"着地で相手の足を踏むなどして起こる捻挫が最多クラス。",why:"空中で競り合った後の着地は、足の置き場が不安定になりやすいため。",prevent:"腓骨筋群と片脚バランスの強化、着地姿勢の練習。"},
+   {site:"膝（ジャンパー膝・ACL）",region:"knee",what:"膝のお皿の下の腱の痛み（ジャンパー膝）や、着地・切り返しでのACL損傷。",why:"ジャンプと着地の繰り返しで大腿四頭筋と腱に大きな負担がかかるため。",prevent:"大腿四頭筋・大殿筋の段階的な強化、着地で膝が内側に入らないフォーム作り。"},
+   {site:"アキレス腱・ふくらはぎ",region:"ankle",what:"アキレス腱の痛みや、ふくらはぎの肉離れ。",why:"跳ぶ・走る・止まるの繰り返しで、ふくらはぎと腱がバネとして酷使されるため。",prevent:"カーフレイズ（腓腹筋・ヒラメ筋）の強化、練習量の急な増加を避ける。"},
+   {site:"指・手首",region:"elbow",what:"ボールとの接触による指の突き指や手首の捻挫。",why:"パスやリバウンドで指先に強い力がかかるため。",prevent:"指・前腕の筋力と柔軟性、テーピングの活用。"}
+  ]},
+ {id:"track",name:"陸上（短距離・長距離）",icon:"🏃",sub:"スプリントと持久走",intro:"短距離は筋肉の肉離れ、長距離は使いすぎ（オーバーユース）の痛みが多いよ。",
+  items:[
+   {site:"ハムストリングス（短距離）",region:"hip",what:"全力疾走中の肉離れ。短距離選手の代表的なケガ。",why:"脚が前に振り出される終盤に、伸ばされながら最大のブレーキをかけるため。",prevent:"遠心性トレーニング（ノルディック等）、高速走行の段階的な導入。"},
+   {site:"すね（シンスプリント）",region:"ankle",what:"すねの内側の痛み。長距離や練習量が増えた時期に多い。",why:"着地の衝撃の繰り返しで、すねの骨と筋肉の付け根に負担がたまるため。",prevent:"前脛骨筋・ふくらはぎの強化、練習量の調整、シューズと路面の見直し。"},
+   {site:"アキレス腱・足底",region:"ankle",what:"アキレス腱の痛み、足の裏の痛み（足底腱膜炎）。",why:"蹴り出しの繰り返しで腱と足底の膜に引っ張りがかかり続けるため。",prevent:"カーフレイズの段階的強化、足の内在筋トレーニング、負荷管理。"},
+   {site:"膝の外側（腸脛靭帯炎）",region:"knee",what:"長距離で膝の外側が痛くなる、いわゆるランナー膝の一つ。",why:"膝の曲げ伸ばしの繰り返しで、腸脛靭帯と骨がこすれ合うため。",prevent:"中殿筋の強化、走行距離の急な増加を避ける、フォームの見直し。"}
+  ]},
+ {id:"volleyball",name:"バレーボール",icon:"🏐",sub:"ジャンプ・スパイク・ブロック",intro:"ジャンプと腕を振り下ろす動作の繰り返し。肩と膝、指のケガが多いよ。",
+  items:[
+   {site:"肩（腱板）",region:"shoulder",what:"スパイクやサーブの繰り返しによる肩の痛み。",why:"腕を高く上げて強く振り下ろす動きで、腱板と肩の天井がこすれやすいため。",prevent:"外旋筋・前鋸筋の強化、肩甲骨の動きの改善、打球数の管理。"},
+   {site:"膝（ジャンパー膝）",region:"knee",what:"膝のお皿の下の腱の痛み。ジャンプの多い選手に多い。",why:"跳ぶ・着地する繰り返しで大腿四頭筋の腱に負担が集中するため。",prevent:"大腿四頭筋の段階的強化（スパニッシュスクワット等）、着地フォーム。"},
+   {site:"足首（捻挫）",region:"ankle",what:"ネット際の着地で相手や味方の足を踏む捻挫。",why:"ブロックやスパイクの着地位置が競り合いでずれるため。",prevent:"腓骨筋群・バランス強化、着地位置の意識づけ。"},
+   {site:"指",region:"elbow",what:"ブロックでの突き指や指の靭帯損傷。",why:"強いスパイクを指先で受けるため。",prevent:"指・前腕の強化、テーピング、ブロックの手の形の練習。"}
+  ]},
+ {id:"tennis",name:"テニス",icon:"🎾",sub:"サーブ・ストローク・フットワーク",intro:"サーブは投球に近い動き。肩・肘と、切り返しによる下半身のケガが多いよ。",
+  items:[
+   {site:"肘の外側（テニス肘）",region:"elbow",what:"肘の外側の痛み。手首を反らす筋肉の付け根が傷む。",why:"バックハンドなどで手首の伸筋群に繰り返し負担がかかるため。",prevent:"総指伸筋などの前腕伸筋の段階的強化、グリップやフォームの見直し。"},
+   {site:"肩（腱板）",region:"shoulder",what:"サーブの繰り返しによる肩の痛み。投球と似た負担がかかる。",why:"腕を大きく外旋してから振り下ろす動きのため。",prevent:"外旋筋・前鋸筋の強化、下半身と体幹の力をサーブに使う技術。"},
+   {site:"ふくらはぎ（テニスレッグ）",region:"ankle",what:"急な踏み込みでのふくらはぎ内側の肉離れ。",why:"止まって方向を変える動きで腓腹筋の内側に強い力がかかるため。",prevent:"カーフレイズの強化、ウォームアップの徹底。"},
+   {site:"腰・体幹",region:"trunk",what:"サーブの反りと回旋による腰の痛み。",why:"強い回旋と伸展（反り）が繰り返されるため。",prevent:"体幹の抗回旋トレーニング、股関節の可動域確保。"}
+  ]}
+];
+</script>
+<script>
+/* ================= 状態（進捗保存） ================= */
+var SAVE_KEY="anatomyLabProV1";
+var state={learned:[],known:[],wrong:{},quizTotal:0,quizCorrect:0,cardSeen:0};
+try{
+  var saved=localStorage.getItem(SAVE_KEY);
+  if(saved){var parsed=JSON.parse(saved); if(parsed&&typeof parsed==="object") state=Object.assign(state,parsed);}
+}catch(e){}
+function save(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}
+}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function has(list,id){return list.indexOf(id)>=0;}
+function addUnique(list,id){if(!has(list,id))list.push(id);}
+function removeFrom(list,id){var i=list.indexOf(id);if(i>=0)list.splice(i,1);}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2400);}
+
+var currentRegion="shoulder", currentSport="baseball", searchQuery="";
+
+/* ================= 画面切り替え ================= */
+function showView(name){
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="view-"+name);});
+  document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.view===name);});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn").forEach(function(b){
+  b.addEventListener("click",function(){showView(b.dataset.view);});
+});
+$("quickQuiz").addEventListener("click",function(){showView("quiz");});
+$("quickReview").addEventListener("click",function(){
+  if(Object.keys(state.wrong).length){startReviewQuiz();}
+  else{showView("record");toast("まだ復習リストは空だよ。クイズで間違えるとたまるよ");}
+});
+
+/* ================= 学ぶ画面 ================= */
+function regionMuscles(rid){return MUSCLES.filter(function(m){return m.r===rid;});}
+function regionProgress(rid){
+  var list=regionMuscles(rid),done=list.filter(function(m){return has(state.learned,m.id);}).length;
+  return {done:done,total:list.length,pct:list.length?Math.round(done/list.length*100):0};
+}
+function renderStats(){
+  var total=MUSCLES.length,learned=state.learned.length;
+  var pct=total?Math.round(learned/total*100):0;
+  $("ringPct").textContent=pct+"%";
+  $("ringBar").style.strokeDashoffset=String(301.6*(1-pct/100));
+  $("ringSub").textContent=learned===0?"まだ始めたばかり":learned>=total?"全部の筋肉を見たよ！":"筋肉 "+learned+" / "+total+" 個を学習済み";
+  $("stLearned").textContent=learned;
+  $("stTotal").textContent=total;
+  $("stKnown").textContent=state.known.length;
+  $("stAcc").textContent=state.quizTotal?Math.round(state.quizCorrect/state.quizTotal*100)+"%":"—";
+  var wrongCount=Object.keys(state.wrong).length;
+  $("stReview").textContent=wrongCount;
+  $("quickReviewSub").textContent=wrongCount?("復習待ちが "+wrongCount+" 件あるよ。タップで開始"):"間違えると、ここにたまるよ";
+  var badge=$("navBadge");
+  badge.style.display=wrongCount?"flex":"none";
+  badge.textContent=wrongCount;
+}
+function renderRegions(){
+  $("regionGrid").innerHTML=REGIONS.map(function(r){
+    var p=regionProgress(r.id);
+    return '<button class="regioncard'+(r.id===currentRegion&&!searchQuery?" on":"")+'" data-region="'+r.id+'">'
+      +'<span class="ric">'+r.icon+'</span><b>'+r.name+'</b><span>'+r.sub+'</span>'
+      +'<span class="prog"><span class="pbar"><i style="width:'+p.pct+'%"></i></span><small>筋肉 '+p.done+' / '+p.total+' 個 学習済み</small></span></button>';
+  }).join("");
+  document.querySelectorAll("[data-region]").forEach(function(b){
+    b.addEventListener("click",function(){selectRegion(b.dataset.region,true);});
+  });
+  var fig=$("figure");
+  fig.querySelectorAll(".dot").forEach(function(d){d.remove();});
+  REGIONS.forEach(function(r){
+    var d=document.createElement("button");
+    d.className="dot"+(r.id===currentRegion&&!searchQuery?" on":"");
+    d.style.left=r.x+"%";d.style.top=r.y+"%";
+    d.textContent=r.name.replace("・前腕","").replace("・足","");
+    d.setAttribute("aria-label",r.name+"を学ぶ");
+    d.addEventListener("click",function(){selectRegion(r.id,true);});
+    fig.appendChild(d);
+  });
+}
+function muscleCard(m){
+  var learned=has(state.learned,m.id),known=has(state.known,m.id);
+  return '<button class="mcard'+(learned?" learned":"")+'" data-muscle="'+m.id+'">'
+    +'<span class="done">✓</span><b>'+esc(m.n)+'</b><span class="en">'+esc(m.e)+' ／ '+REGION_BY_ID[m.r].name+'</span>'
+    +'<p>'+esc(m.p)+'</p>'
+    +'<span class="tagrow"><span class="tag">作用：'+esc(m.a.split("。")[0].slice(0,26))+'…</span>'
+    +(known?'<span class="tag">カードで覚えた ✓</span>':'')
+    +(state.wrong[m.id]?'<span class="tag gray">復習中（'+state.wrong[m.id]+'回ミス）</span>':'')
+    +'</span></button>';
+}
+function bindMuscleCards(root){
+  root.querySelectorAll("[data-muscle]").forEach(function(b){
+    b.addEventListener("click",function(){openMuscle(b.dataset.muscle);});
+  });
+}
+function renderRegionDetail(){
+  var box=$("regionDetail");
+  if(searchQuery){
+    var q=searchQuery.toLowerCase();
+    var hits=MUSCLES.filter(function(m){
+      return (m.n+" "+m.e+" "+m.p+" "+m.a+" "+m.nv+" "+REGION_BY_ID[m.r].name).toLowerCase().indexOf(q)>=0;
+    });
+    box.innerHTML='<div class="panel"><h3>「'+esc(searchQuery)+'」の検索結果（'+hits.length+'件）</h3>'
+      +(hits.length?'<div class="musclelist">'+hits.map(muscleCard).join("")+'</div>'
+        :'<div class="empty">見つからなかったよ。別の言葉で探してみてね。<br>例：三角筋、ハム、腹横筋、腱板</div>')
+      +'</div>';
+    bindMuscleCards(box);return;
+  }
+  var r=REGION_BY_ID[currentRegion],list=regionMuscles(r.id);
+  box.innerHTML='<div class="panel"><h3>'+r.icon+' '+r.name+'の解剖学</h3><p class="lead">'+esc(r.lead)+'</p>'
+    +'<div class="infogrid">'
+    +'<div class="info"><b>🦴 骨（ほね）</b><p>'+esc(r.bones)+'</p></div>'
+    +'<div class="info"><b>🔩 関節（かんせつ＝骨同士のつなぎ目）</b><p>'+esc(r.joint)+'</p></div>'
+    +'<div class="info"><b>↔️ できる動き</b><p>'+esc(r.moves)+'</p></div>'
+    +'<div class="info"><b>🪢 靭帯・安定の仕組み</b><p>'+esc(r.lig)+'</p></div>'
+    +'<div class="info"><b>⚾ 野球・投球との関連</b><p>'+esc(r.baseball)+'</p></div>'
+    +'<div class="info"><b>🎯 この部位のクイズ</b><p>筋肉を一通り見たら、クイズで確認しよう。</p><button class="linkbtn" id="regionQuizBtn">'+r.name+'のクイズへ</button></div>'
+    +'</div>'
+    +'<h3 style="margin-top:20px">筋肉一覧（'+list.length+'個）</h3><p class="lead">タップすると、起始・停止・作用・支配神経・鍛え方が見られるよ。見た筋肉には ✓ が付くよ。</p>'
+    +'<div class="musclelist">'+list.map(muscleCard).join("")+'</div></div>';
+  bindMuscleCards(box);
+  $("regionQuizBtn").addEventListener("click",function(){
+    quizRegion=r.id;renderQuizChips();showView("quiz");
+  });
+}
+function selectRegion(rid,scroll){
+  currentRegion=rid;searchQuery="";$("search").value="";
+  renderRegions();renderRegionDetail();
+  if(scroll){var el=$("regionDetail");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+}
+$("search").addEventListener("input",function(e){
+  searchQuery=e.target.value.trim();
+  renderRegions();renderRegionDetail();
+});
+function renderGlossary(){
+  $("gloss").innerHTML=GLOSSARY.map(function(g){
+    return '<div><b>'+esc(g[0])+'</b><p>'+esc(g[1])+'</p></div>';
+  }).join("");
+}
+
+/* ================= 筋肉の詳しい説明 ================= */
+function openMuscle(id){
+  var m=MUSCLE_BY_ID[id];if(!m)return;
+  addUnique(state.learned,id);save();
+  var known=has(state.known,id);
+  $("sheetIn").innerHTML='<div class="grab"></div>'
+    +'<div class="sheethead"><div><h3>'+esc(m.n)+'</h3><div class="en">'+esc(m.e)+' ／ '+REGION_BY_ID[m.r].name+'</div></div>'
+    +'<button class="closebtn" id="closeSheet" aria-label="閉じる">✕</button></div>'
+    +'<div class="plain"><b>やさしい説明：</b>'+esc(m.p)+'</div>'
+    +'<div class="dgrid">'
+    +'<div class="ditem"><h4>起始（きし）<small>筋肉が始まる側の骨の場所（あまり動かない側）</small></h4><p>'+esc(m.o)+'</p></div>'
+    +'<div class="ditem"><h4>停止（ていし）<small>筋肉が終わる側の骨の場所（動く側）</small></h4><p>'+esc(m.i)+'</p></div>'
+    +'<div class="ditem"><h4>作用（さよう）<small>この筋肉が縮んだときに起きる動き</small></h4><p>'+esc(m.a)+'</p></div>'
+    +'<div class="ditem"><h4>支配神経（しはいしんけい）<small>この筋肉に「縮め」と命令を出す神経</small></h4><p>'+esc(m.nv)+'</p></div>'
+    +'<div class="ditem wide"><h4>🏋️ 鍛え方（代表的なトレーニング）</h4><ul class="trainlist">'
+    +m.t.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")
+    +'</ul><p><b style="color:var(--lime)">ポイント：</b>'+esc(m.tp)+'</p>'
+    +'<p style="color:var(--muted);font-size:13.5px">目安は、フォームが崩れない重さで8〜15回×2〜3セットから。痛みが出たら中止して、専門家に相談してね。</p></div>'
+    +'<div class="ditem wide"><h4>⚾ スポーツ・投球との関連</h4><p>'+esc(m.s)+'</p></div>'
+    +'</div>'
+    +'<div class="btnrow"><button class="btn '+(known?"":"primary")+'" id="toggleKnown">'+(known?"「覚えた」を取り消す":"覚えた ✓ にする")+'</button>'
+    +'<button class="btn" id="sheetQuiz">この部位のクイズへ</button></div>';
+  $("overlay").classList.add("open");
+  $("sheet").scrollTop=0;
+  document.body.style.overflow="hidden";
+  $("closeSheet").addEventListener("click",closeSheet);
+  $("toggleKnown").addEventListener("click",function(){
+    if(has(state.known,id)){removeFrom(state.known,id);toast("「覚えた」を取り消したよ");}
+    else{addUnique(state.known,id);toast(m.n+" を「覚えた」にしたよ ✓");}
+    save();renderAll();openMuscle(id);
+  });
+  $("sheetQuiz").addEventListener("click",function(){
+    closeSheet();quizRegion=m.r;renderQuizChips();showView("quiz");
+  });
+  renderStats();renderRegions();renderRegionDetail();renderRecord();
+}
+function closeSheet(){
+  $("overlay").classList.remove("open");
+  document.body.style.overflow="";
+}
+$("overlay").addEventListener("click",function(e){if(e.target===$("overlay"))closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+
+/* ================= 種目別ケガ部位 ================= */
+function renderSports(){
+  $("sportGrid").innerHTML=SPORTS.map(function(s){
+    return '<button class="sportcard'+(s.id===currentSport?" on":"")+'" data-sport="'+s.id+'">'
+      +'<span class="sic">'+s.icon+'</span><b>'+s.name+'</b><span>'+s.sub+'</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-sport]").forEach(function(b){
+    b.addEventListener("click",function(){currentSport=b.dataset.sport;renderSports();});
+  });
+  var s=SPORTS.filter(function(x){return x.id===currentSport;})[0];
+  $("sportDetail").innerHTML='<div class="panel"><h3>'+s.icon+' '+s.name+'</h3><p class="lead">'+esc(s.intro)+'</p>'
+    +s.items.map(function(it){
+      return '<div class="injury"><h4><span class="site">⚠ ケガの多い部位：</span>'+esc(it.site)+'</h4>'
+        +'<p><b>何が起きやすい？</b> '+esc(it.what)+'</p>'
+        +'<p><b>なぜ？</b> '+esc(it.why)+'</p>'
+        +'<p><b>予防の考え方：</b> '+esc(it.prevent)+'</p>'
+        +'<button class="linkbtn" data-jump="'+it.region+'">'+REGION_BY_ID[it.region].name+'の筋肉を学ぶ →</button></div>';
+    }).join("")+'</div>';
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click",function(){showView("learn");selectRegion(b.dataset.jump,true);});
+  });
+}
+
+/* ================= クイズ ================= */
+var QUIZ_MODES=[
+ {id:"mix",name:"おまかせ（ミックス）"},
+ {id:"name",name:"名前当て"},
+ {id:"action",name:"作用当て"},
+ {id:"nerve",name:"支配神経当て"},
+ {id:"origin",name:"起始・停止当て"}
+];
+var quizMode="mix",quizRegion="all",quiz=null;
+function chipHTML(items,current,attr){
+  return items.map(function(it){
+    return '<button class="chip'+(it.id===current?" on":"")+'" data-'+attr+'="'+it.id+'">'+it.name+'</button>';
+  }).join("");
+}
+function regionChipItems(){
+  return [{id:"all",name:"全部位"}].concat(REGIONS.map(function(r){return{id:r.id,name:r.name};}));
+}
+function renderQuizChips(){
+  $("quizModes").innerHTML=chipHTML(QUIZ_MODES,quizMode,"qmode");
+  $("quizRegions").innerHTML=chipHTML(regionChipItems(),quizRegion,"qregion");
+  document.querySelectorAll("[data-qmode]").forEach(function(b){
+    b.addEventListener("click",function(){quizMode=b.dataset.qmode;renderQuizChips();});
+  });
+  document.querySelectorAll("[data-qregion]").forEach(function(b){
+    b.addEventListener("click",function(){quizRegion=b.dataset.qregion;renderQuizChips();});
+  });
+}
+function distractors(m,count){
+  var same=shuffle(MUSCLES.filter(function(x){return x.r===m.r&&x.id!==m.id;}));
+  var other=shuffle(MUSCLES.filter(function(x){return x.r!==m.r;}));
+  return same.concat(other).slice(0,count);
+}
+function makeQuestion(m,mode){
+  if(mode==="mix")mode=["name","action","nerve","origin"][Math.floor(Math.random()*4)];
+  var ds=distractors(m,3),opts,qtype,qtext,qhint;
+  if(mode==="name"){
+    qtype="名前当て（"+REGION_BY_ID[m.r].name+"）";
+    qtext="「"+m.a+"」\nこの作用を持つ筋肉はどれ？";
+    qhint="ヒント（やさしい説明）："+m.p;
+    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.n,id:x.id,correct:x.id===m.id};});
+  }else if(mode==="action"){
+    qtype="作用当て（"+REGION_BY_ID[m.r].name+"）";
+    qtext="「"+m.n+"」の作用（縮んだときに起きる動き）はどれ？";
+    qhint="ヒント：起始は「"+m.o+"」、停止は「"+m.i+"」。起始と停止が近づく動きを考えてみよう。";
+    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.a,id:x.id,correct:x.id===m.id};});
+  }else if(mode==="nerve"){
+    qtype="支配神経当て（"+REGION_BY_ID[m.r].name+"）";
+    qtext="「"+m.n+"」に命令を出す支配神経はどれ？";
+    qhint="ヒント："+m.p;
+    var seen={},pool=[m];
+    ds.concat(shuffle(MUSCLES)).forEach(function(x){
+      if(pool.length<4&&x.id!==m.id&&!seen[x.nv]&&x.nv!==m.nv){seen[x.nv]=1;pool.push(x);}
+    });
+    opts=shuffle(pool).map(function(x){return{label:x.nv,id:x.id,correct:x.id===m.id};});
+  }else{
+    qtype="起始・停止当て（"+REGION_BY_ID[m.r].name+"）";
+    qtext="「"+m.n+"」の起始と停止の組み合わせはどれ？";
+    qhint="起始＝始まる側の骨、停止＝終わる側の骨。作用は「"+m.a+"」だよ。";
+    opts=shuffle([m].concat(ds)).map(function(x){
+      return{label:"起始："+x.o+" ／ 停止："+x.i,id:x.id,correct:x.id===m.id};
+    });
+  }
+  return {muscle:m,mode:mode,qtype:qtype,qtext:qtext,qhint:qhint,opts:opts,answered:false};
+}
+function startQuizWith(pool,reviewMode){
+  if(!pool.length){toast("出題できる筋肉がないよ");return;}
+  var picked=shuffle(pool).slice(0,Math.min(10,pool.length));
+  quiz={qs:picked.map(function(m){return makeQuestion(m,quizMode);}),idx:0,score:0,wrongIds:[],reviewMode:!!reviewMode};
+  $("quizSetup").style.display="none";
+  $("quizResult").style.display="none";
+  $("quizPlay").style.display="block";
+  showView("quiz");
+  renderQuestion();
+}
+$("startQuiz").addEventListener("click",function(){
+  var pool=quizRegion==="all"?MUSCLES:regionMuscles(quizRegion);
+  startQuizWith(pool,false);
+});
+function startReviewQuiz(){
+  var pool=Object.keys(state.wrong).map(function(id){return MUSCLE_BY_ID[id];}).filter(Boolean);
+  if(!pool.length){toast("復習リストは空だよ");showView("record");return;}
+  startQuizWith(pool,true);
+}
+$("startReviewQuiz").addEventListener("click",startReviewQuiz);
+$("goReviewBtn").addEventListener("click",function(){showView("record");});
+$("retryQuiz").addEventListener("click",function(){
+  $("quizResult").style.display="none";
+  $("quizSetup").style.display="block";
+});
+$("quitQuiz").addEventListener("click",function(){
+  quiz=null;
+  $("quizPlay").style.display="none";
+  $("quizSetup").style.display="block";
+});
+function renderQuestion(){
+  var q=quiz.qs[quiz.idx];
+  $("qCount").textContent=(quiz.idx+1)+" / "+quiz.qs.length+(quiz.reviewMode?"（復習）":"");
+  $("qBar").style.width=Math.round(quiz.idx/quiz.qs.length*100)+"%";
+  $("qScore").textContent="正解 "+quiz.score;
+  $("qType").textContent=q.qtype;
+  $("qText").innerHTML=esc(q.qtext).replace(/\n/g,"<br>");
+  $("qHint").textContent=q.qhint;
+  var fb=$("qFeedback");fb.className="feedback";fb.innerHTML="";
+  $("qNext").className="nextbtn";
+  $("qNext").textContent=quiz.idx+1>=quiz.qs.length?"結果を見る":"次の問題へ";
+  $("qOpts").innerHTML=q.opts.map(function(o,i){
+    return '<button class="opt" data-opt="'+i+'"><span class="abc">'+"ABCD"[i]+'</span><span>'+esc(o.label)+'</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-opt]").forEach(function(b){
+    b.addEventListener("click",function(){answerQuestion(Number(b.dataset.opt));});
+  });
+}
+function answerQuestion(i){
+  var q=quiz.qs[quiz.idx];
+  if(q.answered)return;
+  q.answered=true;
+  var chosen=q.opts[i],m=q.muscle;
+  state.quizTotal++;
+  addUnique(state.learned,m.id);
+  document.querySelectorAll("[data-opt]").forEach(function(b,bi){
+    b.disabled=true;
+    if(q.opts[bi].correct)b.classList.add("correct");
+    else if(bi===i)b.classList.add("wrong");
+  });
+  var fb=$("qFeedback");
+  if(chosen.correct){
+    quiz.score++;state.quizCorrect++;
+    if(state.wrong[m.id]){
+      state.wrong[m.id]--;
+      if(state.wrong[m.id]<=0)delete state.wrong[m.id];
+    }
+    fb.className="feedback show good";
+    fb.innerHTML='<b class="big">⭕ 正解！</b><br><b>'+esc(m.n)+'</b>：'+esc(m.p)
+      +'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)
+      +'<br>鍛え方：'+esc(m.t[0])+' など';
+  }else{
+    state.wrong[m.id]=(state.wrong[m.id]||0)+1;
+    if(quiz.wrongIds.indexOf(m.id)<0)quiz.wrongIds.push(m.id);
+    fb.className="feedback show bad";
+    fb.innerHTML='<b class="big">❌ ざんねん。正解は「'+esc(m.n)+'」</b><br>'+esc(m.p)
+      +'<br>起始：'+esc(m.o)+'<br>停止：'+esc(m.i)
+      +'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)
+      +'<br><span style="color:var(--warn)">この筋肉は復習リストに入れたよ。あとで見直そう。</span>';
+  }
+  save();renderStats();renderRegions();renderRecord();
+  $("qScore").textContent="正解 "+quiz.score;
+  $("qBar").style.width=Math.round((quiz.idx+1)/quiz.qs.length*100)+"%";
+  $("qNext").classList.add("show");
+  $("qNext").focus();
+}
+$("qNext").addEventListener("click",function(){
+  if(!quiz)return;
+  quiz.idx++;
+  if(quiz.idx>=quiz.qs.length){finishQuiz();}
+  else renderQuestion();
+});
+function finishQuiz(){
+  $("quizPlay").style.display="none";
+  $("quizResult").style.display="block";
+  var total=quiz.qs.length,score=quiz.score;
+  $("resultScore").textContent=score+" / "+total;
+  var msg=score===total?"全問正解！完璧だよ 🎉":
+    score>=total*0.8?"かなり覚えてきたね！間違えたところだけ復習しよう。":
+    score>=total*0.5?"半分以上正解。復習リストを見直すと一気に伸びるよ。":
+    "大丈夫、最初はこんなもの。筋肉の詳しい説明を見てから、もう一度挑戦しよう。";
+  $("resultMsg").textContent=msg;
+  var wrongMuscles=quiz.wrongIds.map(function(id){return MUSCLE_BY_ID[id];}).filter(Boolean);
+  $("resultWrong").innerHTML=wrongMuscles.length
+    ?'<p class="qhint" style="margin-top:14px"><b style="color:var(--text)">間違えた筋肉（タップで詳しく見る）</b></p>'
+      +wrongMuscles.map(function(m){
+        return '<button class="reviewitem" data-muscle="'+m.id+'"><span><b>'+esc(m.n)+'</b><span>'+esc(m.p)+'</span></span><span class="miss">復習<small>リスト入り</small></span></button>';
+      }).join("")
+    :'';
+  bindMuscleCards($("resultWrong"));
+  renderAll();
+}
+
+/* ================= フラッシュカード ================= */
+var CARD_MODES=[
+ {id:"action",name:"作用を思い出す"},
+ {id:"origin",name:"起始・停止を思い出す"},
+ {id:"nerve",name:"支配神経を思い出す"},
+ {id:"train",name:"鍛え方を思い出す"},
+ {id:"all",name:"全部まとめて"}
+];
+var cardRegion="all",cardMode="action",deck=[],deckIdx=0,flipped=false;
+function renderCardChips(){
+  $("cardRegions").innerHTML=chipHTML(regionChipItems(),cardRegion,"cregion");
+  $("cardModes").innerHTML=chipHTML(CARD_MODES,cardMode,"cmode");
+  document.querySelectorAll("[data-cregion]").forEach(function(b){
+    b.addEventListener("click",function(){cardRegion=b.dataset.cregion;renderCardChips();buildDeck(true);});
+  });
+  document.querySelectorAll("[data-cmode]").forEach(function(b){
+    b.addEventListener("click",function(){cardMode=b.dataset.cmode;renderCardChips();renderCard();});
+  });
+}
+function buildDeck(reshuffle){
+  var pool=cardRegion==="all"?MUSCLES:regionMuscles(cardRegion);
+  deck=(reshuffle?shuffle(pool):pool.slice()).map(function(m){return m.id;});
+  deckIdx=0;renderCard();
+}
+function cardQuestionText(){
+  return {action:"この筋肉の作用（縮んだときに起きる動き）は？",
+    origin:"この筋肉の起始と停止は？",
+    nerve:"この筋肉の支配神経（命令を出す神経）は？",
+    train:"この筋肉の鍛え方（代表的なトレーニング）は？",
+    all:"起始・停止・作用・支配神経・鍛え方を思い出そう"}[cardMode];
+}
+function renderCard(){
+  flipped=false;
+  $("flash").classList.remove("flipped");
+  if(!deck.length)return;
+  var m=MUSCLE_BY_ID[deck[deckIdx]];
+  $("cardCount").textContent=(deckIdx+1)+" / "+deck.length+" 枚目";
+  $("cardBar").style.width=Math.round((deckIdx+1)/deck.length*100)+"%";
+  var knownInDeck=deck.filter(function(id){return has(state.known,id);}).length;
+  $("cardKnown").textContent="覚えた "+knownInDeck+" 枚";
+  $("faceFront").innerHTML='<div class="flabel">'+REGION_BY_ID[m.r].name+'の筋肉</div>'
+    +'<div class="fname">'+esc(m.n)+'</div><div class="fen">'+esc(m.e)+'</div>'
+    +'<p class="fq">'+esc(cardQuestionText())+'</p>'
+    +'<div class="tap">答えを思い出したら、カードをタップしてめくる</div>';
+  var back="";
+  if(cardMode==="action"||cardMode==="all")back+='<h4>作用（縮んだときに起きる動き）</h4><p>'+esc(m.a)+'</p>';
+  if(cardMode==="origin"||cardMode==="all")back+='<h4>起始（始まる側の骨）</h4><p>'+esc(m.o)+'</p><h4>停止（終わる側の骨）</h4><p>'+esc(m.i)+'</p>';
+  if(cardMode==="nerve"||cardMode==="all")back+='<h4>支配神経（命令を出す神経）</h4><p>'+esc(m.nv)+'</p>';
+  if(cardMode==="train"||cardMode==="all")back+='<h4>鍛え方</h4><p>'+m.t.map(esc).join("<br>")+'</p><h4>ポイント</h4><p>'+esc(m.tp)+'</p>';
+  back+='<h4>やさしい説明</h4><p>'+esc(m.p)+'</p>';
+  $("faceBack").innerHTML='<div class="flabel">'+esc(m.n)+' の答え</div>'+back
+    +'<div class="tap">タップで表に戻る</div>';
+}
+function flipCard(){
+  flipped=!flipped;
+  $("flash").classList.toggle("flipped",flipped);
+  if(flipped&&deck.length){
+    state.cardSeen++;
+    addUnique(state.learned,deck[deckIdx]);
+    save();renderStats();renderRegions();
+  }
+}
+$("flash").addEventListener("click",flipCard);
+$("flash").addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();flipCard();}
+});
+function nextCard(step){
+  if(!deck.length)return;
+  deckIdx=(deckIdx+step+deck.length)%deck.length;
+  renderCard();
+}
+$("cardNext").addEventListener("click",function(){nextCard(1);});
+$("cardPrev").addEventListener("click",function(){nextCard(-1);});
+$("cardShuffle").addEventListener("click",function(){buildDeck(true);toast("カードをシャッフルしたよ 🔀");});
+$("cardKnow").addEventListener("click",function(){
+  if(!deck.length)return;
+  var id=deck[deckIdx];
+  addUnique(state.known,id);addUnique(state.learned,id);
+  if(state.wrong[id]){state.wrong[id]--;if(state.wrong[id]<=0)delete state.wrong[id];}
+  save();renderAll();
+  toast(MUSCLE_BY_ID[id].n+" を「覚えた」にしたよ ✓");
+  nextCard(1);
+});
+$("cardStill").addEventListener("click",function(){
+  if(!deck.length)return;
+  var id=deck[deckIdx];
+  removeFrom(state.known,id);
+  state.wrong[id]=(state.wrong[id]||0)+1;
+  save();renderAll();
+  toast(MUSCLE_BY_ID[id].n+" を復習リストに入れたよ");
+  nextCard(1);
+});
+
+/* ================= 記録・復習 ================= */
+function renderRecord(){
+  $("regionProgress").innerHTML=REGIONS.map(function(r){
+    var p=regionProgress(r.id);
+    return '<div class="prow"><b>'+r.icon+' '+r.name+'</b><span class="pbar"><i style="width:'+p.pct+'%"></i></span><small>'+p.done+' / '+p.total+' 個</small></div>';
+  }).join("");
+  var ids=Object.keys(state.wrong).sort(function(a,b){return state.wrong[b]-state.wrong[a];});
+  $("reviewCount").textContent=ids.length;
+  $("reviewList").innerHTML=ids.length?ids.map(function(id){
+    var m=MUSCLE_BY_ID[id];if(!m)return"";
+    return '<button class="reviewitem" data-muscle="'+id+'"><span><b>'+esc(m.n)+' <small style="color:var(--faint)">（'+REGION_BY_ID[m.r].name+'）</small></b>'
+      +'<span>'+esc(m.p)+'</span></span><span class="miss">'+state.wrong[id]+'回<small>ミス</small></span></button>';
+  }).join(""):'<div class="empty">復習リストは空だよ 🎉<br>クイズで間違えたり、カードで「まだ」にすると、ここにたまるよ。</div>';
+  bindMuscleCards($("reviewList"));
+  $("startReviewQuiz").className="nextbtn"+(ids.length?" show":"");
+}
+$("exportBtn").addEventListener("click",function(){
+  var code=btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  $("progressCode").value=code;
+  toast("進捗コードを書き出したよ。下の「コピーする」でコピーしてね");
+});
+$("copyBtn").addEventListener("click",function(){
+  var ta=$("progressCode");
+  if(!ta.value){$("exportBtn").click();}
+  ta.select();ta.setSelectionRange(0,ta.value.length);
+  function done(){toast("進捗コードをコピーしたよ 📋");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand("copy");done();}catch(e){toast("コピーできなかったよ。長押しでコピーしてね");}});
+  }else{
+    try{document.execCommand("copy");done();}catch(e){toast("コピーできなかったよ。長押しでコピーしてね");}
+  }
+});
+$("importBtn").addEventListener("click",function(){
+  var code=$("progressCode").value.trim();
+  if(!code){toast("先に進捗コードを貼ってね");return;}
+  try{
+    var data=JSON.parse(decodeURIComponent(escape(atob(code))));
+    if(!data||typeof data!=="object"||!Array.isArray(data.learned))throw new Error("bad");
+    state=Object.assign({learned:[],known:[],wrong:{},quizTotal:0,quizCorrect:0,cardSeen:0},data);
+    save();renderAll();buildDeck(true);
+    toast("進捗を読み込んだよ ✓");
+  }catch(e){toast("コードが正しくないみたい。貼り付けを確認してね");}
+});
+var resetArmed=false,resetTimer=null;
+$("resetBtn").addEventListener("click",function(){
+  if(!resetArmed){
+    resetArmed=true;
+    this.textContent="本当に全部消す？もう一度タップ";
+    var btn=this;
+    resetTimer=setTimeout(function(){resetArmed=false;btn.textContent="進捗を全部消す";},3500);
+    return;
+  }
+  clearTimeout(resetTimer);resetArmed=false;
+  this.textContent="進捗を全部消す";
+  state={learned:[],known:[],wrong:{},quizTotal:0,quizCorrect:0,cardSeen:0};
+  save();renderAll();buildDeck(true);
+  toast("進捗を全部消したよ。最初から頑張ろう");
+});
+
+/* ================= 初期化 ================= */
+function renderAll(){
+  renderStats();renderRegions();renderRegionDetail();renderSports();renderRecord();
+}
+renderGlossary();
+renderQuizChips();
+renderCardChips();
+buildDeck(true);
+renderAll();
+</script>
+</body>
+</html>

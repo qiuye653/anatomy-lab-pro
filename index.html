@@ -229,7 +229,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
 .modelhead h2{margin:0;font-size:21px;font-weight:900}
 .modelhead .viewname{margin-left:auto;color:var(--lime);font-weight:900;font-size:14px;
   border:1px solid var(--lime-dim);background:rgba(198,245,46,.08);padding:6px 12px;border-radius:99px;white-space:nowrap}
-.modelstage{position:relative;height:min(72dvh,640px);min-height:480px;overflow:hidden;border-radius:20px;
+.modelstage{position:relative;height:min(62dvh,560px);min-height:430px;overflow:hidden;border-radius:20px;
   background:radial-gradient(300px 420px at 50% 42%,rgba(255,214,170,.07),transparent 70%);touch-action:none;cursor:grab}
 .modelstage.dragging{cursor:grabbing}
 .modelzoom{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform}
@@ -283,18 +283,90 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
 .mchip .learnedmark{color:var(--lime)}
 @media (max-width:860px){
   .modellab{grid-template-columns:1fr}
-  .modelstage{height:min(68dvh,600px);min-height:460px}
+  .modelstage{height:min(60dvh,540px);min-height:420px}
   .modelside .regiongrid{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:520px){
   .hero h1{font-size:27px}
   .hero p{font-size:13.5px;line-height:1.6}
   .ring,.ringwrap{width:78px;height:78px}
-  .modelstage{min-height:430px;height:62dvh}
+  .modelstage{min-height:350px;height:49dvh}
   .ctlrow{grid-template-columns:repeat(4,1fr)}
   .ctlbtn{font-size:14px}
   .modelside .regiongrid{grid-template-columns:repeat(2,1fr)}
   .preview h3{font-size:24px}
+}
+/* ===== 腱・靭帯レイヤー／筋線維ラボ ===== */
+.layerseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:6px;margin-bottom:10px;position:relative;z-index:2}
+.layerseg button{min-height:52px;border:none;border-radius:12px;background:transparent;font-weight:900;font-size:16px;color:var(--muted);line-height:1.3}
+.layerseg button small{display:block;font-size:11px;font-weight:700;margin-top:2px}
+.layerseg button.on{background:var(--lime);color:#131a05}
+.legend{display:none;flex-wrap:wrap;gap:8px 14px;position:relative;z-index:2;margin:0 2px 8px;font-size:12.5px;color:var(--muted);font-weight:700}
+.legend.show{display:flex}
+.legend i{display:inline-block;width:22px;height:7px;border-radius:99px;vertical-align:middle;margin-right:6px}
+.structure{fill:none;stroke-linecap:round;stroke-linejoin:round;cursor:pointer;transition:opacity .18s ease,filter .18s ease}
+.structure:hover,.structure:focus-visible{filter:brightness(1.5) drop-shadow(0 0 6px rgba(255,255,255,.8));outline:none}
+.structure.region-on{filter:drop-shadow(0 0 5px rgba(198,245,46,.85)) brightness(1.25)}
+.structure.selected{stroke:var(--lime)!important;filter:drop-shadow(0 0 12px rgba(198,245,46,1)) brightness(1.15)}
+.structure.dim{opacity:.3}
+#bodyModel.tissue .muscle{opacity:.32;pointer-events:none}
+.comparegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.compare{border-radius:18px;padding:16px;border:1.5px solid var(--line);background:var(--panel)}
+.compare.tendon{border-color:#8a6d2f;background:linear-gradient(160deg,rgba(255,194,77,.13),var(--panel) 60%)}
+.compare.ligament{border-color:#1f5a52;background:linear-gradient(160deg,rgba(98,216,196,.13),var(--panel) 60%)}
+.compare h3{margin:0 0 4px;font-size:21px}
+.compare .formula{font-weight:900;font-size:16px;margin:6px 0;line-height:1.6}
+.compare.tendon .formula{color:var(--warn)} .compare.ligament .formula{color:var(--cyan)}
+.compare p{margin:6px 0 0;color:var(--muted);line-height:1.75;font-size:14.5px}
+.kindtag{font-size:11.5px;padding:4px 10px;border-radius:99px;font-weight:900;display:inline-block}
+.kindtag.tendon{background:rgba(255,194,77,.18);color:#ffd98a}
+.kindtag.ligament{background:rgba(98,216,196,.16);color:#9be9db}
+.kindtag.other{background:rgba(255,133,102,.16);color:#ffb59f}
+.structlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.scard{text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:104px;position:relative}
+.scard:active{transform:scale(.99)}
+.scard b{font-size:17.5px;display:block;padding-right:30px;margin-top:7px}
+.scard .en{color:var(--faint);font-size:12px;display:block;margin:2px 0 7px}
+.scard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+.scard .done{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent}
+.scard.learned .done{background:var(--lime);color:#131a05;border-color:var(--lime);font-weight:900}
+.hierarchy{display:flex;flex-direction:column;gap:0;margin:16px 0}
+.hstep{display:flex;gap:14px;align-items:stretch}
+.hbox{flex:1;border:1.5px solid var(--line);border-radius:16px;padding:13px 16px;background:var(--bg2)}
+.hbox b{font-size:17px;color:var(--lime)}
+.hbox span{color:var(--faint);font-size:12.5px;margin-left:8px}
+.hbox p{margin:5px 0 0;color:var(--muted);line-height:1.7;font-size:14px}
+.harrow{text-align:center;color:var(--lime);font-weight:900;font-size:17px;line-height:1.5;padding:2px 0}
+.sarcbox{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0}
+.sarcbox svg{width:100%;height:auto;display:block}
+.sarcctl{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:10px}
+.sarcctl button{min-height:52px;padding:10px 18px;border-radius:14px;border:1.5px solid var(--lime);
+  background:transparent;color:var(--lime);font-weight:900;font-size:15.5px}
+.sarcctl button.primary{background:var(--lime);color:#131a05}
+.sarcctl input[type=range]{width:100%;accent-color:var(--lime);height:36px}
+.sarcstate{text-align:center;font-weight:900;color:var(--lime);margin-top:6px;font-size:15px}
+.typegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.typecard{text-align:left;border:1.5px solid var(--line);background:var(--bg2);border-radius:18px;padding:15px;min-height:118px}
+.typecard.on{border-color:var(--lime);background:linear-gradient(180deg,rgba(198,245,46,.13),var(--bg2))}
+.typecard b{font-size:19px;display:block}
+.typecard .nick{font-weight:900;margin:3px 0 6px}
+.typecard span{color:var(--muted);font-size:13px;line-height:1.6;display:block}
+.bar-row{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar-row b{font-size:14px}.bar-row small{color:var(--muted);text-align:right}
+.meter{display:block;height:12px;background:#222a18;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--lime);transition:width .5s ease}
+.factgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.fact{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:15px}
+.fact b{color:var(--lime);font-size:15.5px;display:block;margin-bottom:6px;line-height:1.5}
+.fact p{margin:0;color:var(--muted);line-height:1.75;font-size:14px}
+@media (max-width:760px){
+  .structlist,.comparegrid,.factgrid{grid-template-columns:1fr}
+  .typegrid{grid-template-columns:1fr}
+  .typecard{min-height:0}
+  .sarcctl{grid-template-columns:1fr 1fr}
+  .sarcctl input[type=range]{grid-column:1/-1;order:3}
 }
 /* bottom nav */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(9,11,7,.94);backdrop-filter:blur(14px);
@@ -336,7 +408,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   <div class="hero">
     <div>
       <h1>人体模型から<br><span class="lime">選んで学ぶ</span></h1>
-      <p>模型の筋肉をタップすると、起始・停止・作用・支配神経・鍛え方が開くよ。前面／後面の切り替え、左右反転、拡大もできるよ。</p>
+      <p>模型の筋肉をタップすると、起始・停止・作用・支配神経・鍛え方が開くよ。「腱・靭帯」レイヤーに切り替えると、アキレス腱や前十字靭帯も模型から選べるよ。下の方には筋線維の図解もあるよ。</p>
     </div>
     <div class="ringbox">
       <div class="ringwrap">
@@ -353,6 +425,15 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   <div class="modellab">
     <div class="modelbox">
       <div class="modelhead"><h2>人体模型</h2><span class="viewname" id="modelViewName">前面</span></div>
+      <div class="layerseg" role="group" aria-label="模型で見るもの">
+        <button id="layerMuscleBtn" class="on">💪 筋肉<small>起始・停止・作用</small></button>
+        <button id="layerTissueBtn">🪢 腱・靭帯<small>つなぐ・支える組織</small></button>
+      </div>
+      <div class="legend" id="tissueLegend">
+        <span><i style="background:#ffe3a3"></i>腱（筋肉と骨をつなぐ）</span>
+        <span><i style="background:#62d8c4"></i>靭帯（骨と骨をつなぐ）</span>
+        <span><i style="background:#ff9d85"></i>関節唇・半月板・膜など</span>
+      </div>
       <div class="modelstage" id="modelStage" aria-label="人体模型。筋肉をタップすると詳しい説明が開きます">
         <span class="rl left" id="rlLeft" title="模型の右側">右</span>
         <span class="rl right" id="rlRight" title="模型の左側">左</span>
@@ -383,6 +464,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
               <path d="M198 82 Q210 87 222 82" fill="none" stroke="#5d3626" stroke-width="2.5" stroke-linecap="round"/>
               <path d="M186 90 L234 90 L294 132 L126 132 Z" fill="#8f2f27" stroke="#4d1712" stroke-width="2"/>
               <g id="musclesFront"></g>
+              <g id="structuresFront" style="display:none"></g>
               <g pointer-events="none" stroke="#e8d3ae" stroke-width="2" opacity=".5" fill="none" stroke-linecap="round">
                 <path d="M206 132 C185 124 160 124 140 134 M214 132 C235 124 260 124 280 134"/>
                 <path d="M210 222 L210 326 M184 248 L236 248 M184 274 L236 274 M186 300 L234 300"/>
@@ -409,6 +491,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
               <path d="M184 30 C196 15 224 15 236 30 M188 72 C200 84 220 84 232 72" fill="none" stroke="#c99b78" stroke-width="3" stroke-linecap="round" opacity=".55"/>
               <path d="M186 90 L234 90 L294 132 L126 132 Z" fill="#8f2f27" stroke="#4d1712" stroke-width="2"/>
               <g id="musclesBack"></g>
+              <g id="structuresBack" style="display:none"></g>
               <g pointer-events="none" stroke="#e8d3ae" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round">
                 <path d="M210 128 L210 355"/>
                 <path d="M150 150 C175 140 245 140 270 150"/>
@@ -418,7 +501,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
           </svg>
         </div>
       </div>
-      <p class="modelhint">筋肉をタップすると詳しい説明が開くよ。光っているのが選んだ部位。拡大したら、ドラッグで模型を動かせるよ。</p>
+      <p class="modelhint" id="modelHint">筋肉をタップすると詳しい説明が開くよ。光っているのが選んだ部位。拡大したら、ドラッグで模型を動かせるよ。</p>
       <div class="seg" role="group" aria-label="前面と後面の切り替え">
         <button id="viewFrontBtn" class="on">前面</button>
         <button id="viewBackBtn">後面</button>
@@ -445,23 +528,108 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   </div>
 
   <div class="statgrid">
-    <div class="stat"><b class="num" id="stLearned">0</b><span>学んだ筋肉<br>（全<span id="stTotal">0</span>個）</span></div>
+    <div class="stat"><b class="num" id="stLearned">0</b><span>学んだ筋肉・腱・靭帯<br>（全<span id="stTotal">0</span>個）</span></div>
     <div class="stat"><b class="num" id="stKnown">0</b><span>カードで<br>「覚えた」</span></div>
     <div class="stat"><b class="num" id="stAcc">—</b><span>クイズ正答率</span></div>
     <div class="stat"><b class="num" id="stReview">0</b><span>復習待ちの<br>問題</span></div>
   </div>
 
   <div class="quick">
-    <button class="bigbtn primary" id="quickQuiz"><span class="ic">🎯</span><span>クイズを始める<small>名前当て・作用当てなど全4種</small></span></button>
+    <button class="bigbtn primary" id="quickQuiz"><span class="ic">🎯</span><span>クイズを始める<small>筋肉・腱・靭帯・筋線維から出題</small></span></button>
+    <button class="bigbtn" id="quickTissue"><span class="ic">🪢</span><span>腱・靭帯を模型で見る<small>アキレス腱・前十字靭帯・UCLなど</small></span></button>
+    <button class="bigbtn" id="quickFiber"><span class="ic">🔬</span><span>筋線維ラボへ<small>速筋・遅筋、サルコメアの図解</small></span></button>
     <button class="bigbtn" id="quickReview"><span class="ic">🔁</span><span>間違えた問題を復習<small id="quickReviewSub">間違えると、ここにたまるよ</small></span></button>
   </div>
 
   <h2 class="sec">部位の詳しい説明と筋肉一覧</h2>
-  <p class="secsub">模型で選んだ部位の、骨・関節・靭帯・できる動きと、筋肉の一覧だよ。</p>
+  <p class="secsub">模型で選んだ部位の、骨・関節・できる動きと、筋肉・腱・靭帯の一覧だよ。</p>
   <div class="searchrow">
-    <input id="search" type="search" placeholder="筋肉を検索（例：三角筋、ハム、腹横筋）" aria-label="筋肉を検索">
+    <input id="search" type="search" placeholder="検索（例：三角筋、アキレス腱、前十字靭帯）" aria-label="筋肉・腱・靭帯を検索">
   </div>
   <div id="regionDetail"></div>
+
+  <h2 class="sec" id="tissueSec">腱と靭帯、どう違う？</h2>
+  <p class="secsub">どちらもコラーゲン（丈夫なタンパク質の線維）でできた「つなぐ組織」。でも、つないでいる相手と仕事が違うよ。模型の「腱・靭帯」レイヤーや、上の部位別一覧から1つずつ学べるよ。</p>
+  <div class="comparegrid">
+    <div class="compare tendon">
+      <span class="kindtag tendon">腱（けん）</span>
+      <div class="formula">筋肉 ── 腱 ── 骨</div>
+      <p><b style="color:var(--text)">仕事：力を伝える。</b>筋肉が縮んで作った力を、骨に伝えて関節を動かす「ロープ」。アキレス腱のように、バネとして伸び縮みしてエネルギーをためて返す腱もあるよ。</p>
+      <p>筋肉と腱の境目（筋腱移行部）は肉離れが起きやすい場所。腱そのものは使いすぎで痛む「腱障害」になりやすい。</p>
+    </div>
+    <div class="compare ligament">
+      <span class="kindtag ligament">靭帯（じんたい）</span>
+      <div class="formula">骨 ── 靭帯 ── 骨</div>
+      <p><b style="color:var(--text)">仕事：関節を支えて、動きすぎを止める。</b>骨同士をつないで、関節がずれたり開きすぎたりしないようにする「ストッパー付きのベルト」。</p>
+      <p>伸ばされすぎると捻挫（ねんざ）や断裂になる。血の流れが少ないので、筋肉より治るのに時間がかかるよ。</p>
+    </div>
+  </div>
+  <div class="factgrid">
+    <div class="fact"><b>🪢 共通点：コラーゲンの束</b><p>腱も靭帯も、コラーゲン線維が束になった組織。腱は力の向きにきれいにそろい、靭帯はやや不規則に交差して、いろいろな向きの力に耐える作りだよ。</p></div>
+    <div class="fact"><b>🩸 血流が少なく、治りが遅い</b><p>筋肉と比べて血管が少ないので、傷んだときの回復はゆっくり。だからこそ、急に練習量を増やさず、少しずつ負荷に慣らすことが予防になるよ。</p></div>
+    <div class="fact"><b>🏃 腱はバネにもなる</b><p>走る・跳ぶとき、アキレス腱は着地で伸びてエネルギーをため、蹴り出しで縮んで返す。この伸び縮みの反動を使う仕組みを伸張－短縮サイクル（SSC）と言うよ。</p></div>
+    <div class="fact"><b>🧭 靭帯はセンサーでもある</b><p>靭帯には関節の位置を感じるセンサー（固有感覚＝体の位置を感じる感覚）が入っている。捻挫の後はこの感覚も鈍るので、バランス練習が再発予防に大事だよ。</p></div>
+  </div>
+
+  <h2 class="sec" id="fiberSec">筋線維ラボ（筋肉の中身）</h2>
+  <p class="secsub">筋線維（きんせんい）は、筋肉を作っている細長い細胞のこと。「繊維」と書くこともあるよ。筋肉をどんどん拡大していくと、最後はアクチンとミオシンという2種類のタンパク質の滑り合いにたどり着くよ。</p>
+
+  <div class="panel" style="margin-top:0">
+    <h3>🔬 筋肉を拡大していくと…</h3>
+    <p class="lead">大きな筋肉は、小さな束の集まり。束を包む膜（筋外膜・筋周膜・筋内膜）は端で集まって腱になり、骨につながるよ。</p>
+    <div class="hierarchy">
+      <div class="hstep"><div class="hbox"><b>筋肉</b><span>例：大腿四頭筋</span><p>目で見える大きさの筋肉。外側は筋外膜（きんがいまく）という膜で包まれている。</p></div></div>
+      <div class="harrow">↓ 中を分けると</div>
+      <div class="hstep"><div class="hbox"><b>筋束（きんそく）</b><span>筋線維の束</span><p>筋線維が何十本も集まった束。束ごとに筋周膜（きんしゅうまく）で包まれている。</p></div></div>
+      <div class="harrow">↓ 1本を取り出すと</div>
+      <div class="hstep"><div class="hbox"><b>筋線維（きんせんい）</b><span>＝筋細胞。長さは数cmにもなる細長い細胞</span><p>1本1本が筋内膜（きんないまく）で包まれ、中に筋原線維がぎっしり詰まっている。速筋・遅筋という種類の違いは、この筋線維のタイプのことだよ。</p></div></div>
+      <div class="harrow">↓ 中をのぞくと</div>
+      <div class="hstep"><div class="hbox"><b>筋原線維（きんげんせんい）</b><span>収縮のエンジンの列</span><p>サルコメアが縦に連なった細い糸のような構造。筋線維の太さは、この筋原線維の量でほぼ決まる（増えると筋肥大）。</p></div></div>
+      <div class="harrow">↓ 最小単位は</div>
+      <div class="hstep"><div class="hbox"><b>サルコメア（筋節）</b><span>Z線とZ線の間</span><p>アクチン（細い糸）とミオシン（太い糸）が規則正しく並んだ、縮む仕組みの最小単位。下の図で動かしてみよう。</p></div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>⚙️ サルコメアはどう縮む？（滑り説）</h3>
+    <p class="lead">筋肉が縮むとき、アクチンとミオシン自体の長さは変わらない。ミオシンの頭がアクチンをつかんで引っ張り、アクチンが真ん中へ滑り込むことで、Z線とZ線の間が短くなるよ。これを滑り説（すべりせつ）と言うよ。</p>
+    <div class="sarcbox">
+      <svg id="sarcomereSvg" viewBox="0 0 640 250" role="img" aria-label="サルコメアの模式図。アクチンがミオシンの間へ滑り込んで縮む様子"></svg>
+      <div class="sarcctl">
+        <button id="sarcRelax">弛緩（ゆるめる）</button>
+        <input type="range" id="sarcSlider" min="0" max="100" value="0" aria-label="サルコメアの収縮の程度">
+        <button id="sarcContract" class="primary">収縮させる</button>
+      </div>
+      <div class="sarcstate" id="sarcState">弛緩した状態：I帯とH帯が広い</div>
+    </div>
+    <div class="factgrid">
+      <div class="fact"><b>Z線（Z帯）</b><p>サルコメアの両端の仕切り。アクチンがここに固定されている。縮むとZ線同士が近づく。</p></div>
+      <div class="fact"><b>A帯は変わらない</b><p>A帯はミオシン（太い糸）がある範囲。滑り込んでもミオシンの長さは同じなので、A帯の幅は変わらない。これが滑り説の証拠だよ。</p></div>
+      <div class="fact"><b>I帯・H帯は短くなる</b><p>I帯はアクチンだけの範囲、H帯は真ん中のミオシンだけの範囲。アクチンが滑り込むと、どちらも短くなるよ。</p></div>
+      <div class="fact"><b>スイッチはカルシウムとATP</b><p>神経の命令でカルシウムイオンが出ると、ミオシンがアクチンをつかめるようになる。つかんだ手を離すのにもATP（エネルギー）が必要。だから死後硬直では筋肉が固まるんだ。</p></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>🐢🐆 筋線維のタイプ（遅筋と速筋）</h3>
+    <p class="lead">筋線維には、ゆっくり長く働くタイプI（遅筋）と、速く強く働くタイプII（速筋）があるよ。タイプをタップして比べてみよう。どの筋肉にも両方が混ざっていて、その割合は筋肉や人によって違うよ。</p>
+    <div class="typegrid" id="fiberTypes"></div>
+    <div id="fiberDetail"></div>
+  </div>
+
+  <div class="panel">
+    <h3>🎚️ 力の出し方とトレーニング・ケガ</h3>
+    <div class="factgrid">
+      <div class="fact"><b>サイズの原理（動員の順番）</b><p>弱い力ではタイプIから先に働き、強い力が必要になるほどタイプIIが追加で動員される。だから速筋を鍛えたいときは、重い負荷か、軽くても全力で速く動かすことが大事だよ。</p></div>
+      <div class="fact"><b>運動単位（モーターユニット）</b><p>1つの運動神経と、それが命令する筋線維の集まり。細かい動きの筋肉は1単位が小さく、大きな力の筋肉は1単位が大きいよ。</p></div>
+      <div class="fact"><b>筋肥大の正体</b><p>筋トレで筋肉が太くなるのは、主に筋線維の中の筋原線維が増えて1本1本が太くなるため。とくにタイプIIが太くなりやすい。筋線維の本数自体はほぼ増えないと考えられているよ。</p></div>
+      <div class="fact"><b>持久トレーニングの適応</b><p>長く走る練習を続けると、ミトコンドリア（エネルギーを作る工場）と毛細血管が増え、タイプIIxが持久寄りのIIaに近づく。逆にタイプIが速筋に変わることは、ほぼ起きないよ。</p></div>
+      <div class="fact"><b>肉離れと筋線維</b><p>肉離れは、伸ばされながら力を出す遠心性収縮で筋線維が傷むケガ。タイプIIの割合が多いハムストリングスなどで起きやすく、筋肉と腱の境目が弱点になりやすい。</p></div>
+      <div class="fact"><b>筋肉痛（DOMS）</b><p>慣れない運動の翌日以降に出る筋肉痛は、筋線維の細かな損傷と炎症の反応。とくに遠心性の動き（ゆっくり下ろす）で起きやすい。少しずつ負荷に慣らすと出にくくなるよ。</p></div>
+    </div>
+    <button class="nextbtn show" id="fiberQuizBtn">筋線維クイズに挑戦する</button>
+    <div class="navrow"><button id="tendonQuizBtn">腱・靭帯クイズに挑戦する</button></div>
+  </div>
 
   <h2 class="sec">用語ミニ辞典</h2>
   <p class="secsub">解剖学でよく出る言葉を、やさしい言葉で。分からなくなったらここに戻ってきてね。</p>
@@ -480,7 +648,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
 <!-- ============ クイズ ============ -->
 <section class="view" id="view-quiz">
   <h2 class="sec" style="margin-top:6px">クイズ</h2>
-  <p class="secsub">1回10問。間違えた筋肉は自動で「復習」にたまるよ。正解すると復習リストから消えていくよ。</p>
+  <p class="secsub">1回10問。筋肉だけでなく、腱・靭帯と筋線維の問題もあるよ。間違えたものは自動で「復習」にたまるよ。</p>
   <div id="quizSetup" class="panel setup">
     <label>問題の種類</label>
     <div class="chips" id="quizModes"></div>
@@ -515,8 +683,10 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
 <!-- ============ カード ============ -->
 <section class="view" id="view-cards">
   <h2 class="sec" style="margin-top:6px">フラッシュカード</h2>
-  <p class="secsub">筋肉の名前を見て、答えを思い出してからカードをタップ。思い出せたら「覚えた」、あやしかったら「まだ」で復習に回そう。</p>
+  <p class="secsub">名前を見て、答えを思い出してからカードをタップ。筋肉だけでなく、腱・靭帯のカードもあるよ。思い出せたら「覚えた」、あやしかったら「まだ」で復習に回そう。</p>
   <div class="panel setup" style="margin-top:0">
+    <label>カードの種類</label>
+    <div class="chips" id="cardKinds"></div>
     <label>部位</label>
     <div class="chips" id="cardRegions"></div>
     <label>思い出す内容</label>
@@ -550,7 +720,7 @@ textarea.code{width:100%;min-height:84px;border-radius:14px;border:1px solid var
   </div>
   <div class="panel">
     <h3>復習リスト（<span id="reviewCount">0</span>件）</h3>
-    <p class="lead">クイズで間違えた筋肉と、カードで「まだ」にした筋肉がここにたまるよ。タップすると詳しく見られるよ。</p>
+    <p class="lead">クイズで間違えた筋肉・腱・靭帯・筋線維の問題と、カードで「まだ」にしたものがここにたまるよ。タップすると詳しく見られるよ。</p>
     <div id="reviewList"></div>
     <button class="nextbtn" id="startReviewQuiz">復習クイズを始める</button>
   </div>
@@ -777,7 +947,19 @@ var GLOSSARY=[
  ["背屈（はいくつ）・底屈（ていくつ）","足首の動き。つま先を上げるのが背屈、下げる（つま先立ち）が底屈。"],
  ["遠心性収縮（えんしんせい）","筋肉が伸ばされながら力を出すこと。例：重りをゆっくり下ろす。肉離れ予防で大事。"],
  ["腱板（けんばん）","肩を安定させる4つの筋肉（棘上筋・棘下筋・小円筋・肩甲下筋）の総称。ローテーターカフとも言う。"],
- ["運動連鎖（うんどうれんさ）","下半身→体幹→腕のように、体の各部分が順番に力を伝えていく仕組み。"]
+ ["運動連鎖（うんどうれんさ）","下半身→体幹→腕のように、体の各部分が順番に力を伝えていく仕組み。"],
+ ["腱（けん）","筋肉と骨をつなぐ組織。筋肉の力を骨に伝えるロープ。例：アキレス腱。"],
+ ["靭帯（じんたい）","骨と骨をつなぐ組織。関節がずれすぎ・開きすぎないように止めるベルト。例：前十字靭帯。"],
+ ["コラーゲン","腱・靭帯・皮膚などを作る丈夫なタンパク質の線維。腱と靭帯の主成分。"],
+ ["筋線維（きんせんい）","筋肉を作っている細長い細胞（筋細胞）。「筋繊維」と書くこともある。"],
+ ["遅筋・速筋（ちきん・そっきん）","筋線維のタイプ。遅筋（タイプI）はゆっくり長く、速筋（タイプII）は速く強く働く。"],
+ ["筋原線維（きんげんせんい）","筋線維の中に詰まった、サルコメアが連なった細い糸のような構造。"],
+ ["サルコメア（筋節）","Z線とZ線の間にある、筋肉が縮む仕組みの最小単位。"],
+ ["アクチン・ミオシン","サルコメアの中の2種類のタンパク質の糸。ミオシンがアクチンを引っ張って滑り込ませる。"],
+ ["筋腱移行部（きんけんいこうぶ）","筋肉と腱の境目。肉離れが起きやすい弱点になりやすい場所。"],
+ ["腱障害（けんしょうがい）","使いすぎなどで腱が痛む状態。炎症だけでなく、腱の組織の変性が関わる。"],
+ ["捻挫（ねんざ）","関節をひねって靭帯が伸びたり切れたりするケガ。足首に多い。"],
+ ["固有感覚（こゆうかんかく）","目で見なくても体の位置や動きが分かる感覚。靭帯や筋肉のセンサーから来る。"]
 ];
 
 var SPORTS=[
@@ -824,6 +1006,75 @@ var SPORTS=[
    {site:"腰・体幹",region:"trunk",what:"サーブの反りと回旋による腰の痛み。",why:"強い回旋と伸展（反り）が繰り返されるため。",prevent:"体幹の抗回旋トレーニング、股関節の可動域確保。"}
   ]}
 ];
+
+/* 腱・靭帯などの組織データ: r=部位 kind=tendon腱/ligament靭帯/otherその他 n=名前 e=英語 c=つないでいるもの role=役割 p=やさしい説明 inj=ケガとの関連 prev=予防・鍛え方 rel=関連する筋肉 v=模型で見える面 d=模型の形 w=太さ */
+var STRUCTURES=[
+/* ---- 肩 ---- */
+{r:"shoulder",kind:"tendon",n:"回旋筋腱板（腱板）",e:"Rotator Cuff",c:"棘上筋・棘下筋・小円筋・肩甲下筋の腱 → 上腕骨頭（腕の骨の頭）",role:"4つの筋肉の腱が上腕骨頭を包むように付き、骨頭を受け皿に押し付けて肩を安定させる。腕を動かす土台そのもの。",p:"肩の安定の主役。筋肉の名前でもあるけれど、骨に付く部分は腱の集まりで「腱板」と呼ばれるよ。",inj:"投球や腕を上げる動作の繰り返しで、腱板が肩の天井とこすれたり（インピンジメント）、部分的に切れたり（腱板損傷）しやすい。",prev:"棘下筋などの外旋筋を軽い負荷で鍛える、肩甲骨の動きを良くする、投球数や打球数を管理する。",rel:"棘下筋",v:"back",d:"M146 152 C168 136 198 138 210 152",w:14},
+{r:"shoulder",kind:"tendon",n:"上腕二頭筋長頭腱",e:"Long Head of Biceps Tendon",c:"上腕二頭筋（長頭） → 肩甲骨の関節上結節・関節唇",role:"肩関節の中を通って上腕二頭筋の力を伝え、肩の前側の安定も助ける。",p:"力こぶの筋肉の腱が、肩の関節の中をロープのように通っている珍しい作りだよ。",inj:"投球で肩の前側が痛む原因の一つ。関節唇と一緒に傷むことがある（SLAP損傷＝関節唇の上部がはがれるケガ）。",prev:"腱板と肩甲骨まわりを鍛えて肩の負担を減らす。肩の前側の痛みが続くときは専門家へ。",rel:"上腕二頭筋",v:"front",d:"M130 148 C121 184 112 220 104 252",w:7},
+{r:"shoulder",kind:"other",n:"関節唇（肩）",e:"Glenoid Labrum",c:"肩甲骨の受け皿（関節窩）の縁を取り囲む軟骨の輪",role:"浅い受け皿の縁を高くして、上腕骨頭が外れにくくするクッション兼ストッパー。",p:"受け皿の縁に付いたゴムパッキンのような輪。肩が大きく動ける代わりに不安定なのを補っているよ。",inj:"投球の外旋や、肩が外れそうになる動きで傷みやすい。脱臼のときに一緒にはがれることもある。",prev:"腱板・肩甲骨まわりの筋力で骨頭を中心に保つ。脱臼を繰り返す場合は専門家に相談。",rel:"棘上筋",v:"front",d:"M132 146 C146 137 161 146 159 163 C157 180 140 186 131 175 C123 164 124 152 132 146 Z",w:6},
+{r:"shoulder",kind:"ligament",n:"烏口肩峰靭帯",e:"Coracoacromial Ligament",c:"烏口突起（肩甲骨の前の出っ張り） ── 肩峰（肩の天井の骨）",role:"肩の天井のアーチを作り、上腕骨頭が上へずれすぎるのを防ぐ。",p:"肩の天井に橋をかける靭帯。このアーチの下を腱板が通るので、すき間が狭くなると挟み込みの原因になるよ。",inj:"腕を上げたときに腱板とこすれて痛むインピンジメントに関わることがある。",prev:"肩甲骨を正しく動かす前鋸筋・僧帽筋下部の強化、猫背姿勢の改善。",rel:"前鋸筋",v:"front",d:"M152 126 L126 144",w:8},
+{r:"shoulder",kind:"ligament",n:"烏口鎖骨靭帯",e:"Coracoclavicular Ligament",c:"烏口突起 ── 鎖骨（首の下の骨）",role:"鎖骨と肩甲骨をつなぎ、肩全体を吊り下げて支える。腕の重さを受け止める要。",p:"腕と肩甲骨の重さを鎖骨に吊るす、丈夫な2本のベルトだよ。",inj:"転んで肩を強打すると、鎖骨と肩甲骨のつなぎ目（肩鎖関節）がずれる肩鎖関節脱臼で傷む。",prev:"接触プレーでは肩のパッドや受け身の技術。脱臼が疑われるときはすぐ受診。",rel:"三角筋",v:"front",d:"M168 116 L148 144",w:7},
+/* ---- 肘・前腕 ---- */
+{r:"elbow",kind:"ligament",n:"内側側副靭帯（UCL）",e:"Ulnar Collateral Ligament",c:"上腕骨の内側 ── 尺骨（小指側の前腕の骨）",role:"肘の内側が開きすぎないように止める。投球で肘内側にかかる外反ストレス（肘が外へ開こうとする力）への最後の砦。",p:"投手にとって最重要の靭帯の一つ。トミー・ジョン手術は、この靭帯を作り直す手術だよ。",inj:"投球の繰り返しで伸びたり切れたりする。肘の内側の痛み、球速低下、制球の乱れがサインになることも。",prev:"円回内筋・手首の屈筋群（肘内側を筋肉で守る）の強化、投球数の管理、下半身・体幹の力を投球に使うフォーム。",rel:"円回内筋",v:"front",d:"M103 250 L93 286",w:8},
+{r:"elbow",kind:"ligament",n:"外側側副靭帯",e:"Lateral Collateral Ligament",c:"上腕骨の外側 ── 橈骨・尺骨（前腕の2本の骨）",role:"肘の外側が開きすぎるのと、前腕の骨が後ろへずれるのを防ぐ。",p:"肘の外側を支える靭帯の集まり。内側のUCLとペアで肘を安定させているよ。",inj:"転んで手をついたときや、肘の脱臼で傷むことがある。",prev:"前腕の筋力と、転倒時の受け身。肘の不安定感があるときは専門家へ。",rel:"腕橈骨筋",v:"front",d:"M75 252 L80 286",w:7},
+{r:"elbow",kind:"ligament",n:"輪状靭帯",e:"Annular Ligament",c:"尺骨 ── 橈骨頭（前腕の親指側の骨の頭）を取り囲む輪",role:"橈骨の頭を輪で抱えて、手のひらを返す回内・回外のときに軸がずれないようにする。",p:"骨の頭をはめた「輪っか」。この中で橈骨がくるくる回ることで、手のひらを返せるよ。",inj:"子どもの腕を強く引っ張ると、橈骨頭が輪からずれる肘内障（ちゅうないしょう）が起きることがある。",prev:"子どもの手を引っ張って持ち上げないこと。大人のスポーツでは比較的傷みにくい。",rel:"円回内筋",v:"front",d:"M73 280 C84 273 97 275 101 284",w:6},
+{r:"elbow",kind:"tendon",n:"上腕二頭筋腱（遠位）",e:"Distal Biceps Tendon",c:"上腕二頭筋 → 橈骨粗面（前腕の親指側の骨）",role:"力こぶの力を前腕に伝え、肘を曲げる・手のひらを上へ返す（回外）動きを生む。",p:"力こぶの下端で、肘の前側を触ると分かる太い腱だよ。",inj:"重い物を急に持ち上げたり、肘を伸ばされながら力を入れたりすると切れることがある。",prev:"急に最大負荷をかけない。カール系トレーニングは段階的に重さを上げる。",rel:"上腕二頭筋",v:"front",d:"M99 236 C95 258 93 276 95 294",w:8},
+{r:"elbow",kind:"tendon",n:"屈筋群の共通腱",e:"Common Flexor Tendon",c:"円回内筋・手首や指を曲げる筋肉群 → 上腕骨の内側（内側上顆）",role:"手首・指を曲げる筋肉たちの力を肘の内側に集めて伝える。投球ではUCLを筋肉で守る助けにもなる。",p:"肘の内側の骨の出っ張りに、たくさんの筋肉の腱が集まって付いているよ。",inj:"使いすぎで付け根が痛む内側上顆炎（ゴルフ肘）。投手の肘内側の痛みにも関わる。",prev:"手首の屈筋群を段階的に鍛える、握りすぎ・投げすぎを避ける、負荷を急に増やさない。",rel:"橈側手根屈筋",v:"front",d:"M101 276 C103 306 101 336 97 362",w:7},
+{r:"elbow",kind:"tendon",n:"総指伸筋腱（共通伸筋腱）",e:"Common Extensor Tendon",c:"手首・指を反らす筋肉群 → 上腕骨の外側（外側上顆）",role:"手首を反らす・指を開く筋肉たちの力を肘の外側に集めて伝える。",p:"肘の外側の骨の出っ張りに集まる腱。テニスのバックハンドでよく働く場所だよ。",inj:"使いすぎで付け根が痛む外側上顆炎（テニス肘）。物をつかんで持ち上げると痛むのが特徴。",prev:"手首の伸筋群をゆっくり下ろす遠心性トレーニングで段階的に鍛える、グリップの見直し。",rel:"総指伸筋",v:"back",d:"M79 272 C75 302 75 332 79 358",w:7},
+/* ---- 体幹 ---- */
+{r:"trunk",kind:"ligament",n:"後縦靭帯",e:"Posterior Longitudinal Ligament",c:"背骨（椎体）の後ろ側を、首から腰まで縦につなぐ",role:"背骨が前に倒れすぎるのを止め、椎間板（背骨の間のクッション）が後ろへ飛び出すのを防ぐ。",p:"背骨の後ろを縦に走るベルト。すぐ後ろには脊髄（神経の束）がある大事な場所だよ。",inj:"椎間板ヘルニアは、クッションの中身がこの靭帯を押したり破ったりして神経を圧迫する状態。",prev:"腹横筋などで腹圧を高めて腰を支える、重い物は腰を丸めず股関節から持ち上げる。",rel:"腹横筋",v:"back",d:"M210 148 L210 342",w:8},
+{r:"trunk",kind:"ligament",n:"黄色靭帯",e:"Ligamentum Flavum",c:"背骨の後ろの弓（椎弓）同士を、上下につなぐ",role:"背骨を後ろからつなぎ、前かがみから起き上がるのをバネのように助ける。",p:"黄色っぽい色をしているから黄色靭帯。弾力があるのが特徴で、姿勢を戻す助けをしているよ。",inj:"加齢などで厚くなると、神経の通り道を狭くして腰部脊柱管狭窄症の一因になることがある。",prev:"体幹と股関節の柔軟性・筋力を保つ。脚のしびれが続くときは専門家へ。",rel:"脊柱起立筋",v:"back",d:"M195 196 L195 342",w:7},
+{r:"trunk",kind:"other",n:"胸腰筋膜",e:"Thoracolumbar Fascia",c:"腰の背中側を広く覆い、広背筋・大殿筋・腹筋群とつながる膜",role:"背中とお尻とお腹の筋肉をつなぐ膜のシート。力を伝えて腰を安定させる「天然のコルセット」の一部。",p:"腰の後ろにある、ひし形の丈夫な膜。広背筋と反対側の大殿筋をつなぐので、歩く・投げるの力の伝達に関わるよ。",inj:"硬くなると腰の動きが悪くなり、腰痛の一因になることがある。",prev:"広背筋・大殿筋・体幹を連動させるトレーニング、長時間同じ姿勢を避ける。",rel:"広背筋",v:"back",d:"M166 296 L205 288 L205 350 L170 354 Z",w:6},
+{r:"trunk",kind:"other",n:"白線",e:"Linea Alba",c:"お腹の真ん中で、左右の腹直筋鞘（腹筋を包む膜）をつなぐ線",role:"左右の腹筋をつなぎ、お腹の圧力（腹圧）を受け止める中心の継ぎ目。",p:"シックスパックの真ん中の縦線の奥にある、腱のような膜の継ぎ目だよ。",inj:"妊娠や急な腹圧で左右に開く腹直筋離開が起きることがある。",prev:"腹横筋を働かせる呼吸と体幹トレーニング、急に重い負荷で息を止めすぎない。",rel:"腹直筋",v:"front",d:"M210 224 L210 346",w:6},
+{r:"trunk",kind:"ligament",n:"鼠径靭帯",e:"Inguinal Ligament",c:"骨盤の前の出っ張り（上前腸骨棘） ── 恥骨（骨盤の前下部）",role:"お腹と太ももの境目を作り、その下を血管・神経・腸腰筋が通るトンネルの天井になる。",p:"脚の付け根の折れ目の奥にある靭帯。外腹斜筋の腱膜が巻き込まれてできたものだよ。",inj:"その近くで腸などが飛び出す鼠径ヘルニア（脱腸）が起きやすい場所。",prev:"体幹と股関節まわりの筋力、重い物を持つときのフォーム。膨らみや痛みがあるときは受診。",rel:"外腹斜筋",v:"front",d:"M166 346 L207 364",w:7},
+/* ---- 股関節 ---- */
+{r:"hip",kind:"ligament",n:"腸骨大腿靭帯",e:"Iliofemoral Ligament",c:"骨盤（腸骨） ── 大腿骨（太ももの骨）の付け根の前側",role:"股関節が後ろへ反りすぎるのを止める。体で最も強い靭帯の一つで、立っているだけで体を支える助けになる。",p:"逆Y字の形をした、とても丈夫な靭帯。立った姿勢を筋力なしで保てる理由の一つだよ。",inj:"硬くなると股関節が伸びにくくなり、腰を反らして代償して腰痛につながることがある。",prev:"腸腰筋のストレッチと大殿筋の強化で、股関節をしっかり伸ばせる体を作る。",rel:"腸腰筋",v:"front",d:"M178 336 L158 380",w:10},
+{r:"hip",kind:"ligament",n:"恥骨大腿靭帯",e:"Pubofemoral Ligament",c:"恥骨（骨盤の前下部） ── 大腿骨の付け根",role:"股関節が横へ開きすぎる（外転）・反りすぎるのを止める。",p:"股関節の前下側を支える靭帯。腸骨大腿靭帯と一緒に前側の壁を作っているよ。",inj:"開脚やキックの繰り返しで股関節の付け根が痛む原因の一つになることがある。",prev:"内転筋と体幹の強化、柔軟性は痛みのない範囲で少しずつ。",rel:"内転筋群",v:"front",d:"M200 350 L182 384",w:7},
+{r:"hip",kind:"ligament",n:"坐骨大腿靭帯",e:"Ischiofemoral Ligament",c:"坐骨（骨盤の下後部） ── 大腿骨の付け根の後ろ側",role:"股関節が内側へひねられすぎる（内旋）のと、反りすぎを止める。",p:"股関節の後ろ側をらせん状に巻く靭帯。関節を締め付けて安定させる作りだよ。",inj:"股関節の後ろの痛みや、深く曲げたときの詰まり感に関わることがある。",prev:"大殿筋・深層外旋筋の強化と、股関節の可動域を保つこと。",rel:"大殿筋",v:"back",d:"M198 350 L176 388",w:8},
+{r:"hip",kind:"other",n:"股関節唇",e:"Acetabular Labrum",c:"骨盤の受け皿（寛骨臼）の縁を取り囲む軟骨の輪",role:"受け皿を深くして大腿骨頭を包み、関節の中を密閉して安定させる。",p:"肩の関節唇と同じ「ゴムパッキン」。股関節ははまりが深いぶん、安定感が高いよ。",inj:"深く曲げる・ひねる動作の繰り返しで傷むと、脚の付け根の痛みや引っかかり感が出ることがある。",prev:"中殿筋・大殿筋で骨盤を安定させる。引っかかりや痛みが続くときは専門家へ。",rel:"中殿筋",v:"front",d:"M157 340 C172 331 189 340 187 357 C185 374 166 380 156 367 C149 356 150 346 157 340 Z",w:6},
+{r:"hip",kind:"tendon",n:"ハムストリングス腱",e:"Hamstring Tendon",c:"ハムストリングス（太もも裏の筋肉） → 坐骨結節（お尻の下の骨）",role:"太もも裏の筋肉の力を骨盤に伝え、股関節を伸ばす・膝を曲げる動きを生む。座ると当たる骨に付いている。",p:"椅子に座ったとき、お尻の下で当たる骨（坐骨）に付く腱だよ。",inj:"スプリントやキックで肉離れが起きやすく、付け根の腱が痛む腱障害も起きる。座ると痛いのが特徴の一つ。",prev:"ノルディックやRDLなどの遠心性トレーニングを段階的に。急なスプリント量の増加を避ける。",rel:"ハムストリングス",v:"back",d:"M198 390 C189 414 185 438 185 460",w:9},
+{r:"hip",kind:"other",n:"腸脛靭帯",e:"Iliotibial Band",c:"骨盤の横（腸骨）から太ももの外側を通り ── すねの骨の外側（脛骨）",role:"大腿筋膜張筋と大殿筋の力を膝の外側へ伝え、脚の外側を張って安定させる長い帯。",p:"太ももの外側を縦に走る、ベルトのような膜。名前は靭帯だけど、実は筋膜が厚くなったものだよ。",inj:"長距離走で膝の外側が痛む腸脛靭帯炎（ランナー膝）の主役。",prev:"中殿筋の強化、走行距離を急に増やさない、フォームとシューズの見直し。",rel:"大腿筋膜張筋",v:"front",d:"M145 350 C139 412 141 472 152 514",w:8},
+/* ---- 膝 ---- */
+{r:"knee",kind:"ligament",n:"前十字靭帯（ACL）",e:"Anterior Cruciate Ligament",c:"大腿骨（太ももの骨） ── 脛骨（すねの骨）の前側、膝の中心",role:"すねの骨が前にずれるのと、膝がひねられるのを止める。切り返し・着地の安定の要。",p:"膝の真ん中で十字に交差する靭帯の1本。スポーツで一番有名な靭帯かもしれないね。",inj:"着地や切り返しで膝が内側に入り、ひねりが加わると切れることがある。切れると膝の不安定感が残りやすい。",prev:"中殿筋・大殿筋・ハムストリングスの強化、着地で膝とつま先の向きをそろえる練習。",rel:"ハムストリングス",v:"front",d:"M161 490 L179 522",w:8},
+{r:"knee",kind:"ligament",n:"後十字靭帯（PCL）",e:"Posterior Cruciate Ligament",c:"大腿骨 ── 脛骨の後ろ側、ACLと十字に交差",role:"すねの骨が後ろへずれるのを止める。ACLより太くて強い。",p:"ACLの相棒で、膝の中心で交差している。しゃがむ・階段を下りるときに働くよ。",inj:"膝を曲げた状態で、すねの前を強く打つと傷みやすい（ダッシュボード損傷）。",prev:"大腿四頭筋の強化が膝の安定を助ける。強い打撲の後は受診を。",rel:"大腿四頭筋",v:"front",d:"M181 488 L163 522",w:8},
+{r:"knee",kind:"ligament",n:"内側側副靭帯（MCL）",e:"Medial Collateral Ligament",c:"大腿骨の内側 ── 脛骨の内側、膝の内側を縦に走る",role:"膝が内側へ倒れ込む（外反）のを止める、平たいベルト状の靭帯。",p:"膝の内側にある、幅の広い靭帯。ACLと一緒に傷むことも多いよ。",inj:"膝の外側からぶつかられて内側が開くと傷む。接触プレーの多い競技で多い。",prev:"股関節まわり（中殿筋・内転筋）と体幹の強化で、膝が内側に入らない動き作り。",rel:"内転筋群",v:"front",d:"M187 480 L189 530",w:8},
+{r:"knee",kind:"ligament",n:"外側側副靭帯（LCL）",e:"Lateral Collateral Ligament",c:"大腿骨の外側 ── 腓骨（すねの外側の細い骨）の頭",role:"膝が外側へ開く（内反）のを止める、細いコード状の靭帯。",p:"膝の外側で触れる、ひものような靭帯。MCLより細くて丸い形だよ。",inj:"膝の内側からぶつかるなど、膝が外へ開く力で傷む。MCLより頻度は少ない。",prev:"下半身全体の筋力とバランス。強い力がかかった後は専門家へ。",rel:"大腿二頭筋",v:"front",d:"M145 482 L150 526",w:7},
+{r:"knee",kind:"tendon",n:"膝蓋腱",e:"Patellar Tendon",c:"膝蓋骨（膝のお皿） → 脛骨粗面（すねの骨の前の出っ張り）",role:"大腿四頭筋の力をすねに伝え、膝を伸ばす。ジャンプや着地でバネのように働く。",p:"お皿の下で触れる太い腱。名前は腱だけど、お皿という骨を挟んでいるので靭帯に近い働きもするよ。",inj:"ジャンプの繰り返しで痛む膝蓋腱炎（ジャンパー膝）。お皿の下を押すと痛いのが特徴。",prev:"大腿四頭筋を段階的に鍛える（スパニッシュスクワット等）、ジャンプ量の管理。",rel:"大腿四頭筋",v:"front",d:"M168 510 L168 542",w:11},
+{r:"knee",kind:"tendon",n:"大腿四頭筋腱",e:"Quadriceps Tendon",c:"大腿四頭筋（太もも前の筋肉） → 膝蓋骨（膝のお皿）の上側",role:"太もも前の大きな筋肉の力をお皿に集めて伝える。膝蓋腱とセットで膝を伸ばす仕組み。",p:"お皿の上側にある腱。大腿四頭筋→この腱→お皿→膝蓋腱→すね、と力が伝わるよ。",inj:"使いすぎでお皿の上が痛むことがある。強い力で切れると膝を伸ばせなくなる。",prev:"大腿四頭筋の段階的な強化と、負荷の急な増加を避けること。",rel:"大腿四頭筋",v:"front",d:"M168 458 L168 496",w:11},
+{r:"knee",kind:"other",n:"半月板",e:"Meniscus",c:"大腿骨と脛骨の間、膝の内側と外側にあるC字型の軟骨",role:"クッションとして衝撃を分散し、骨同士の接触面を増やして膝を安定させる。",p:"膝の中にある三日月型のクッション。内側はC字、外側はO字に近い形だよ。",inj:"膝をひねる動きで挟まれて切れることがある。引っかかり感や、膝が伸びきらない症状が出ることも。",prev:"下半身の筋力と、膝をひねらない着地・切り返しのフォーム。",rel:"大腿四頭筋",v:"front",d:"M149 507 C160 500 178 500 189 507",w:7},
+/* ---- 足首・足 ---- */
+{r:"ankle",kind:"tendon",n:"アキレス腱",e:"Achilles Tendon",c:"腓腹筋・ヒラメ筋（ふくらはぎ） → 踵骨（かかとの骨）",role:"ふくらはぎの力をかかとに伝え、つま先立ち・蹴り出しを生む。体で最も太く強い腱で、走るときはバネとして働く。",p:"かかとの後ろで触れる太い腱。歩く・走る・跳ぶ、全部の要だよ。",inj:"使いすぎで痛むアキレス腱障害や、急な踏み込みで切れる断裂がある。切れると「後ろから蹴られた」感覚になることが多い。",prev:"カーフレイズを段階的に（両脚→片脚、ゆっくり下ろす）、練習量を急に増やさない。",rel:"腓腹筋",v:"back",d:"M163 564 L163 642",w:12},
+{r:"ankle",kind:"ligament",n:"前距腓靭帯",e:"Anterior Talofibular Ligament",c:"腓骨（すねの外側の骨）の下端 ── 距骨（足首の要の骨）の前側",role:"足首が内側へひねられる（内反）のを止める、外側の靭帯の中で最も傷みやすい1本。",p:"捻挫で一番よく傷む靭帯。足首の外側の前にあるよ。",inj:"足首を内側にひねる捻挫で伸びたり切れたりする。繰り返すと足首がぐらつきやすくなる。",prev:"腓骨筋群の強化と片脚バランス練習。捻挫後は固有感覚（位置を感じる感覚）の回復も大事。",rel:"腓骨筋群",v:"front",d:"M149 612 L139 642",w:7},
+{r:"ankle",kind:"ligament",n:"踵腓靭帯",e:"Calcaneofibular Ligament",c:"腓骨の下端 ── 踵骨（かかとの骨）の外側",role:"足首と、かかとの関節（距骨下関節）が内側へ倒れすぎるのを止める。",p:"外くるぶしから、かかとへ下りる靭帯。前距腓靭帯の相棒だよ。",inj:"強くひねった捻挫では、前距腓靭帯と一緒に傷むことがある。",prev:"腓骨筋群・バランス強化。腫れや痛みが強い捻挫は、骨折の確認も含めて受診を。",rel:"腓骨筋群",v:"back",d:"M147 614 L152 646",w:6},
+{r:"ankle",kind:"ligament",n:"三角靭帯",e:"Deltoid Ligament",c:"脛骨（すねの骨）の下端・内くるぶし ── 距骨・踵骨・舟状骨へ扇状に広がる",role:"足首が外側へ倒れすぎる（外反）のを止める、内側の丈夫な靭帯の集まり。",p:"内くるぶしから扇のように広がる靭帯。外側より丈夫なので、内側の捻挫は少なめだよ。",inj:"足首を外側へ強くひねると傷む。骨折を伴うこともあるので注意。",prev:"後脛骨筋など足首まわりの筋力とバランス。強い痛みや腫れは受診を。",rel:"後脛骨筋",v:"front",d:"M183 612 L187 642",w:8},
+{r:"ankle",kind:"other",n:"足底腱膜",e:"Plantar Fascia",c:"踵骨（かかと）から足の裏を通り ── 足の指の付け根まで",role:"土踏まずのアーチを弓の弦のように張って支え、歩く・走るときのバネになる。",p:"足の裏にある丈夫な膜。つま先が反ると巻き上げられてアーチが高くなる仕組み（ウィンドラス機構）があるよ。",inj:"使いすぎでかかとの内側が痛む足底腱膜炎。朝起きて最初の一歩が痛いのが特徴。",prev:"ふくらはぎの柔軟性、足の内在筋（母趾外転筋など）の強化、負荷の調整。",rel:"母趾外転筋",v:"front",d:"M139 650 C154 659 176 659 189 650",w:7},
+{r:"ankle",kind:"tendon",n:"後脛骨筋腱",e:"Tibialis Posterior Tendon",c:"後脛骨筋（すねの深い筋肉） → 舟状骨（足の内側の骨）など",role:"内くるぶしの後ろを通って、土踏まずのアーチを持ち上げる。歩行の安定の要。",p:"内くるぶしの後ろで触れる腱。アーチを支える大事なロープだよ。",inj:"使いすぎで内くるぶしの後ろが痛み、進むと扁平足（アーチが落ちる）につながることがある。",prev:"かかと上げ（カーフレイズ）で内側を意識する、足の内在筋トレーニング。",rel:"後脛骨筋",v:"back",d:"M179 578 C183 604 185 626 183 646",w:6}
+];
+STRUCTURES.forEach(function(s,i){s.id="t"+i;});
+var STRUCTURE_BY_ID={}; STRUCTURES.forEach(function(s){STRUCTURE_BY_ID[s.id]=s;});
+var KIND_LABEL={tendon:"腱（けん）",ligament:"靭帯（じんたい）",other:"関節唇・半月板・膜など"};
+var KIND_COLOR={tendon:"#ffe3a3",ligament:"#62d8c4",other:"#ff9d85"};
+
+/* 筋線維クイズ: q=問題 hint=ヒント opts=選択肢 ans=正解の番号 exp=解説 */
+var FIBER_QUIZ=[
+{q:"筋線維（きんせんい）とは何のこと？",hint:"筋肉を拡大していったときの、ある単位だよ。",opts:["筋肉を作っている細長い細胞（筋細胞）","筋肉と骨をつなぐ腱のこと","骨と骨をつなぐ靭帯のこと","神経の束のこと"],ans:0,exp:"筋線維は筋肉を作る細長い細胞そのもの。束になると筋束、集まると筋肉になるよ。"},
+{q:"タイプI筋線維（遅筋）の特徴はどれ？",hint:"「遅い」けれど、あることが得意だよ。",opts:["速くて強いが、すぐ疲れる","ゆっくりだが、疲れにくく長く働ける","骨にしか存在しない","力をまったく出せない"],ans:1,exp:"タイプIは遅筋。収縮はゆっくりだけど酸素を使ってエネルギーを作るのが得意で、疲れにくいよ。姿勢を保つ筋肉や長距離選手に多い。"},
+{q:"タイプIIx筋線維（速筋）の特徴はどれ？",hint:"スプリントやジャンプで主役になるタイプだよ。",opts:["最も速く強いが、疲れやすい","最もゆっくりで疲れにくい","呼吸の筋肉だけにある","トレーニングで本数が増える"],ans:0,exp:"タイプIIxは最速・最強だけど疲れやすい速筋。全力のスプリントやジャンプで動員されるよ。"},
+{q:"サルコメアとは何のこと？",hint:"筋原線維の中の、繰り返しの単位だよ。",opts:["筋肉と腱の境目","Z線とZ線の間にある、収縮の最小単位","筋線維を包む膜","運動神経の末端"],ans:1,exp:"サルコメアはZ線とZ線の間。アクチンとミオシンが規則正しく並び、ここが短くなることで筋肉全体が縮むよ。"},
+{q:"筋肉が縮むとき、アクチンとミオシンの長さはどうなる？",hint:"滑り説（すべりせつ）を思い出そう。",opts:["両方とも短くなる","アクチンだけが短くなる","長さは変わらず、互いに滑り込む","両方とも長くなる"],ans:2,exp:"フィラメント自体の長さは変わらない。アクチンがミオシンの間へ滑り込むので、サルコメア全体が短くなるよ。"},
+{q:"サルコメアが縮むとき、幅が変わらないのはどれ？",hint:"ミオシン（太い糸）がある範囲だよ。",opts:["I帯","H帯","A帯","Z線とZ線の間"],ans:2,exp:"A帯はミオシンがある範囲で、滑り込んでも幅は変わらない。I帯とH帯は短くなるよ。"},
+{q:"弱い力を出すとき、最初に働く筋線維はどれ？",hint:"サイズの原理（動員の順番）だよ。",opts:["タイプIIx（最速の速筋）","タイプI（遅筋）","全部同時に最大で働く","働く順番は決まっていない"],ans:1,exp:"サイズの原理：弱い力ではタイプIから働き、強い力が必要なほどタイプIIが追加で動員されるよ。"},
+{q:"速筋（タイプII）をしっかり鍛えるには、どんな負荷が大事？",hint:"動員の順番から考えてみよう。",opts:["軽い負荷でゆっくり、疲れる前にやめる","重い負荷か、軽くても全力で速く動かす","ストレッチだけを長く行う","負荷は関係ない"],ans:1,exp:"タイプIIは強い力が必要な場面で動員される。重い負荷、または軽い負荷を全力で速く動かすことが刺激になるよ。"},
+{q:"筋肥大（筋肉が太くなる）で主に起きていることはどれ？",hint:"筋線維の中身に注目しよう。",opts:["筋線維の本数が大幅に増える","筋線維の中の筋原線維が増えて、1本1本が太くなる","腱が太くなるだけ","骨が太くなる"],ans:1,exp:"筋肥大は主に、筋線維の中の筋原線維（サルコメアの列）が増えて線維が太くなること。とくにタイプIIが太くなりやすいよ。"},
+{q:"持久トレーニングを続けると起きやすい適応はどれ？",hint:"エネルギーを作る工場と、血管に注目。",opts:["タイプIが速筋に変わる","ミトコンドリアと毛細血管が増え、IIxがIIaに近づく","筋線維がすべて消える","腱が靭帯に変わる"],ans:1,exp:"持久練習でミトコンドリア（エネルギーの工場）と毛細血管が増える。タイプIIxは持久寄りのIIaに近づくよ。"},
+{q:"肉離れが起きやすいのは、どんな収縮のとき？",hint:"ハムストリングスがブレーキをかける場面だよ。",opts:["伸ばされながら力を出す遠心性収縮","完全に休んでいるとき","縮みながら力を出すときだけ","呼吸をしているとき"],ans:0,exp:"肉離れは、伸ばされながら力を出す遠心性収縮で筋線維が傷むケガ。筋肉と腱の境目が弱点になりやすいよ。"},
+{q:"ミオシンがアクチンをつかめるようになるスイッチはどれ？",hint:"神経の命令の後に、筋線維の中で出てくるものだよ。",opts:["カルシウムイオン","酸素そのもの","乳酸","コラーゲン"],ans:0,exp:"神経の命令でカルシウムイオンが出ると、アクチンの結合部位が開いてミオシンがつかめるようになるよ。"},
+{q:"筋原線維（きんげんせんい）とは何のこと？",hint:"筋線維の中にぎっしり詰まっているものだよ。",opts:["サルコメアが縦に連なった細い糸のような構造","筋肉を包む一番外側の膜","骨の中の線維","血管の束"],ans:0,exp:"筋原線維はサルコメアの列。筋線維の中にたくさん詰まっていて、その量が筋線維の太さを決めるよ。"},
+{q:"運動単位（モーターユニット）とは何のこと？",hint:"神経と筋線維のセットだよ。",opts:["1つの運動神経と、それが命令する筋線維の集まり","筋肉と腱のセット","関節と靭帯のセット","心臓と血管のセット"],ans:0,exp:"運動単位は、1つの運動神経とその支配を受ける筋線維の集まり。動員する単位の数を増やすことで力を調節するよ。"}
+];
+FIBER_QUIZ.forEach(function(q,i){q.id="f"+i;});
+var FIBER_BY_ID={}; FIBER_QUIZ.forEach(function(q){FIBER_BY_ID[q.id]=q;});
 </script>
 <script>
 /* ================= 状態（進捗保存） ================= */
@@ -842,6 +1093,17 @@ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(M
 function has(list,id){return list.indexOf(id)>=0;}
 function addUnique(list,id){if(!has(list,id))list.push(id);}
 function removeFrom(list,id){var i=list.indexOf(id);if(i>=0)list.splice(i,1);}
+function itemById(id){return MUSCLE_BY_ID[id]||STRUCTURE_BY_ID[id]||null;}
+function itemName(id){
+  var it=itemById(id);if(it)return it.n;
+  if(FIBER_BY_ID[id])return "筋線維クイズ："+FIBER_BY_ID[id].q;
+  return id;
+}
+function openItem(id){
+  if(MUSCLE_BY_ID[id])openMuscle(id);
+  else if(STRUCTURE_BY_ID[id])openStructure(id);
+  else if(FIBER_BY_ID[id]){showView("learn");var el=$("fiberSec");if(el)el.scrollIntoView({behavior:"smooth"});}
+}
 var toastTimer=null;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2400);}
 
@@ -857,6 +1119,14 @@ document.querySelectorAll(".navbtn").forEach(function(b){
   b.addEventListener("click",function(){showView(b.dataset.view);});
 });
 $("quickQuiz").addEventListener("click",function(){showView("quiz");});
+$("quickTissue").addEventListener("click",function(){
+  setModelLayer("tissue");showView("learn");
+  var el=$("modelStage");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  toast("腱・靭帯レイヤーだよ。色の付いた線をタップしてね 🪢");
+});
+$("quickFiber").addEventListener("click",function(){
+  showView("learn");var el=$("fiberSec");if(el)el.scrollIntoView({behavior:"smooth"});
+});
 $("quickReview").addEventListener("click",function(){
   if(Object.keys(state.wrong).length){startReviewQuiz();}
   else{showView("record");toast("まだ復習リストは空だよ。クイズで間違えるとたまるよ");}
@@ -869,11 +1139,12 @@ function regionProgress(rid){
   return {done:done,total:list.length,pct:list.length?Math.round(done/list.length*100):0};
 }
 function renderStats(){
-  var total=MUSCLES.length,learned=state.learned.length;
+  var total=MUSCLES.length+STRUCTURES.length;
+  var learned=state.learned.filter(function(id){return itemById(id);}).length;
   var pct=total?Math.round(learned/total*100):0;
   $("ringPct").textContent=pct+"%";
   $("ringBar").style.strokeDashoffset=String(301.6*(1-pct/100));
-  $("ringSub").textContent=learned===0?"まだ始めたばかり":learned>=total?"全部の筋肉を見たよ！":"筋肉 "+learned+" / "+total+" 個を学習済み";
+  $("ringSub").textContent=learned===0?"まだ始めたばかり":learned>=total?"全部見たよ！すごい！":"筋肉・腱・靭帯 "+learned+" / "+total+" 個を学習済み";
   $("stLearned").textContent=learned;
   $("stTotal").textContent=total;
   $("stKnown").textContent=state.known.length;
@@ -951,7 +1222,7 @@ var MODEL_SHAPES=[
 var MUSCLE_BY_NAME={};
 MUSCLES.forEach(function(m){MUSCLE_BY_NAME[m.n]=m;});
 var modelView="front", modelFlipped=false, modelZoom=1, modelPanX=0, modelPanY=0;
-var selectedMuscleId=null, modelOpenTimer=null;
+var selectedMuscleId=null, selectedStructureId=null, modelLayer="muscle", modelOpenTimer=null;
 function muscleViews(name){
   var v=[];
   MODEL_SHAPES.forEach(function(s){if(s[0]===name&&v.indexOf(s[1])<0)v.push(s[1]);});
@@ -987,6 +1258,63 @@ function buildModel(){
     });
   });
 }
+function buildStructures(){
+  var NS="http://www.w3.org/2000/svg";
+  STRUCTURES.forEach(function(st){
+    var host=$(st.v==="front"?"structuresFront":"structuresBack");
+    [false,true].forEach(function(mirror){
+      var p=document.createElementNS(NS,"path");
+      p.setAttribute("d",st.d);
+      p.setAttribute("stroke",KIND_COLOR[st.kind]);
+      p.setAttribute("stroke-width",st.w||7);
+      if(mirror)p.setAttribute("transform","translate(420 0) scale(-1 1)");
+      p.setAttribute("class","structure");
+      p.dataset.structure=st.id;
+      p.dataset.region=st.r;
+      p.setAttribute("tabindex","0");
+      p.setAttribute("role","button");
+      p.setAttribute("aria-label",st.n+"の詳しい説明を開く");
+      var t=document.createElementNS(NS,"title");
+      t.textContent=st.n+"（"+KIND_LABEL[st.kind]+"／"+REGION_BY_ID[st.r].name+"）";
+      p.appendChild(t);
+      p.addEventListener("click",function(ev){
+        if(modelDragMoved){ev.preventDefault();return;}
+        tapModelStructure(st.id);
+      });
+      p.addEventListener("keydown",function(ev){
+        if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tapModelStructure(st.id);}
+      });
+      host.appendChild(p);
+    });
+  });
+}
+function regionStructures(rid){return STRUCTURES.filter(function(s){return s.r===rid;});}
+function setModelLayer(layer){
+  modelLayer=layer;
+  $("layerMuscleBtn").classList.toggle("on",layer==="muscle");
+  $("layerTissueBtn").classList.toggle("on",layer==="tissue");
+  $("tissueLegend").classList.toggle("show",layer==="tissue");
+  $("structuresFront").style.display=layer==="tissue"?"":"none";
+  $("structuresBack").style.display=layer==="tissue"?"":"none";
+  $("bodyModel").classList.toggle("tissue",layer==="tissue");
+  $("modelHint").textContent=layer==="tissue"
+    ?"色の付いた線が腱・靭帯だよ。タップすると詳しい説明が開くよ。拡大したらドラッグで動かせるよ。"
+    :"筋肉をタップすると詳しい説明が開くよ。光っているのが選んだ部位。拡大したら、ドラッグで模型を動かせるよ。";
+  renderRegions();
+}
+$("layerMuscleBtn").addEventListener("click",function(){setModelLayer("muscle");});
+$("layerTissueBtn").addEventListener("click",function(){setModelLayer("tissue");});
+function tapModelStructure(id){
+  var st=STRUCTURE_BY_ID[id];if(!st)return;
+  selectedStructureId=id;selectedMuscleId=null;
+  currentRegion=st.r;searchQuery="";$("search").value="";
+  if(modelLayer!=="tissue")modelLayer="tissue";
+  if(st.v!==modelView)setModelView(st.v,true);
+  setModelLayer("tissue");
+  clearTimeout(modelOpenTimer);
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  modelOpenTimer=setTimeout(function(){openStructure(id);},reduced?0:340);
+}
 function applyModelTransform(){
   var z=$("modelZoom");
   var t="translate("+modelPanX+"px,"+modelPanY+"px) scale("+modelZoom+") scaleX("+(modelFlipped?-1:1)+")";
@@ -1017,14 +1345,36 @@ function setModelView(view,animate){
 }
 function highlightModel(){
   document.querySelectorAll("#bodyModel .muscle").forEach(function(p){
-    var inRegion=p.dataset.region===currentRegion&&!searchQuery;
+    var inRegion=p.dataset.region===currentRegion&&!searchQuery&&modelLayer==="muscle";
     p.classList.toggle("region-on",inRegion);
-    p.classList.toggle("selected",p.dataset.muscle===selectedMuscleId);
+    p.classList.toggle("selected",p.dataset.muscle===selectedMuscleId&&modelLayer==="muscle");
     p.classList.toggle("dim",!!selectedMuscleId&&p.dataset.muscle!==selectedMuscleId&&!inRegion);
+  });
+  document.querySelectorAll("#bodyModel .structure").forEach(function(p){
+    var inRegion=p.dataset.region===currentRegion&&!searchQuery;
+    p.classList.toggle("region-on",inRegion&&p.dataset.structure!==selectedStructureId);
+    p.classList.toggle("selected",p.dataset.structure===selectedStructureId);
+    p.classList.toggle("dim",!!selectedStructureId&&p.dataset.structure!==selectedStructureId&&!inRegion);
   });
 }
 function renderModelPreview(){
   var box=$("modelPreview");
+  if(modelLayer==="tissue"){
+    if(selectedStructureId&&STRUCTURE_BY_ID[selectedStructureId]){
+      var st=STRUCTURE_BY_ID[selectedStructureId];
+      box.innerHTML='<div class="plabel">模型で光っている組織 ／ '+REGION_BY_ID[st.r].name+' ／ '+(st.v==="front"?"前面":"後面")+'で見える</div>'
+        +'<h3>'+esc(st.n)+'</h3><div class="pen">'+esc(st.e)+' ／ '+KIND_LABEL[st.kind]+'</div><p>'+esc(st.p)+'</p>'
+        +'<button class="pbtn" id="previewOpenStruct">役割・ケガとの関連を見る</button>';
+      $("previewOpenStruct").addEventListener("click",function(){openStructure(st.id);});
+    }else{
+      var rr=REGION_BY_ID[currentRegion];
+      box.innerHTML='<div class="plabel">腱・靭帯レイヤー ／ 選んだ部位が光っているよ</div>'
+        +'<h3>'+rr.icon+' '+rr.name+'の腱・靭帯</h3><div class="pen">腱＝筋肉と骨をつなぐ ／ 靭帯＝骨と骨をつなぐ</div>'
+        +'<p>模型の色の付いた線をタップするか、下の名前から選んでね。部位を変えると、その部位の腱・靭帯が光るよ。</p>'
+        +'<button class="pbtn" disabled>模型の腱・靭帯をタップしてね</button>';
+    }
+    return;
+  }
   if(selectedMuscleId&&MUSCLE_BY_ID[selectedMuscleId]){
     var m=MUSCLE_BY_ID[selectedMuscleId];
     var views=muscleViews(m.n).map(function(v){return v==="front"?"前面":"後面";}).join("・");
@@ -1041,6 +1391,19 @@ function renderModelPreview(){
 }
 function renderModelChips(){
   var r=REGION_BY_ID[currentRegion];
+  if(modelLayer==="tissue"){
+    $("modelMuscleTitle").textContent=r.name+"の腱・靭帯（"+regionStructures(r.id).length+"個）";
+    $("modelMuscles").innerHTML=regionStructures(r.id).map(function(st){
+      var here=st.v===modelView;
+      return '<button class="mchip'+(st.id===selectedStructureId?" on":"")+'" data-model-structure="'+st.id+'">'
+        +(has(state.learned,st.id)?'<span class="learnedmark">✓ </span>':'')+esc(st.n)
+        +'<small>'+KIND_LABEL[st.kind]+' ／ '+(st.v==="front"?"前面":"後面")+'で見える'+(here?"（いま表示中）":"")+'</small></button>';
+    }).join("");
+    document.querySelectorAll("[data-model-structure]").forEach(function(b){
+      b.addEventListener("click",function(){tapModelStructure(b.dataset.modelStructure);});
+    });
+    return;
+  }
   $("modelMuscleTitle").textContent=r.name+"の筋肉（"+regionMuscles(r.id).length+"個）";
   $("modelMuscles").innerHTML=regionMuscles(r.id).map(function(m){
     var views=muscleViews(m.n);
@@ -1056,7 +1419,7 @@ function renderModelChips(){
 }
 function tapModelMuscle(id){
   var m=MUSCLE_BY_ID[id];if(!m)return;
-  selectedMuscleId=id;
+  selectedMuscleId=id;selectedStructureId=null;
   currentRegion=m.r;searchQuery="";$("search").value="";
   var views=muscleViews(m.n);
   if(views.length&&views.indexOf(modelView)<0)setModelView(views[0],true);
@@ -1143,6 +1506,67 @@ function bindMuscleCards(root){
     b.addEventListener("click",function(){openMuscle(b.dataset.muscle);});
   });
 }
+function structureCard(st){
+  var learned=has(state.learned,st.id),known=has(state.known,st.id);
+  return '<button class="scard'+(learned?" learned":"")+'" data-structure="'+st.id+'">'
+    +'<span class="done">✓</span><span class="kindtag '+st.kind+'">'+KIND_LABEL[st.kind]+'</span>'
+    +'<b>'+esc(st.n)+'</b><span class="en">'+esc(st.e)+' ／ '+REGION_BY_ID[st.r].name+'</span>'
+    +'<p>'+esc(st.p)+'</p>'
+    +'<span class="tagrow"><span class="tag gray">つなぐもの：'+esc(st.c.slice(0,30))+'…</span>'
+    +(known?'<span class="tag">カードで覚えた ✓</span>':'')
+    +(state.wrong[st.id]?'<span class="tag gray">復習中（'+state.wrong[st.id]+'回ミス）</span>':'')
+    +'</span></button>';
+}
+function bindStructureCards(root){
+  root.querySelectorAll("[data-structure]").forEach(function(b){
+    b.addEventListener("click",function(){openStructure(b.dataset.structure);});
+  });
+}
+function openStructure(id){
+  var st=STRUCTURE_BY_ID[id];if(!st)return;
+  selectedStructureId=id;selectedMuscleId=null;currentRegion=st.r;
+  addUnique(state.learned,id);save();
+  var known=has(state.known,id);
+  var rel=MUSCLE_BY_NAME[st.rel];
+  var kindExplain=st.kind==="tendon"?"腱は筋肉と骨をつなぎ、筋肉の力を骨に伝えるロープだよ。"
+    :st.kind==="ligament"?"靭帯は骨と骨をつなぎ、関節がずれすぎ・開きすぎないように止めるベルトだよ。"
+    :"関節唇・半月板・膜などは、関節のクッションや安定、力の伝達を助ける組織だよ。";
+  $("sheetIn").innerHTML='<div class="grab"></div>'
+    +'<div class="sheethead"><div><span class="kindtag '+st.kind+'">'+KIND_LABEL[st.kind]+'</span>'
+    +'<h3 style="margin-top:8px">'+esc(st.n)+'</h3><div class="en">'+esc(st.e)+' ／ '+REGION_BY_ID[st.r].name+' ／ 模型の'+(st.v==="front"?"前面":"後面")+'で見える</div></div>'
+    +'<button class="closebtn" id="closeSheet" aria-label="閉じる">✕</button></div>'
+    +'<div class="plain"><b>やさしい説明：</b>'+esc(st.p)+'<br><span style="color:var(--muted)">'+kindExplain+'</span></div>'
+    +'<div class="dgrid">'
+    +'<div class="ditem"><h4>つないでいるもの<small>'+(st.kind==="tendon"?"筋肉から骨へ":st.kind==="ligament"?"骨から骨へ":"どこにあるか")+'</small></h4><p>'+esc(st.c)+'</p></div>'
+    +'<div class="ditem"><h4>役割<small>この組織がしている仕事</small></h4><p>'+esc(st.role)+'</p></div>'
+    +'<div class="ditem wide"><h4>⚠ ケガとの関連</h4><p>'+esc(st.inj)+'</p>'
+    +'<p style="color:var(--muted);font-size:13.5px">これは予防と学習のための一般的な知識で、診断ではないよ。痛み・腫れ・不安定感が続くときは専門家に診てもらってね。</p></div>'
+    +'<div class="ditem wide"><h4>🛡️ 予防・鍛え方の考え方</h4><p>'+esc(st.prev)+'</p></div>'
+    +(rel?'<div class="ditem wide"><h4>💪 関連する筋肉</h4><p>'+esc(rel.n)+'：'+esc(rel.p)+'</p>'
+      +'<button class="linkbtn" id="sheetRelMuscle">'+esc(rel.n)+'の詳しい説明を見る</button></div>':'')
+    +'</div>'
+    +'<div class="btnrow"><button class="btn '+(known?"":"primary")+'" id="toggleKnownStruct">'+(known?"「覚えた」を取り消す":"覚えた ✓ にする")+'</button>'
+    +'<button class="btn" id="sheetStructQuiz">腱・靭帯クイズへ</button>'
+    +'<button class="btn" id="sheetShowModel">模型で光らせる</button></div>';
+  $("overlay").classList.add("open");
+  $("sheet").scrollTop=0;
+  document.body.style.overflow="hidden";
+  $("closeSheet").addEventListener("click",closeSheet);
+  $("toggleKnownStruct").addEventListener("click",function(){
+    if(has(state.known,id)){removeFrom(state.known,id);toast("「覚えた」を取り消したよ");}
+    else{addUnique(state.known,id);toast(st.n+" を「覚えた」にしたよ ✓");}
+    save();renderAll();openStructure(id);
+  });
+  $("sheetStructQuiz").addEventListener("click",function(){
+    closeSheet();quizMode="tissue";quizRegion=st.r;renderQuizChips();showView("quiz");
+  });
+  $("sheetShowModel").addEventListener("click",function(){
+    closeSheet();showView("learn");tapModelStructure(id);
+    var el=$("modelStage");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  if(rel)$("sheetRelMuscle").addEventListener("click",function(){openMuscle(rel.id);});
+  renderStats();renderRegions();renderRegionDetail();renderRecord();
+}
 function renderRegionDetail(){
   var box=$("regionDetail");
   if(searchQuery){
@@ -1150,11 +1574,15 @@ function renderRegionDetail(){
     var hits=MUSCLES.filter(function(m){
       return (m.n+" "+m.e+" "+m.p+" "+m.a+" "+m.nv+" "+REGION_BY_ID[m.r].name).toLowerCase().indexOf(q)>=0;
     });
-    box.innerHTML='<div class="panel"><h3>「'+esc(searchQuery)+'」の検索結果（'+hits.length+'件）</h3>'
-      +(hits.length?'<div class="musclelist">'+hits.map(muscleCard).join("")+'</div>'
-        :'<div class="empty">見つからなかったよ。別の言葉で探してみてね。<br>例：三角筋、ハム、腹横筋、腱板</div>')
+    var shits=STRUCTURES.filter(function(st){
+      return (st.n+" "+st.e+" "+st.p+" "+st.role+" "+st.c+" "+KIND_LABEL[st.kind]+" "+REGION_BY_ID[st.r].name).toLowerCase().indexOf(q)>=0;
+    });
+    box.innerHTML='<div class="panel"><h3>「'+esc(searchQuery)+'」の検索結果（筋肉'+hits.length+'件・腱／靭帯'+shits.length+'件）</h3>'
+      +(hits.length?'<h3 style="margin-top:16px">筋肉</h3><div class="musclelist">'+hits.map(muscleCard).join("")+'</div>':'')
+      +(shits.length?'<h3 style="margin-top:20px">腱・靭帯など</h3><div class="structlist">'+shits.map(structureCard).join("")+'</div>':'')
+      +(!hits.length&&!shits.length?'<div class="empty">見つからなかったよ。別の言葉で探してみてね。<br>例：三角筋、アキレス腱、前十字靭帯、腱板</div>':'')
       +'</div>';
-    bindMuscleCards(box);return;
+    bindMuscleCards(box);bindStructureCards(box);return;
   }
   var r=REGION_BY_ID[currentRegion],list=regionMuscles(r.id);
   box.innerHTML='<div class="panel"><h3>'+r.icon+' '+r.name+'の解剖学</h3><p class="lead">'+esc(r.lead)+'</p>'
@@ -1167,14 +1595,22 @@ function renderRegionDetail(){
     +'<div class="info"><b>🎯 この部位のクイズ</b><p>筋肉を一通り見たら、クイズで確認しよう。</p><button class="linkbtn" id="regionQuizBtn">'+r.name+'のクイズへ</button></div>'
     +'</div>'
     +'<h3 style="margin-top:20px">筋肉一覧（'+list.length+'個）</h3><p class="lead">タップすると、起始・停止・作用・支配神経・鍛え方が見られるよ。見た筋肉には ✓ が付くよ。</p>'
-    +'<div class="musclelist">'+list.map(muscleCard).join("")+'</div></div>';
-  bindMuscleCards(box);
+    +'<div class="musclelist">'+list.map(muscleCard).join("")+'</div>'
+    +'<h3 style="margin-top:24px">🪢 腱・靭帯など（'+regionStructures(r.id).length+'個）</h3>'
+    +'<p class="lead">腱は筋肉と骨、靭帯は骨と骨をつなぐ組織。タップすると、つないでいるもの・役割・ケガとの関連・予防が見られるよ。模型の「腱・靭帯」レイヤーでも選べるよ。</p>'
+    +'<div class="structlist">'+regionStructures(r.id).map(structureCard).join("")+'</div>'
+    +'<button class="linkbtn" id="regionTissueBtn">模型の腱・靭帯レイヤーで見る</button></div>';
+  bindMuscleCards(box);bindStructureCards(box);
+  $("regionTissueBtn").addEventListener("click",function(){
+    setModelLayer("tissue");
+    var el=$("modelStage");if(el)el.scrollIntoView({behavior:"smooth",block:"center"});
+  });
   $("regionQuizBtn").addEventListener("click",function(){
     quizRegion=r.id;renderQuizChips();showView("quiz");
   });
 }
 function selectRegion(rid,scroll){
-  currentRegion=rid;selectedMuscleId=null;searchQuery="";$("search").value="";
+  currentRegion=rid;selectedMuscleId=null;selectedStructureId=null;searchQuery="";$("search").value="";
   renderRegions();renderRegionDetail();
   if(scroll){var el=$("regionDetail");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
 }
@@ -1191,7 +1627,7 @@ function renderGlossary(){
 /* ================= 筋肉の詳しい説明 ================= */
 function openMuscle(id){
   var m=MUSCLE_BY_ID[id];if(!m)return;
-  selectedMuscleId=id;currentRegion=m.r;
+  selectedMuscleId=id;selectedStructureId=null;currentRegion=m.r;
   addUnique(state.learned,id);save();
   var known=has(state.known,id);
   $("sheetIn").innerHTML='<div class="grab"></div>'
@@ -1257,11 +1693,13 @@ function renderSports(){
 
 /* ================= クイズ ================= */
 var QUIZ_MODES=[
- {id:"mix",name:"おまかせ（ミックス）"},
- {id:"name",name:"名前当て"},
+ {id:"mix",name:"おまかせ（筋肉ミックス）"},
+ {id:"name",name:"筋肉の名前当て"},
  {id:"action",name:"作用当て"},
  {id:"nerve",name:"支配神経当て"},
- {id:"origin",name:"起始・停止当て"}
+ {id:"origin",name:"起始・停止当て"},
+ {id:"tissue",name:"🪢 腱・靭帯クイズ"},
+ {id:"fiber",name:"🔬 筋線維クイズ"}
 ];
 var quizMode="mix",quizRegion="all",quiz=null;
 function chipHTML(items,current,attr){
@@ -1274,7 +1712,8 @@ function regionChipItems(){
 }
 function renderQuizChips(){
   $("quizModes").innerHTML=chipHTML(QUIZ_MODES,quizMode,"qmode");
-  $("quizRegions").innerHTML=chipHTML(regionChipItems(),quizRegion,"qregion");
+  $("quizRegions").innerHTML=chipHTML(regionChipItems(),quizRegion,"qregion")
+    +(quizMode==="fiber"?'<span style="align-self:center;color:var(--muted);font-size:13px">筋線維クイズは部位に関係なく出題されるよ</span>':'');
   document.querySelectorAll("[data-qmode]").forEach(function(b){
     b.addEventListener("click",function(){quizMode=b.dataset.qmode;renderQuizChips();});
   });
@@ -1287,6 +1726,7 @@ function distractors(m,count){
   var other=shuffle(MUSCLES.filter(function(x){return x.r!==m.r;}));
   return same.concat(other).slice(0,count);
 }
+/* 問題の共通形: key=復習キー title=正解の名前 learnId=学習済みにするid */
 function makeQuestion(m,mode){
   if(mode==="mix")mode=["name","action","nerve","origin"][Math.floor(Math.random()*4)];
   var ds=distractors(m,3),opts,qtype,qtext,qhint;
@@ -1294,12 +1734,12 @@ function makeQuestion(m,mode){
     qtype="名前当て（"+REGION_BY_ID[m.r].name+"）";
     qtext="「"+m.a+"」\nこの作用を持つ筋肉はどれ？";
     qhint="ヒント（やさしい説明）："+m.p;
-    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.n,id:x.id,correct:x.id===m.id};});
+    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.n,correct:x.id===m.id};});
   }else if(mode==="action"){
     qtype="作用当て（"+REGION_BY_ID[m.r].name+"）";
     qtext="「"+m.n+"」の作用（縮んだときに起きる動き）はどれ？";
     qhint="ヒント：起始は「"+m.o+"」、停止は「"+m.i+"」。起始と停止が近づく動きを考えてみよう。";
-    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.a,id:x.id,correct:x.id===m.id};});
+    opts=shuffle([m].concat(ds)).map(function(x){return{label:x.a,correct:x.id===m.id};});
   }else if(mode==="nerve"){
     qtype="支配神経当て（"+REGION_BY_ID[m.r].name+"）";
     qtext="「"+m.n+"」に命令を出す支配神経はどれ？";
@@ -1308,35 +1748,87 @@ function makeQuestion(m,mode){
     ds.concat(shuffle(MUSCLES)).forEach(function(x){
       if(pool.length<4&&x.id!==m.id&&!seen[x.nv]&&x.nv!==m.nv){seen[x.nv]=1;pool.push(x);}
     });
-    opts=shuffle(pool).map(function(x){return{label:x.nv,id:x.id,correct:x.id===m.id};});
+    opts=shuffle(pool).map(function(x){return{label:x.nv,correct:x.id===m.id};});
   }else{
     qtype="起始・停止当て（"+REGION_BY_ID[m.r].name+"）";
     qtext="「"+m.n+"」の起始と停止の組み合わせはどれ？";
     qhint="起始＝始まる側の骨、停止＝終わる側の骨。作用は「"+m.a+"」だよ。";
     opts=shuffle([m].concat(ds)).map(function(x){
-      return{label:"起始："+x.o+" ／ 停止："+x.i,id:x.id,correct:x.id===m.id};
+      return{label:"起始："+x.o+" ／ 停止："+x.i,correct:x.id===m.id};
     });
   }
-  return {muscle:m,mode:mode,qtype:qtype,qtext:qtext,qhint:qhint,opts:opts,answered:false};
+  return {key:m.id,title:m.n,learnId:m.id,qtype:qtype,qtext:qtext,qhint:qhint,opts:opts,answered:false,
+    explainGood:'<b>'+esc(m.n)+'</b>：'+esc(m.p)+'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)+'<br>鍛え方：'+esc(m.t[0])+' など',
+    explainBad:esc(m.p)+'<br>起始：'+esc(m.o)+'<br>停止：'+esc(m.i)+'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)};
 }
-function startQuizWith(pool,reviewMode){
-  if(!pool.length){toast("出題できる筋肉がないよ");return;}
-  var picked=shuffle(pool).slice(0,Math.min(10,pool.length));
-  quiz={qs:picked.map(function(m){return makeQuestion(m,quizMode);}),idx:0,score:0,wrongIds:[],reviewMode:!!reviewMode};
+function structureDistractors(st,count){
+  var same=shuffle(STRUCTURES.filter(function(x){return x.r===st.r&&x.id!==st.id;}));
+  var other=shuffle(STRUCTURES.filter(function(x){return x.r!==st.r;}));
+  return same.concat(other).slice(0,count);
+}
+function makeStructureQuestion(st){
+  var mode=["name","role","connect","kind"][Math.floor(Math.random()*4)];
+  var ds=structureDistractors(st,3),opts,qtext,qhint;
+  var qtype="腱・靭帯クイズ（"+REGION_BY_ID[st.r].name+"）";
+  if(mode==="name"){
+    qtext="「"+st.role+"」\nこの役割を持つ組織はどれ？";
+    qhint="ヒント（やさしい説明）："+st.p;
+    opts=shuffle([st].concat(ds)).map(function(x){return{label:x.n,correct:x.id===st.id};});
+  }else if(mode==="role"){
+    qtext="「"+st.n+"」の役割はどれ？";
+    qhint="ヒント：つないでいるものは「"+st.c+"」だよ。";
+    opts=shuffle([st].concat(ds)).map(function(x){return{label:x.role,correct:x.id===st.id};});
+  }else if(mode==="connect"){
+    qtext="「"+st.n+"」がつないでいるものはどれ？";
+    qhint="ヒント："+st.p;
+    opts=shuffle([st].concat(ds)).map(function(x){return{label:x.c,correct:x.id===st.id};});
+  }else{
+    qtext="「"+st.n+"」は、腱・靭帯・その他のどれ？";
+    qhint="腱＝筋肉と骨をつなぐ。靭帯＝骨と骨をつなぐ。ヒント："+st.c;
+    opts=shuffle([{label:"腱（筋肉と骨をつなぐ）",correct:st.kind==="tendon"},
+      {label:"靭帯（骨と骨をつなぐ）",correct:st.kind==="ligament"},
+      {label:"関節唇・半月板・膜など",correct:st.kind==="other"},
+      {label:"筋肉そのもの",correct:false}]);
+  }
+  return {key:st.id,title:st.n,learnId:st.id,qtype:qtype,qtext:qtext,qhint:qhint,opts:opts,answered:false,
+    explainGood:'<b>'+esc(st.n)+'</b>（'+KIND_LABEL[st.kind]+'）：'+esc(st.p)+'<br>つなぐもの：'+esc(st.c)+'<br>役割：'+esc(st.role),
+    explainBad:esc(st.p)+'<br>種類：'+KIND_LABEL[st.kind]+'<br>つなぐもの：'+esc(st.c)+'<br>役割：'+esc(st.role)+'<br>ケガとの関連：'+esc(st.inj)};
+}
+function makeFiberQuestion(fq){
+  return {key:fq.id,title:"筋線維クイズ",learnId:null,qtype:"筋線維クイズ",qtext:fq.q,qhint:"ヒント："+fq.hint,
+    opts:shuffle(fq.opts.map(function(o,i){return{label:o,correct:i===fq.ans};})),answered:false,
+    explainGood:esc(fq.exp),explainBad:esc(fq.exp)};
+}
+function buildQuizQuestions(){
+  if(quizMode==="fiber"){
+    return shuffle(FIBER_QUIZ).slice(0,10).map(makeFiberQuestion);
+  }
+  if(quizMode==="tissue"){
+    var pool=quizRegion==="all"?STRUCTURES:regionStructures(quizRegion);
+    return shuffle(pool).slice(0,Math.min(10,pool.length)).map(makeStructureQuestion);
+  }
+  var mpool=quizRegion==="all"?MUSCLES:regionMuscles(quizRegion);
+  return shuffle(mpool).slice(0,Math.min(10,mpool.length)).map(function(m){return makeQuestion(m,quizMode);});
+}
+function startQuizWithQuestions(qs,reviewMode){
+  if(!qs.length){toast("出題できる問題がないよ");return;}
+  quiz={qs:qs,idx:0,score:0,wrongIds:[],reviewMode:!!reviewMode};
   $("quizSetup").style.display="none";
   $("quizResult").style.display="none";
   $("quizPlay").style.display="block";
   showView("quiz");
   renderQuestion();
 }
-$("startQuiz").addEventListener("click",function(){
-  var pool=quizRegion==="all"?MUSCLES:regionMuscles(quizRegion);
-  startQuizWith(pool,false);
-});
+$("startQuiz").addEventListener("click",function(){startQuizWithQuestions(buildQuizQuestions(),false);});
 function startReviewQuiz(){
-  var pool=Object.keys(state.wrong).map(function(id){return MUSCLE_BY_ID[id];}).filter(Boolean);
-  if(!pool.length){toast("復習リストは空だよ");showView("record");return;}
-  startQuizWith(pool,true);
+  var qs=Object.keys(state.wrong).map(function(id){
+    if(MUSCLE_BY_ID[id])return makeQuestion(MUSCLE_BY_ID[id],"mix");
+    if(STRUCTURE_BY_ID[id])return makeStructureQuestion(STRUCTURE_BY_ID[id]);
+    if(FIBER_BY_ID[id])return makeFiberQuestion(FIBER_BY_ID[id]);
+    return null;
+  }).filter(Boolean);
+  if(!qs.length){toast("復習リストは空だよ");showView("record");return;}
+  startQuizWithQuestions(shuffle(qs).slice(0,10),true);
 }
 $("startReviewQuiz").addEventListener("click",startReviewQuiz);
 $("goReviewBtn").addEventListener("click",function(){showView("record");});
@@ -1371,9 +1863,9 @@ function answerQuestion(i){
   var q=quiz.qs[quiz.idx];
   if(q.answered)return;
   q.answered=true;
-  var chosen=q.opts[i],m=q.muscle;
+  var chosen=q.opts[i];
   state.quizTotal++;
-  addUnique(state.learned,m.id);
+  if(q.learnId)addUnique(state.learned,q.learnId);
   document.querySelectorAll("[data-opt]").forEach(function(b,bi){
     b.disabled=true;
     if(q.opts[bi].correct)b.classList.add("correct");
@@ -1382,22 +1874,18 @@ function answerQuestion(i){
   var fb=$("qFeedback");
   if(chosen.correct){
     quiz.score++;state.quizCorrect++;
-    if(state.wrong[m.id]){
-      state.wrong[m.id]--;
-      if(state.wrong[m.id]<=0)delete state.wrong[m.id];
+    if(state.wrong[q.key]){
+      state.wrong[q.key]--;
+      if(state.wrong[q.key]<=0)delete state.wrong[q.key];
     }
     fb.className="feedback show good";
-    fb.innerHTML='<b class="big">⭕ 正解！</b><br><b>'+esc(m.n)+'</b>：'+esc(m.p)
-      +'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)
-      +'<br>鍛え方：'+esc(m.t[0])+' など';
+    fb.innerHTML='<b class="big">⭕ 正解！</b><br>'+q.explainGood;
   }else{
-    state.wrong[m.id]=(state.wrong[m.id]||0)+1;
-    if(quiz.wrongIds.indexOf(m.id)<0)quiz.wrongIds.push(m.id);
+    state.wrong[q.key]=(state.wrong[q.key]||0)+1;
+    if(quiz.wrongIds.indexOf(q.key)<0)quiz.wrongIds.push(q.key);
     fb.className="feedback show bad";
-    fb.innerHTML='<b class="big">❌ ざんねん。正解は「'+esc(m.n)+'」</b><br>'+esc(m.p)
-      +'<br>起始：'+esc(m.o)+'<br>停止：'+esc(m.i)
-      +'<br>作用：'+esc(m.a)+'<br>支配神経：'+esc(m.nv)
-      +'<br><span style="color:var(--warn)">この筋肉は復習リストに入れたよ。あとで見直そう。</span>';
+    fb.innerHTML='<b class="big">❌ ざんねん。正解は「'+esc(q.title==="筋線維クイズ"?q.opts.filter(function(o){return o.correct;})[0].label:q.title)+'」</b><br>'+q.explainBad
+      +'<br><span style="color:var(--warn)">この問題は復習リストに入れたよ。あとで見直そう。</span>';
   }
   save();renderStats();renderRegions();renderRecord();
   $("qScore").textContent="正解 "+quiz.score;
@@ -1419,16 +1907,19 @@ function finishQuiz(){
   var msg=score===total?"全問正解！完璧だよ 🎉":
     score>=total*0.8?"かなり覚えてきたね！間違えたところだけ復習しよう。":
     score>=total*0.5?"半分以上正解。復習リストを見直すと一気に伸びるよ。":
-    "大丈夫、最初はこんなもの。筋肉の詳しい説明を見てから、もう一度挑戦しよう。";
+    "大丈夫、最初はこんなもの。詳しい説明を見てから、もう一度挑戦しよう。";
   $("resultMsg").textContent=msg;
-  var wrongMuscles=quiz.wrongIds.map(function(id){return MUSCLE_BY_ID[id];}).filter(Boolean);
-  $("resultWrong").innerHTML=wrongMuscles.length
-    ?'<p class="qhint" style="margin-top:14px"><b style="color:var(--text)">間違えた筋肉（タップで詳しく見る）</b></p>'
-      +wrongMuscles.map(function(m){
-        return '<button class="reviewitem" data-muscle="'+m.id+'"><span><b>'+esc(m.n)+'</b><span>'+esc(m.p)+'</span></span><span class="miss">復習<small>リスト入り</small></span></button>';
+  $("resultWrong").innerHTML=quiz.wrongIds.length
+    ?'<p class="qhint" style="margin-top:14px"><b style="color:var(--text)">間違えたもの（タップで詳しく見る）</b></p>'
+      +quiz.wrongIds.map(function(id){
+        var it=itemById(id);
+        var sub=it?it.p:(FIBER_BY_ID[id]?FIBER_BY_ID[id].exp:"");
+        return '<button class="reviewitem" data-open-item="'+id+'"><span><b>'+esc(itemName(id))+'</b><span>'+esc(sub)+'</span></span><span class="miss">復習<small>リスト入り</small></span></button>';
       }).join("")
     :'';
-  bindMuscleCards($("resultWrong"));
+  document.querySelectorAll("[data-open-item]").forEach(function(b){
+    b.addEventListener("click",function(){openItem(b.dataset.openItem);});
+  });
   renderAll();
 }
 
@@ -1440,10 +1931,17 @@ var CARD_MODES=[
  {id:"train",name:"鍛え方を思い出す"},
  {id:"all",name:"全部まとめて"}
 ];
-var cardRegion="all",cardMode="action",deck=[],deckIdx=0,flipped=false;
+var CARD_KINDS=[{id:"muscle",name:"💪 筋肉"},{id:"tissue",name:"🪢 腱・靭帯"}];
+var cardKind="muscle",cardRegion="all",cardMode="action",deck=[],deckIdx=0,flipped=false;
 function renderCardChips(){
+  $("cardKinds").innerHTML=chipHTML(CARD_KINDS,cardKind,"ckind");
   $("cardRegions").innerHTML=chipHTML(regionChipItems(),cardRegion,"cregion");
-  $("cardModes").innerHTML=chipHTML(CARD_MODES,cardMode,"cmode");
+  $("cardModes").innerHTML=cardKind==="tissue"
+    ?'<span style="align-self:center;color:var(--muted);font-size:14px">腱・靭帯カードは「つなぐもの・役割・ケガとの関連」を思い出すよ</span>'
+    :chipHTML(CARD_MODES,cardMode,"cmode");
+  document.querySelectorAll("[data-ckind]").forEach(function(b){
+    b.addEventListener("click",function(){cardKind=b.dataset.ckind;renderCardChips();buildDeck(true);});
+  });
   document.querySelectorAll("[data-cregion]").forEach(function(b){
     b.addEventListener("click",function(){cardRegion=b.dataset.cregion;renderCardChips();buildDeck(true);});
   });
@@ -1452,7 +1950,9 @@ function renderCardChips(){
   });
 }
 function buildDeck(reshuffle){
-  var pool=cardRegion==="all"?MUSCLES:regionMuscles(cardRegion);
+  var pool=cardKind==="tissue"
+    ?(cardRegion==="all"?STRUCTURES:regionStructures(cardRegion))
+    :(cardRegion==="all"?MUSCLES:regionMuscles(cardRegion));
   deck=(reshuffle?shuffle(pool):pool.slice()).map(function(m){return m.id;});
   deckIdx=0;renderCard();
 }
@@ -1467,8 +1967,26 @@ function renderCard(){
   flipped=false;
   $("flash").classList.remove("flipped");
   if(!deck.length)return;
-  var m=MUSCLE_BY_ID[deck[deckIdx]];
   $("cardCount").textContent=(deckIdx+1)+" / "+deck.length+" 枚目";
+  if(cardKind==="tissue"){
+    var st=STRUCTURE_BY_ID[deck[deckIdx]];
+    var knownT=deck.filter(function(id){return has(state.known,id);}).length;
+    $("cardBar").style.width=Math.round((deckIdx+1)/deck.length*100)+"%";
+    $("cardKnown").textContent="覚えた "+knownT+" 枚";
+    $("faceFront").innerHTML='<div class="flabel">'+REGION_BY_ID[st.r].name+'の'+KIND_LABEL[st.kind]+'</div>'
+      +'<div class="fname">'+esc(st.n)+'</div><div class="fen">'+esc(st.e)+'</div>'
+      +'<p class="fq">つないでいるもの・役割・ケガとの関連を思い出そう</p>'
+      +'<div class="tap">答えを思い出したら、カードをタップしてめくる</div>';
+    $("faceBack").innerHTML='<div class="flabel">'+esc(st.n)+' の答え</div>'
+      +'<h4>種類</h4><p>'+KIND_LABEL[st.kind]+'</p>'
+      +'<h4>つないでいるもの</h4><p>'+esc(st.c)+'</p>'
+      +'<h4>役割</h4><p>'+esc(st.role)+'</p>'
+      +'<h4>ケガとの関連</h4><p>'+esc(st.inj)+'</p>'
+      +'<h4>やさしい説明</h4><p>'+esc(st.p)+'</p>'
+      +'<div class="tap">タップで表に戻る</div>';
+    return;
+  }
+  var m=MUSCLE_BY_ID[deck[deckIdx]];
   $("cardBar").style.width=Math.round((deckIdx+1)/deck.length*100)+"%";
   var knownInDeck=deck.filter(function(id){return has(state.known,id);}).length;
   $("cardKnown").textContent="覚えた "+knownInDeck+" 枚";
@@ -1512,7 +2030,7 @@ $("cardKnow").addEventListener("click",function(){
   addUnique(state.known,id);addUnique(state.learned,id);
   if(state.wrong[id]){state.wrong[id]--;if(state.wrong[id]<=0)delete state.wrong[id];}
   save();renderAll();
-  toast(MUSCLE_BY_ID[id].n+" を「覚えた」にしたよ ✓");
+  toast(itemName(id)+" を「覚えた」にしたよ ✓");
   nextCard(1);
 });
 $("cardStill").addEventListener("click",function(){
@@ -1521,7 +2039,7 @@ $("cardStill").addEventListener("click",function(){
   removeFrom(state.known,id);
   state.wrong[id]=(state.wrong[id]||0)+1;
   save();renderAll();
-  toast(MUSCLE_BY_ID[id].n+" を復習リストに入れたよ");
+  toast(itemName(id)+" を復習リストに入れたよ");
   nextCard(1);
 });
 
@@ -1534,11 +2052,18 @@ function renderRecord(){
   var ids=Object.keys(state.wrong).sort(function(a,b){return state.wrong[b]-state.wrong[a];});
   $("reviewCount").textContent=ids.length;
   $("reviewList").innerHTML=ids.length?ids.map(function(id){
-    var m=MUSCLE_BY_ID[id];if(!m)return"";
-    return '<button class="reviewitem" data-muscle="'+id+'"><span><b>'+esc(m.n)+' <small style="color:var(--faint)">（'+REGION_BY_ID[m.r].name+'）</small></b>'
-      +'<span>'+esc(m.p)+'</span></span><span class="miss">'+state.wrong[id]+'回<small>ミス</small></span></button>';
+    var it=itemById(id);
+    var label,sub;
+    if(it&&STRUCTURE_BY_ID[id]){label=it.n+' <small style="color:var(--faint)">（'+REGION_BY_ID[it.r].name+'／'+KIND_LABEL[it.kind]+'）</small>';sub=it.p;}
+    else if(it){label=it.n+' <small style="color:var(--faint)">（'+REGION_BY_ID[it.r].name+'）</small>';sub=it.p;}
+    else if(FIBER_BY_ID[id]){label='🔬 '+esc(FIBER_BY_ID[id].q);sub=FIBER_BY_ID[id].exp;}
+    else return"";
+    return '<button class="reviewitem" data-open-item="'+id+'"><span><b>'+label+'</b>'
+      +'<span>'+esc(sub)+'</span></span><span class="miss">'+state.wrong[id]+'回<small>ミス</small></span></button>';
   }).join(""):'<div class="empty">復習リストは空だよ 🎉<br>クイズで間違えたり、カードで「まだ」にすると、ここにたまるよ。</div>';
-  bindMuscleCards($("reviewList"));
+  document.querySelectorAll("#reviewList [data-open-item]").forEach(function(b){
+    b.addEventListener("click",function(){openItem(b.dataset.openItem);});
+  });
   $("startReviewQuiz").className="nextbtn"+(ids.length?" show":"");
 }
 $("exportBtn").addEventListener("click",function(){
@@ -1584,11 +2109,118 @@ $("resetBtn").addEventListener("click",function(){
   toast("進捗を全部消したよ。最初から頑張ろう");
 });
 
+/* ================= 筋線維ラボ ================= */
+function renderSarcomere(c){
+  /* c: 0=弛緩 1=収縮。Z線が内側へ動き、アクチンが滑り込む。A帯（ミオシンの範囲）は不変 */
+  var cx=320,half=250-95*c,zL=cx-half,zR=cx+half;
+  var aHalf=125,aL=cx-aHalf,aR=cx+aHalf,actinLen=215;
+  var tipL=zL+actinLen,tipR=zR-actinLen;
+  var rows=[78,128,178],myoRows=[103,153];
+  var h='';
+  /* 帯の背景 */
+  h+='<rect x="'+zL+'" y="42" width="'+(aL-zL)+'" height="168" fill="rgba(98,216,196,.08)"/>';
+  h+='<rect x="'+aR+'" y="42" width="'+(zR-aR)+'" height="168" fill="rgba(98,216,196,.08)"/>';
+  h+='<rect x="'+aL+'" y="42" width="'+(aR-aL)+'" height="168" fill="rgba(255,194,77,.07)"/>';
+  if(tipR>tipL)h+='<rect x="'+tipL+'" y="42" width="'+(tipR-tipL)+'" height="168" fill="rgba(198,245,46,.10)"/>';
+  /* ミオシン（太い糸） */
+  myoRows.forEach(function(y){
+    h+='<line x1="'+aL+'" y1="'+y+'" x2="'+aR+'" y2="'+y+'" stroke="#ffc24d" stroke-width="12" stroke-linecap="round"/>';
+    for(var x=aL+14;x<aR-6;x+=22){
+      var dir=x<cx?-1:1;
+      h+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+dir*10)+'" y2="'+(y-17)+'" stroke="#ffc24d" stroke-width="4" stroke-linecap="round"/>';
+      h+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+dir*10)+'" y2="'+(y+17)+'" stroke="#ffc24d" stroke-width="4" stroke-linecap="round"/>';
+    }
+  });
+  /* アクチン（細い糸） */
+  rows.forEach(function(y){
+    h+='<line x1="'+zL+'" y1="'+y+'" x2="'+tipL+'" y2="'+y+'" stroke="#62d8c4" stroke-width="7" stroke-linecap="round"/>';
+    h+='<line x1="'+tipR+'" y1="'+y+'" x2="'+zR+'" y2="'+y+'" stroke="#62d8c4" stroke-width="7" stroke-linecap="round"/>';
+    for(var x=zL+16;x<tipL;x+=24)h+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#62d8c4"/>';
+    for(var x2=tipR+12;x2<zR;x2+=24)h+='<circle cx="'+x2+'" cy="'+y+'" r="4.5" fill="#62d8c4"/>';
+  });
+  /* Z線 */
+  h+='<line x1="'+zL+'" y1="42" x2="'+zL+'" y2="210" stroke="#c6f52e" stroke-width="7" stroke-linecap="round"/>';
+  h+='<line x1="'+zR+'" y1="42" x2="'+zR+'" y2="210" stroke="#c6f52e" stroke-width="7" stroke-linecap="round"/>';
+  h+='<line x1="'+cx+'" y1="52" x2="'+cx+'" y2="200" stroke="#7e8871" stroke-width="2" stroke-dasharray="5 6"/>';
+  /* ラベル */
+  h+='<text x="'+zL+'" y="32" fill="#c6f52e" font-size="23" font-weight="bold" text-anchor="middle">Z線</text>';
+  h+='<text x="'+zR+'" y="32" fill="#c6f52e" font-size="23" font-weight="bold" text-anchor="middle">Z線</text>';
+  h+='<text x="'+((zL+aL)/2)+'" y="232" fill="#62d8c4" font-size="21" font-weight="bold" text-anchor="middle">I帯</text>';
+  h+='<text x="'+cx+'" y="232" fill="#ffc24d" font-size="21" font-weight="bold" text-anchor="middle">A帯（幅は不変）</text>';
+  h+='<text x="'+((aR+zR)/2)+'" y="232" fill="#62d8c4" font-size="21" font-weight="bold" text-anchor="middle">I帯</text>';
+  if(tipR-tipL>34)h+='<text x="'+cx+'" y="66" fill="#c6f52e" font-size="20" font-weight="bold" text-anchor="middle">H帯</text>';
+  h+='<text x="'+(zL+52)+'" y="66" fill="#9be9db" font-size="19" font-weight="bold">アクチン</text>';
+  h+='<text x="'+(cx+58)+'" y="146" fill="#ffd98a" font-size="19" font-weight="bold">ミオシン</text>';
+  $("sarcomereSvg").innerHTML=h;
+  $("sarcState").textContent=c<0.15?"弛緩した状態：I帯とH帯が広い"
+    :c>0.85?"収縮した状態：Z線が近づき、I帯・H帯が短くなった（A帯は同じ幅）"
+    :"収縮中… アクチンが真ん中へ滑り込んでいるよ（"+Math.round(c*100)+"%）";
+}
+var sarcAnim=null;
+function animateSarcomere(target){
+  var slider=$("sarcSlider"),from=Number(slider.value),start=null;
+  cancelAnimationFrame(sarcAnim);
+  function step(ts){
+    if(!start)start=ts;
+    var t=Math.min(1,(ts-start)/900);
+    var v=from+(target-from)*(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);
+    slider.value=v;renderSarcomere(v/100);
+    if(t<1)sarcAnim=requestAnimationFrame(step);
+  }
+  sarcAnim=requestAnimationFrame(step);
+}
+$("sarcSlider").addEventListener("input",function(e){cancelAnimationFrame(sarcAnim);renderSarcomere(Number(e.target.value)/100);});
+$("sarcContract").addEventListener("click",function(){animateSarcomere(100);});
+$("sarcRelax").addEventListener("click",function(){animateSarcomere(0);});
+renderSarcomere(0);
+
+var FIBER_TYPES=[
+ {id:"type1",name:"タイプI",nick:"遅筋（ちきん）",color:"#62d8c4",sub:"ゆっくり・長く・疲れにくい",
+  desc:"酸素を使ってエネルギーを作るのが得意で、ミトコンドリア（エネルギーの工場）と毛細血管が多い。赤っぽい色をしている。姿勢を保つ筋肉（ヒラメ筋など）や、マラソン選手の脚に多いタイプだよ。",
+  bars:[["収縮の速さ",25,"ゆっくり"],["出せる力",35,"小さめ"],["疲れにくさ",95,"とても強い"],["持久力",95,"とても高い"]],
+  sport:"長距離走、姿勢保持、日常の歩行。投球では土台を支える筋肉に多い。"},
+ {id:"type2a",name:"タイプIIa",nick:"速筋（中間タイプ）",color:"#ffc24d",sub:"速くて強く、そこそこ長く",
+  desc:"速さと持久力のバランス型。酸素も糖も使える。トレーニングで性質が変わりやすく、持久練習でIIxがIIaに近づく。多くのスポーツで中心になるタイプだよ。",
+  bars:[["収縮の速さ",70,"速い"],["出せる力",75,"大きい"],["疲れにくさ",55,"中くらい"],["持久力",55,"中くらい"]],
+  sport:"中距離走、球技全般、繰り返しのダッシュやジャンプ。"},
+ {id:"type2x",name:"タイプIIx",nick:"速筋（最速タイプ）",color:"#ff8566",sub:"最速・最強・すぐ疲れる",
+  desc:"糖を一気に使って最大の力と速さを出すタイプ。ミトコンドリアは少なく、白っぽい色。全力のスプリントやジャンプ、投球の加速のような一瞬の動きで動員されるよ。",
+  bars:[["収縮の速さ",100,"最速"],["出せる力",100,"最大"],["疲れにくさ",15,"すぐ疲れる"],["持久力",15,"低い"]],
+  sport:"短距離走、跳躍、投てき、投球・打撃の一瞬の加速。"}
+];
+var currentFiberType="type1";
+function renderFiberTypes(){
+  $("fiberTypes").innerHTML=FIBER_TYPES.map(function(t){
+    return '<button class="typecard'+(t.id===currentFiberType?" on":"")+'" data-fiber-type="'+t.id+'">'
+      +'<b>'+t.name+'</b><div class="nick" style="color:'+t.color+'">'+t.nick+'</div><span>'+t.sub+'</span></button>';
+  }).join("");
+  document.querySelectorAll("[data-fiber-type]").forEach(function(b){
+    b.addEventListener("click",function(){currentFiberType=b.dataset.fiberType;renderFiberTypes();});
+  });
+  var t=FIBER_TYPES.filter(function(x){return x.id===currentFiberType;})[0];
+  $("fiberDetail").innerHTML='<div class="fact" style="margin-top:4px"><b style="color:'+t.color+'">'+t.name+'（'+t.nick+'）</b>'
+    +'<p>'+esc(t.desc)+'</p>'
+    +t.bars.map(function(b){
+      return '<div class="bar-row"><b>'+b[0]+'</b><span class="meter"><i style="width:'+b[1]+'%;background:'+t.color+'"></i></span><small>'+b[2]+'</small></div>';
+    }).join("")
+    +'<p style="margin-top:10px"><b style="color:var(--text)">向いている場面：</b>'+esc(t.sport)+'</p></div>';
+}
+renderFiberTypes();
+$("fiberQuizBtn").addEventListener("click",function(){
+  quizMode="fiber";renderQuizChips();showView("quiz");
+  startQuizWithQuestions(buildQuizQuestions(),false);
+});
+$("tendonQuizBtn").addEventListener("click",function(){
+  quizMode="tissue";quizRegion="all";renderQuizChips();showView("quiz");
+  startQuizWithQuestions(buildQuizQuestions(),false);
+});
+
 /* ================= 初期化 ================= */
 function renderAll(){
   renderStats();renderRegions();renderRegionDetail();renderSports();renderRecord();
 }
 buildModel();
+buildStructures();
 applyModelTransform();
 setModelView("front",false);
 renderGlossary();
